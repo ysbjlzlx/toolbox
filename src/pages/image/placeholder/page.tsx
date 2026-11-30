@@ -1,6 +1,6 @@
 import { colors, culori } from "@repo/colors/tailwindcss";
 import type { ColorPickerProps, TabsProps } from "antd";
-import { Card, ColorPicker, Tabs } from "antd";
+import { Card, Tabs } from "antd";
 import { values } from "es-toolkit/compat";
 import { type FC, useEffect, useMemo, useState } from "react";
 import type { PlaceholderConfig } from "@/components/placeholder";
@@ -10,15 +10,15 @@ import LocalImage from "@/components/placeholder/LocalImage.tsx";
 import PlaceholderImage from "@/components/placeholder/PlaceholderImage.tsx";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { ColorPicker } from "./color-picker.tsx";
 
 const defaultValues = {
   width: 480,
   height: 320,
   suffix: ".png",
-  bgColor: "#083344",
-  textColor: "#9CA3AF",
+  bgColor: "#053345",
+  textColor: "#99a1af",
   text: "Placeholder",
 };
 
@@ -32,8 +32,8 @@ export const Component: FC = () => {
   const [width, setWidth] = useState<string>("480");
   const [height, setHeight] = useState<string>("320");
   const [suffix, setSuffix] = useState<string | null>(".png");
-  const [bgColor, setBgColor] = useState<string>("#083344");
-  const [textColor, setTextColor] = useState<string>("#9CA3AF");
+  const [bgColor, setBgColor] = useState<string>("#053345");
+  const [textColor, setTextColor] = useState<string>("#99a1af");
   const [text, setText] = useState<string>("Placeholder");
   const [placeholderConfig, setPlaceholderConfig] = useState<PlaceholderConfig>(defaultValues);
 
@@ -125,33 +125,24 @@ export const Component: FC = () => {
           </Field>
           <Field>
             <FieldLabel>背景颜色</FieldLabel>
-            <InputGroup>
-              <InputGroupInput value={bgColor} onChange={(e) => setBgColor(e.target.value)} />
-              <InputGroupAddon>
-                <ColorPicker
-                  value={bgColor}
-                  onChange={(color) => {
-                    setBgColor(color.toHexString());
-                  }}
-                  presets={colorPresets}
-                />
-              </InputGroupAddon>
-            </InputGroup>
+            <ColorPicker
+              showText
+              value={bgColor}
+              onChange={(color) => {
+                setBgColor(color.toHexString());
+              }}
+              presets={colorPresets}
+            />
           </Field>
           <Field>
             <FieldLabel>文本颜色</FieldLabel>
-            <InputGroup>
-              <InputGroupInput value={textColor} onChange={(e) => setTextColor(e.target.value)} />
-              <InputGroupAddon>
-                <ColorPicker
-                  value={textColor}
-                  onChange={(color) => {
-                    setTextColor(color.toHexString());
-                  }}
-                  presets={colorPresets}
-                />
-              </InputGroupAddon>
-            </InputGroup>
+            <ColorPicker
+              value={textColor}
+              onChange={(color) => {
+                setTextColor(color.toHexString());
+              }}
+              presets={colorPresets}
+            />
           </Field>
           <Field>
             <FieldLabel htmlFor="text">文本</FieldLabel>
