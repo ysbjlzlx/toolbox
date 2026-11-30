@@ -1,22 +1,17 @@
-import {
-  FormControlRender,
-  ProForm,
-  ProFormDigit,
-  ProFormSelect,
-  ProFormText,
-  pickControlPropsWithId,
-} from "@ant-design/pro-components";
 import { colors, culori } from "@repo/colors/tailwindcss";
 import type { ColorPickerProps, TabsProps } from "antd";
-import { Card, ColorPicker, Form, Tabs } from "antd";
+import { Card, ColorPicker, Tabs } from "antd";
 import { values } from "es-toolkit/compat";
 import { type FC, useEffect, useMemo, useState } from "react";
-
 import type { PlaceholderConfig } from "@/components/placeholder";
 import DummyImage from "@/components/placeholder/DummyImage.tsx";
 import HrefLuImage from "@/components/placeholder/HrefLuImage.tsx";
 import LocalImage from "@/components/placeholder/LocalImage.tsx";
 import PlaceholderImage from "@/components/placeholder/PlaceholderImage.tsx";
+import { Field, FieldLabel } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
+import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 const defaultValues = {
   width: 480,
@@ -34,17 +29,28 @@ const suffixOptions = [
 ];
 
 export const Component: FC = () => {
-  const { formatHex } = culori;
-  const [form] = Form.useForm();
+  const [width, setWidth] = useState<string>("480");
+  const [height, setHeight] = useState<string>("320");
+  const [suffix, setSuffix] = useState<string | null>(".png");
+  const [bgColor, setBgColor] = useState<string>("#083344");
+  const [textColor, setTextColor] = useState<string>("#9CA3AF");
+  const [placeholder, setPlaceholder] = useState<string>("Placeholder");
   const [placeholderConfig, setPlaceholderConfig] = useState<PlaceholderConfig>(defaultValues);
 
-  const bgColor = Form.useWatch("bgColor", { form, preserve: true });
-  const textColor = Form.useWatch("textColor", { form, preserve: true });
-
   useEffect(() => {
-    const values = form.getFieldsValue();
-    setPlaceholderConfig({ ...values, bgColor, textColor });
-  }, [bgColor, form, textColor]);
+    const config = { ...defaultValues } && {
+      width,
+      height,
+      suffix,
+      bgColor,
+      textColor,
+      text: placeholder,
+    };
+    console.log(config);
+    setPlaceholderConfig(config);
+  }, [width, height, suffix, bgColor, textColor, placeholder]);
+
+  const { formatHex } = culori;
 
   const colorPresets: ColorPickerProps["presets"] = useMemo(() => {
     return [
@@ -90,67 +96,67 @@ export const Component: FC = () => {
   return (
     <div className="mx-auto max-w-screen-lg p-4">
       <Card>
-        <ProForm
-          submitter={false}
-          form={form}
-          initialValues={defaultValues}
-          onValuesChange={(_, values) => {
-            setPlaceholderConfig(values);
-          }}
-        >
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-            <ProFormDigit label="宽度" name="width" fieldProps={{ size: "large" }} />
-            <ProFormDigit label="高度" name="height" fieldProps={{ size: "large" }} />
-            <ProFormSelect
-              label="后缀名"
-              name="suffix"
-              options={suffixOptions}
-              allowClear={false}
-              fieldProps={{ size: "large" }}
-            />
-            <ProForm.Item label="背景颜色" name="bgColor">
-              <FormControlRender>
-                {(itemProps) => {
-                  return (
-                    <ColorPicker
-                      size="large"
-                      showText
-                      disabledAlpha
-                      className="flex w-full justify-start"
-                      style={{ justifyContent: "start" }}
-                      {...pickControlPropsWithId(itemProps)}
-                      onChange={(color) => {
-                        form.setFieldValue("bgColor", color.toHexString());
-                      }}
-                      presets={colorPresets}
-                    />
-                  );
-                }}
-              </FormControlRender>
-            </ProForm.Item>
-            <ProForm.Item label="文本颜色" name="textColor">
-              <FormControlRender>
-                {(itemProps) => {
-                  return (
-                    <ColorPicker
-                      size="large"
-                      showText
-                      disabledAlpha
-                      className="flex w-full justify-start"
-                      style={{ justifyContent: "start" }}
-                      {...pickControlPropsWithId(itemProps)}
-                      onChange={(color) => {
-                        form.setFieldValue("textColor", color.toHexString());
-                      }}
-                      presets={colorPresets}
-                    />
-                  );
-                }}
-              </FormControlRender>
-            </ProForm.Item>
-            <ProFormText label="文本" name="text" allowClear fieldProps={{ size: "large" }} />
-          </div>
-        </ProForm>
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
+          <Field>
+            <FieldLabel htmlFor="width">宽度</FieldLabel>
+            <Input id="width" type="number" min={1} value={width} onChange={(e) => setWidth(e.target.value)} />
+          </Field>
+          <Field>
+            <FieldLabel htmlFor="height">高度</FieldLabel>
+            <Input id="height" type="number" min={1} value={height} onChange={(e) => setHeight(e.target.value)} />
+          </Field>
+          <Field>
+            <FieldLabel>后缀名</FieldLabel>
+            <Select items={suffixOptions} value={suffix} onValueChange={(val) => setSuffix(val)}>
+              <SelectTrigger>
+                <SelectValue placeholder="后缀名" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectGroup>
+                  {suffixOptions.map((item) => (
+                    <SelectItem key={item.value} value={item.value}>
+                      {item.label}
+                    </SelectItem>
+                  ))}
+                </SelectGroup>
+              </SelectContent>
+            </Select>
+          </Field>
+          <Field>
+            <FieldLabel>背景颜色</FieldLabel>
+            <InputGroup>
+              <InputGroupInput value={bgColor} onChange={(e) => setBgColor(e.target.value)} />
+              <InputGroupAddon>
+                <ColorPicker
+                  value={bgColor}
+                  onChange={(color) => {
+                    setBgColor(color.toHexString());
+                  }}
+                  presets={colorPresets}
+                />
+              </InputGroupAddon>
+            </InputGroup>
+          </Field>
+          <Field>
+            <FieldLabel>文本颜色</FieldLabel>
+            <InputGroup>
+              <InputGroupInput value={textColor} onChange={(e) => setTextColor(e.target.value)} />
+              <InputGroupAddon>
+                <ColorPicker
+                  value={textColor}
+                  onChange={(color) => {
+                    setTextColor(color.toHexString());
+                  }}
+                  presets={colorPresets}
+                />
+              </InputGroupAddon>
+            </InputGroup>
+          </Field>
+          <Field>
+            <FieldLabel htmlFor="placeholder">文本</FieldLabel>
+            <Input id="placeholder" type="text" value={placeholder} onChange={(e) => setPlaceholder(e.target.value)} />
+          </Field>
+        </div>
         <div>
           <Tabs {...tabsProps} />
         </div>

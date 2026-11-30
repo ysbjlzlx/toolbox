@@ -1,9 +1,9 @@
-import { Button } from "antd";
 import * as d3 from "d3";
 import d3ToPng from "d3-svg-to-png";
 import type { FC } from "react";
 import { useEffect, useRef } from "react";
 import type { PlaceholderConfig } from "@/components/placeholder/index";
+import { Button } from "@/components/ui/button.tsx";
 import ImageWrapper from "@/pages/image/placeholder/ImageWrapper.tsx";
 
 const LocalImage: FC<PlaceholderConfig> = (props) => {
@@ -58,7 +58,7 @@ const LocalImage: FC<PlaceholderConfig> = (props) => {
   return (
     <div>
       <div>
-        <Button type="primary" onClick={onClickDownloadBtn}>
+        <Button variant="outline" onClick={onClickDownloadBtn}>
           下载
         </Button>
       </div>
