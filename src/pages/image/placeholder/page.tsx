@@ -38,10 +38,11 @@ export const Component: FC = () => {
   const [placeholderConfig, setPlaceholderConfig] = useState<PlaceholderConfig>(defaultValues);
 
   useEffect(() => {
-    const config = { ...defaultValues } && {
-      width,
-      height,
-      suffix,
+    const config = {
+      ...defaultValues,
+      width: parseInt(width, 10),
+      height: parseInt(height, 10),
+      suffix: suffix || ".png",
       bgColor,
       textColor,
       text,
