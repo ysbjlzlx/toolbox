@@ -1,50 +1,64 @@
-import type { ProFormProps } from "@ant-design/pro-components";
-import { ProForm, ProFormText } from "@ant-design/pro-components";
-import { Button, Form, type FormInstance, Input, Space } from "antd";
 import * as OTPAuth from "otpauth";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import Iconify from "@/components/Iconify";
+import { Button } from "@/components/ui/button.tsx";
+import { ButtonGroup } from "@/components/ui/button-group";
+import { Field, FieldGroup, FieldLabel } from "@/components/ui/field.tsx";
+import { Input } from "@/components/ui/input.tsx";
 import TotpCard from "./TotpCard.tsx";
 
 const DetailInfo = () => {
-  const [form] = Form.useForm();
+  const [issuer, setIssuer] = useState<string>("");
+  const [account, setAccount] = useState<string>("");
+  const [secret, setSecret] = useState<string>("");
   const [instance, setInstance] = useState<OTPAuth.TOTP>();
+
+  useEffect(() => {
+    const instance = new OTPAuth.TOTP({
+      issuer,
+      label: account,
+      secret,
+    });
+    setInstance(instance);
+  }, [issuer, account, secret]);
 
   const refreshSecret = () => {
     const secret = new OTPAuth.Secret();
-    form.setFieldValue("secret", secret.base32);
-  };
-
-  const onFinish: ProFormProps["onFinish"] = async (formData): Promise<boolean> => {
-    console.log(formData);
-    const instance = new OTPAuth.TOTP({
-      issuer: formData.issuer,
-      label: formData.account,
-      secret: formData.secretKey,
-    });
-    setInstance(instance);
-
-    return true;
+    setSecret(secret.base32);
   };
   return (
     <>
-      <ProForm form={form} layout="horizontal" onFinish={onFinish}>
-        <ProFormText label="Issuer" name="issuer" required />
-        <ProFormText label="Account" name="account" />
-        <ProForm.Item shouldUpdate>
-          {(form: FormInstance) => {
-            return (
-              <ProForm.Item label="Secret Key" name="secret" required>
-                <Space.Compact style={{ width: "100%" }}>
-                  <Input value={form.getFieldValue("secret")} showCount />
-                  <Button icon={<Iconify icon="lucide:refresh-ccw" />} onClick={refreshSecret} />
-                </Space.Compact>
-              </ProForm.Item>
-            );
-          }}
-        </ProForm.Item>
-      </ProForm>
+      <FieldGroup>
+        <Field>
+          <FieldLabel htmlFor="">
+            Issuer <span className="text-destructive">*</span>
+          </FieldLabel>
+          <Input id="issuer" type="text" value={issuer} onChange={(e) => setIssuer(e.target.value)} required />
+        </Field>
+        <Field>
+          <FieldLabel htmlFor="account">Account</FieldLabel>
+          <Input id="account" type="text" value={account} onChange={(e) => setAccount(e.target.value)} required />
+        </Field>
+        <Field>
+          <FieldLabel htmlFor="secret">
+            Secret <span className="text-destructive">*</span>
+          </FieldLabel>
+          <ButtonGroup>
+            <Input id="secret" type="text" value={secret} onChange={(e) => setSecret(e.target.value)} required />
+            <Button
+              variant="outline"
+              size="icon"
+              onClick={() => {
+                refreshSecret();
+              }}
+            >
+              <Iconify icon="lucide:refresh-ccw" />
+            </Button>
+          </ButtonGroup>
+        </Field>
+      </FieldGroup>
+
       <TotpCard totp={instance} />
     </>
   );
