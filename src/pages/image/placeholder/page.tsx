@@ -47,7 +47,6 @@ export const Component: FC = () => {
       textColor,
       text,
     };
-    console.log(config);
     setPlaceholderConfig(config);
   }, [width, height, suffix, bgColor, textColor, text]);
 
