@@ -34,7 +34,7 @@ export const Component: FC = () => {
   const [suffix, setSuffix] = useState<string | null>(".png");
   const [bgColor, setBgColor] = useState<string>("#083344");
   const [textColor, setTextColor] = useState<string>("#9CA3AF");
-  const [placeholder, setPlaceholder] = useState<string>("Placeholder");
+  const [text, setText] = useState<string>("Placeholder");
   const [placeholderConfig, setPlaceholderConfig] = useState<PlaceholderConfig>(defaultValues);
 
   useEffect(() => {
@@ -44,11 +44,11 @@ export const Component: FC = () => {
       suffix,
       bgColor,
       textColor,
-      text: placeholder,
+      text,
     };
     console.log(config);
     setPlaceholderConfig(config);
-  }, [width, height, suffix, bgColor, textColor, placeholder]);
+  }, [width, height, suffix, bgColor, textColor, text]);
 
   const { formatHex } = culori;
 
@@ -153,8 +153,8 @@ export const Component: FC = () => {
             </InputGroup>
           </Field>
           <Field>
-            <FieldLabel htmlFor="placeholder">文本</FieldLabel>
-            <Input id="placeholder" type="text" value={placeholder} onChange={(e) => setPlaceholder(e.target.value)} />
+            <FieldLabel htmlFor="text">文本</FieldLabel>
+            <Input id="text" type="text" value={text} onChange={(e) => setText(e.target.value)} />
           </Field>
         </div>
         <div>
