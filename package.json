@@ -138,7 +138,7 @@
     "workbox-build": "7.4.1",
     "workbox-window": "7.4.1"
   },
-  "packageManager": "pnpm@12.23.0",
+  "packageManager": "pnpm@12.25.1",
   "devEngines": {
     "runtime": {
       "name": "node",
