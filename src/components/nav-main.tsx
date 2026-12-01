@@ -1,6 +1,5 @@
-import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
-import { HugeiconsIcon } from "@hugeicons/react";
 import { isEmpty } from "es-toolkit/compat";
+import { ChevronRight } from "lucide-react";
 import { Link, useLocation } from "react-router";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import {
@@ -37,7 +36,7 @@ export function NavMain({ menuData }: { menuData: MenuObject[] }) {
                     <SidebarMenuButton tooltip={item.name} className="w-full">
                       {item.icon}
                       <span>{item.name}</span>
-                      <HugeiconsIcon icon={ArrowRight01Icon} strokeWidth={2} className="ml-auto" />
+                      <ChevronRight className="ml-auto" />
                     </SidebarMenuButton>
                   }
                 />
