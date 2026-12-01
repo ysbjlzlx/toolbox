@@ -86,10 +86,6 @@ export default defineConfig({
               test: /node_modules\/ace-builds|node_modules\/react-ace/,
               name: "ace",
             },
-            {
-              test: /node_modules\/@ant-design\/pro-components/,
-              name: "pro-components",
-            },
           ],
         },
       },
