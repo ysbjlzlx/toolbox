@@ -12,8 +12,8 @@ import {
 import type { ChangeEvent } from "react";
 import { useEffect, useState } from "react";
 
-import Iconify from "@/components/Iconify";
 import InputCopyable from "@/components/InputCopyable.tsx";
+import { Icon } from "@/components/ui/Icon.tsx";
 import { isDateStr, isMillisecond, isNumber, isUnixSecond } from "@/utils/validator.ts";
 
 interface TimestampVO {
@@ -73,7 +73,7 @@ export const Component = () => {
               placeholder="请输入 10 位数字（秒）、13 位数字（毫秒）或者 YYYY-MM-DD HH:mm:ss 格式字符串"
               showCount
             />
-            <Button icon={<Iconify icon="lucide:refresh-ccw" />} onClick={refreshInputDate} />
+            <Button icon={<Icon name="RefreshCcw" />} onClick={refreshInputDate} />
           </Space.Compact>
         </div>
         <div className="mt-8">

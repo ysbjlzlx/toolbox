@@ -1,10 +1,10 @@
-import Iconify from "@/components/Iconify";
+import { Icon } from "@/components/ui/Icon.tsx";
 import type { MenuObject } from "@/typing";
 
 export const menuData: MenuObject[] = [
   {
     name: "JSON",
-    icon: <Iconify icon="logos:json" />,
+    icon: <Icon name="FileBraces" />,
     isActive: true,
     children: [
       {
@@ -33,7 +33,7 @@ export const menuData: MenuObject[] = [
   },
   {
     name: "Code",
-    icon: <Iconify icon="lucide:code" />,
+    icon: <Icon name="Code" />,
     children: [
       {
         name: "格式转换",
@@ -49,7 +49,7 @@ export const menuData: MenuObject[] = [
   },
   {
     name: "图片",
-    icon: <Iconify icon="lucide:image" />,
+    icon: <Icon name="Image" />,
     children: [
       {
         name: "占位图",
@@ -65,7 +65,7 @@ export const menuData: MenuObject[] = [
   },
   {
     name: "字符串",
-    icon: <Iconify icon="lucide:whole-word" />,
+    icon: <Icon name="WholeWord" />,
     children: [
       { name: "Base-X", path: "/base64" },
       { name: "Hashing", path: "/hash" },
@@ -75,17 +75,17 @@ export const menuData: MenuObject[] = [
     name: "URL",
     desc: "URL(Uniform Resource Locator) 统一资源定位符，俗称网页地址，简称网址，是因特网上标准的资源的地址（Address），如同在网络上的门牌。",
     path: "/url",
-    icon: <Iconify icon="lucide:link" />,
+    icon: <Icon name="Link" />,
   },
   {
     name: "文本编辑器",
-    icon: <Iconify icon="material-symbols:contract-edit-outline" />,
+    icon: <Icon name="FilePen" />,
     children: [
       {
         name: "富文本编辑器",
         desc: "Quill",
         path: "/writer",
-        icon: <Iconify icon="material-symbols:contract-edit-outline" />,
+        icon: <Icon name="FilePen" />,
       },
       {
         name: "Tiptap",
@@ -102,7 +102,7 @@ export const menuData: MenuObject[] = [
   {
     name: "Markdown",
     desc: "Markdown 是一种轻量级标记语言，它允许人们使用易读易写的纯文本格式编写文档。",
-    icon: <Iconify icon="lucide:pen" />,
+    icon: <Icon name="Pen" />,
     children: [
       { name: "mdx-editor", path: "/markdown/mdx-editor" },
       { name: "Milkdown", path: "/markdown/milkdown" },
@@ -114,24 +114,24 @@ export const menuData: MenuObject[] = [
     name: "Excel",
     desc: "Excel 转 JSON",
     path: "/excel",
-    icon: <Iconify icon="lucide:sheet" />,
+    icon: <Icon name="Sheet" />,
   },
   {
     name: "时间戳（Timestamp）",
     desc: "时间戳（Timestamp）",
     path: "/timestamp",
-    icon: <Iconify icon="lucide:timer" />,
+    icon: <Icon name="Timer" />,
   },
   {
     name: "换算（Transform）",
     desc: "宽带速率",
     path: "/transform",
-    icon: <Iconify icon="material-symbols:transform" />,
+    icon: <Icon name="Repeat" />,
   },
   {
     name: "安全",
     desc: "随机 ID，随机用户名，随机密码",
-    icon: <Iconify icon="lucide:shield-check" />,
+    icon: <Icon name="ShieldCheck" />,
     children: [
       { name: "ID", path: "/generator/id" },
       {

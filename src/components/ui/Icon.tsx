@@ -1,20 +1,34 @@
 import {
+  ArrowLeftRight,
   ChevronDown,
   Code,
   CodeXml,
   Copy,
+  Download,
+  FileBraces,
+  FilePen,
   Highlighter,
+  Image,
   Italic,
   LetterB,
   Link,
   List,
   ListOrdered,
+  Pen,
   Pilcrow,
   Quote,
+  RefreshCcw,
+  Repeat,
+  Sheet,
+  ShieldCheck,
+  Shuffle,
   Strikethrough,
   Subscript,
   Superscript,
+  Timer,
   Underline,
+  Upload,
+  WholeWord,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -36,6 +50,21 @@ const ICON_MAP = {
   Quote,
   CodeXml,
   Copy,
+  Download,
+  Image,
+  Pen,
+  RefreshCcw,
+  Sheet,
+  ShieldCheck,
+  Shuffle,
+  Timer,
+  Upload,
+  WholeWord,
+  // 菜单：JSON / 文本编辑器 / 换算 / 交换
+  FileBraces,
+  FilePen,
+  Repeat,
+  ArrowLeftRight,
 } as const;
 
 export type IconName = keyof typeof ICON_MAP;
@@ -47,7 +76,7 @@ export type IconProps = {
   onClick?: () => void;
 };
 
- const Icon = ({ name, className, strokeWidth = 2.5, onClick }: IconProps) => {
+ const Icon = ({ name, className, strokeWidth = 2, onClick }: IconProps) => {
   const IconComponent = ICON_MAP[name];
 
   return <IconComponent className={cn("h-4 w-4", className)} strokeWidth={strokeWidth} onClick={onClick} />;

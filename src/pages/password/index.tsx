@@ -4,7 +4,7 @@ import type React from "react";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router";
 
-import Iconify from "@/components/Iconify";
+import { Icon } from "@/components/ui/Icon.tsx";
 import { Pin } from "./pin";
 import { Random } from "./random";
 
@@ -13,7 +13,7 @@ const tabList: CardProps["tabList"] = [
   {
     label: (
       <span>
-        <Iconify icon="lucide:shuffle" /> 随机
+        <Icon name="Shuffle" /> 随机
       </span>
     ),
     key: "random",

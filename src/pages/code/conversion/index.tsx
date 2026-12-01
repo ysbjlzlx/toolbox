@@ -8,7 +8,7 @@ import type { IAceOptions } from "react-ace";
 import AceEditor from "react-ace";
 import YAML from "yaml";
 
-import Iconify from "@/components/Iconify";
+import { Icon } from "@/components/ui/Icon.tsx";
 import { format } from "@/utils/formatter.ts";
 
 import "ace-builds/src-noconflict/ext-searchbox";
@@ -99,7 +99,7 @@ export const Component = () => {
             <Select options={CodeTypeOptions} value={sourceType} onSelect={setSourceType} className="w-full" />
           </div>
           <div className="flex-auto flex-shrink-0 flex-grow-0">
-            <Button icon={<Iconify icon="material-symbols:sync-alt" />} onClick={onClickSyncAltBtn} />
+            <Button icon={<Icon name="ArrowLeftRight" />} onClick={onClickSyncAltBtn} />
           </div>
           <div className="max-w-[150px] flex-auto">
             <Select options={CodeTypeOptions} value={targetType} onSelect={setTargetType} className="w-full" />

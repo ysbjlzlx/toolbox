@@ -5,7 +5,7 @@ import { indexOf } from "es-toolkit/compat";
 import type React from "react";
 import { useEffect, useState } from "react";
 
-import Iconify from "@/components/Iconify";
+import { Icon } from "@/components/ui/Icon.tsx";
 import useJsonTabStore from "@/stores/JsonTabStore.ts";
 import JsonEditor from "./JsonEditor.tsx";
 
@@ -95,10 +95,10 @@ export const Component = () => {
       <div className="mx-4 hidden">
         <Space.Compact>
           <Dropdown menu={uploadMenu}>
-            <Button icon={<Iconify icon="lucide:upload" />}>上传</Button>
+            <Button icon={<Icon name="Upload" />}>上传</Button>
           </Dropdown>
           <Dropdown menu={downloadMenu}>
-            <Button icon={<Iconify icon="lucide:download" />}>下载</Button>
+            <Button icon={<Icon name="Download" />}>下载</Button>
           </Dropdown>
         </Space.Compact>
       </div>

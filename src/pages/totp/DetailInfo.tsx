@@ -1,10 +1,10 @@
 import * as OTPAuth from "otpauth";
 import { useEffect, useState } from "react";
 
-import Iconify from "@/components/Iconify";
 import { Button } from "@/components/ui/button.tsx";
 import { ButtonGroup } from "@/components/ui/button-group";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field.tsx";
+import { Icon } from "@/components/ui/Icon.tsx";
 import { Input } from "@/components/ui/input.tsx";
 import TotpCard from "./TotpCard.tsx";
 
@@ -53,7 +53,7 @@ const DetailInfo = () => {
                 refreshSecret();
               }}
             >
-              <Iconify icon="lucide:refresh-ccw" />
+              <Icon name="RefreshCcw" />
             </Button>
           </ButtonGroup>
         </Field>
