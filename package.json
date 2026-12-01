@@ -22,8 +22,6 @@
     "@codemirror/state": "6.7.6",
     "@codemirror/view": "6.43.15",
     "@fontsource-variable/figtree": "5.3.0",
-    "@hugeicons/core-free-icons": "^4.3.2",
-    "@hugeicons/react": "^1.1.10",
     "@milkdown/crepe": "7.23.1",
     "@milkdown/kit": "7.23.1",
     "@monaco-editor/loader": "1.7.0",
