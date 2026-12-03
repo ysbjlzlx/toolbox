@@ -64,10 +64,6 @@ export const routes: RouteObject[] = [
         children: [{ index: true, lazy: () => import("@/pages/string/index.tsx") }],
       },
       {
-        path: "excel",
-        lazy: () => import("@/pages/excel/page.tsx"),
-      },
-      {
         path: "generator",
         children: [
           {
@@ -96,12 +92,12 @@ export const routes: RouteObject[] = [
             lazy: () => import("@/pages/json/json-editor"),
           },
           {
-            path: "json-to-excel",
-            lazy: () => import("@/pages/json/json-to-excel/page.tsx"),
-          },
-          {
             path: "json-diff",
             lazy: () => import("@/pages/json/json-diff/index.tsx"),
+          },
+          {
+            path: "excel",
+            lazy: () => import("@/pages/json/excel/page.tsx"),
           },
         ],
       },

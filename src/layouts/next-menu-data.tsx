@@ -24,10 +24,9 @@ export const menuData: MenuObject[] = [
         key: "/json/json-diff",
       },
       {
-        name: "JSON To Excel",
-        path: "/json/json-to-excel",
-        key: "/json/json-to-excel",
-        disabled: true,
+        name: "JSON ⇄ Excel",
+        path: "/json/excel",
+        key: "/json/excel",
       },
     ],
   },
@@ -108,12 +107,6 @@ export const menuData: MenuObject[] = [
       { name: "Milkdown", path: "/markdown/milkdown" },
       { name: "Vditor", path: "/markdown/vditor" },
     ],
-  },
-  {
-    name: "Excel",
-    desc: "Excel 转 JSON",
-    path: "/excel",
-    icon: <Icon name="Sheet" />,
   },
   {
     name: "时间戳（Timestamp）",
