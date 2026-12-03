@@ -1,14 +1,15 @@
-import { isEmpty } from "es-toolkit/compat";
-import type { MenuObject } from "@/typing";
+import { matchPath } from "react-router";
+import type { MenuGroup, MenuNode } from "@/typing";
 
 export { cn } from "cn";
 
-export const isActive = (pathname: string, menuData: MenuObject): boolean => {
-  if (menuData?.path === pathname) {
-    return true;
+export const isMenuGroup = (node: MenuNode): node is MenuGroup => "children" in node;
+
+export const isActive = (pathname: string, node: MenuNode): boolean => {
+  if (isMenuGroup(node)) {
+    return node.children.some((child) => isActive(pathname, child));
   }
-  if (menuData.children && !isEmpty(menuData?.children)) {
-    return menuData.children.some((child) => isActive(pathname, child));
-  }
-  return false;
+
+  // end: true 表示只认精确匹配，同时天然兼容尾斜杠
+  return matchPath({ path: node.path, end: true }, pathname) !== null;
 };
