@@ -1,73 +1,118 @@
-import * as d3 from "d3";
-import d3ToPng from "d3-svg-to-png";
+import { App, Button } from "antd";
 import type { FC } from "react";
-import { useEffect, useRef } from "react";
-import type { PlaceholderConfig } from "@/components/placeholder/index";
-import { Button } from "@/components/ui/button.tsx";
-import ImageWrapper from "@/pages/image/placeholder/ImageWrapper.tsx";
+import { useCallback, useMemo } from "react";
 
-const LocalImage: FC<PlaceholderConfig> = (props) => {
-  const containerRef = useRef(null);
-  useEffect(() => {
-    if (containerRef?.current) {
-      d3.select(containerRef.current).select("svg").remove();
-      const svg = d3
-        .select(containerRef.current)
-        .append("svg")
-        .attr("xmlns", "http://www.w3.org/2000/svg")
-        .attr("version", "1.1")
-        .attr("width", props.width)
-        .attr("height", props.height)
-        .attr("role", "img")
-        .style("display", "block");
+import type { PlaceholderConfig, PlaceholderSuffix } from "./index";
+import { escapeXml, sanitizeFilename } from "./util";
 
-      const g = svg.append("g");
-      g.append("title").text("Layer 1");
-      g.append("rect")
-        .attr("height", props.height)
-        .attr("width", props.width)
-        .attr("fill", props.bgColor)
-        .attr("id", "svg_2");
-      g.append("text")
-        .attr("text-anchor", "middle")
-        .attr("fill", props.textColor)
-        .attr("x", props.width / 2)
-        .attr("y", props.height / 2)
-        .attr("dominant-baseline", "middle")
-        .attr("id", "svg_3")
-        .attr("stroke-width", "0")
-        .attr("font-size", "24")
-        .attr(
-          "font-family",
-          "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'",
-        )
-        .text(props.text);
-      console.log(svg.node()?.outerHTML);
+const FONT_STACK =
+  "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif";
+
+const MIME: Record<PlaceholderSuffix, string> = {
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".svg": "image/svg+xml",
+};
+
+const buildSvg = ({ width, height, bgColor, textColor, text }: PlaceholderConfig): string =>
+  [
+    `<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img">`,
+    `<rect x="0" y="0" width="${width}" height="${height}" fill="${bgColor}"/>`,
+    `<text x="${width / 2}" y="${height / 2}" fill="${textColor}" font-size="24" font-family="${FONT_STACK}" text-anchor="middle" dominant-baseline="middle">${escapeXml(text)}</text>`,
+    "</svg>",
+  ].join("");
+
+/** 用 canvas 把 SVG 栅格化成位图，替代 d3-svg-to-png */
+const rasterize = (svg: string, width: number, height: number, mime: string, background: string) =>
+  new Promise<Blob>((resolve, reject) => {
+    const objectUrl = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml;charset=utf-8" }));
+    const image = new Image();
+
+    image.onload = () => {
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+
+      const context = canvas.getContext("2d");
+      if (!context) {
+        URL.revokeObjectURL(objectUrl);
+        reject(new Error("当前浏览器不支持 canvas 导出"));
+        return;
+      }
+
+      // JPEG 没有透明通道，先用背景色铺底
+      if (mime === "image/jpeg") {
+        context.fillStyle = background;
+        context.fillRect(0, 0, width, height);
+      }
+      context.drawImage(image, 0, 0, width, height);
+      URL.revokeObjectURL(objectUrl);
+
+      canvas.toBlob(
+        (blob) => (blob ? resolve(blob) : reject(new Error("导出失败"))),
+        mime,
+        mime === "image/jpeg" ? 0.92 : 1,
+      );
+    };
+
+    image.onerror = () => {
+      URL.revokeObjectURL(objectUrl);
+      reject(new Error("SVG 渲染失败"));
+    };
+
+    image.src = objectUrl;
+  });
+
+const saveBlob = (blob: Blob, filename: string) => {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  link.click();
+  URL.revokeObjectURL(url);
+};
+
+const LocalImage: FC<PlaceholderConfig> = ({ width, height, suffix, bgColor, textColor, text }) => {
+  const { message } = App.useApp();
+
+  const svg = useMemo(
+    () => buildSvg({ width, height, suffix, bgColor, textColor, text }),
+    [width, height, suffix, bgColor, textColor, text],
+  );
+
+  const previewSrc = useMemo(() => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`, [svg]);
+
+  const onDownload = useCallback(async () => {
+    const filename = `${sanitizeFilename(text || "placeholder")}-${width}x${height}${suffix}`;
+    try {
+      if (suffix === ".svg") {
+        saveBlob(new Blob([svg], { type: MIME[".svg"] }), filename);
+      } else {
+        const blob = await rasterize(svg, width, height, MIME[suffix], bgColor);
+        saveBlob(blob, filename);
+      }
+      message.success(`已导出 ${filename}`);
+    } catch (error) {
+      message.error(error instanceof Error ? error.message : "导出失败");
     }
-  }, [props.bgColor, props.height, props.text, props.textColor, props.width]);
-  const onClickDownloadBtn = () => {
-    if (containerRef?.current) {
-      d3ToPng(containerRef.current, `${props.text}-${props.width}x${props.height}`, {
-        quality: 1,
-        background: "white",
-      }).then((fileData) => {
-        console.log(fileData);
-      });
-    }
-  };
+  }, [bgColor, height, message, suffix, svg, text, width]);
+
   return (
-    <div>
-      <div>
-        <Button variant="outline" onClick={onClickDownloadBtn}>
-          下载
-        </Button>
+    <div className="flex flex-col gap-4">
+      <div className="flex min-h-40 items-center justify-center rounded-lg border border-dashed p-4">
+        <img src={previewSrc} alt={text || "placeholder"} className="max-h-[360px] max-w-full object-contain" />
       </div>
-      <div className="m-4">
-        <ImageWrapper>
-          <div ref={containerRef} style={{ display: "inline-block" }} />
-        </ImageWrapper>
+
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="text-xs text-muted-foreground">
+          实际尺寸 {width} × {height}
+        </span>
+        <Button type="primary" onClick={onDownload}>
+          下载 {suffix.replace(".", "").toUpperCase()}
+        </Button>
       </div>
     </div>
   );
 };
+
 export default LocalImage;
