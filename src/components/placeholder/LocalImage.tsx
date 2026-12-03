@@ -1,8 +1,10 @@
-import { App, Button } from "antd";
 import type { FC } from "react";
-import { useCallback, useMemo } from "react";
+import { useCallback, useMemo, useState } from "react";
 
+import { Button } from "@/components/ui/button.tsx";
+import { Icon } from "@/components/ui/Icon.tsx";
 import type { PlaceholderConfig, PlaceholderSuffix } from "./index";
+import PreviewStage from "./PreviewStage.tsx";
 import { escapeXml, sanitizeFilename } from "./util";
 
 const FONT_STACK =
@@ -14,6 +16,8 @@ const MIME: Record<PlaceholderSuffix, string> = {
   ".svg": "image/svg+xml",
 };
 
+type Status = { tone: "ok" | "error"; text: string } | null;
+
 const buildSvg = ({ width, height, bgColor, textColor, text }: PlaceholderConfig): string =>
   [
     `<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img">`,
@@ -22,7 +26,7 @@ const buildSvg = ({ width, height, bgColor, textColor, text }: PlaceholderConfig
     "</svg>",
   ].join("");
 
-/** 用 canvas 把 SVG 栅格化成位图，替代 d3-svg-to-png */
+/** 用 canvas 把 SVG 栅格化成位图 */
 const rasterize = (svg: string, width: number, height: number, mime: string, background: string) =>
   new Promise<Blob>((resolve, reject) => {
     const objectUrl = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml;charset=utf-8" }));
@@ -73,7 +77,9 @@ const saveBlob = (blob: Blob, filename: string) => {
 };
 
 const LocalImage: FC<PlaceholderConfig> = ({ width, height, suffix, bgColor, textColor, text }) => {
-  const { message } = App.useApp();
+  const [status, setStatus] = useState<Status>(null);
+
+  const format = suffix.replace(".", "").toUpperCase();
 
   const svg = useMemo(
     () => buildSvg({ width, height, suffix, bgColor, textColor, text }),
@@ -91,25 +97,34 @@ const LocalImage: FC<PlaceholderConfig> = ({ width, height, suffix, bgColor, tex
         const blob = await rasterize(svg, width, height, MIME[suffix], bgColor);
         saveBlob(blob, filename);
       }
-      message.success(`已导出 ${filename}`);
+      setStatus({ tone: "ok", text: `已导出 ${filename}` });
     } catch (error) {
-      message.error(error instanceof Error ? error.message : "导出失败");
+      setStatus({ tone: "error", text: error instanceof Error ? error.message : "导出失败" });
     }
-  }, [bgColor, height, message, suffix, svg, text, width]);
+  }, [bgColor, height, suffix, svg, text, width]);
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex min-h-40 items-center justify-center rounded-lg border border-dashed p-4">
-        <img src={previewSrc} alt={text || "placeholder"} className="max-h-[360px] max-w-full object-contain" />
-      </div>
+    <div className="flex flex-col gap-3">
+      <PreviewStage>
+        <img src={previewSrc} alt={text || "placeholder"} className="max-h-full max-w-full object-contain shadow-sm" />
+      </PreviewStage>
 
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="text-xs text-muted-foreground">
-          实际尺寸 {width} × {height}
+          导出 {format} · {width} × {height}
         </span>
-        <Button type="primary" onClick={onDownload}>
-          下载 {suffix.replace(".", "").toUpperCase()}
-        </Button>
+
+        <div className="flex items-center gap-2">
+          {status ? (
+            <span className={status.tone === "ok" ? "text-xs text-emerald-600" : "text-xs text-destructive"}>
+              {status.text}
+            </span>
+          ) : null}
+          <Button size="sm" onClick={onDownload}>
+            <Icon name="Download" />
+            下载 {format}
+          </Button>
+        </div>
       </div>
     </div>
   );

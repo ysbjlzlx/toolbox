@@ -1,24 +1,42 @@
-import { colors, culori } from "@repo/colors/tailwindcss";
-import type { ColorPickerProps, TabsProps } from "antd";
-import { App as AntdApp, Card, Tabs, Typography } from "antd";
-import { values } from "es-toolkit/compat";
-import { type FC, useMemo, useState } from "react";
+import type { FC } from "react";
+import { useMemo, useState } from "react";
+
 import type { PlaceholderConfig } from "@/components/placeholder";
 import LocalImage from "@/components/placeholder/LocalImage.tsx";
 import RemotePreview from "@/components/placeholder/RemotePreview.tsx";
 import { imageServices } from "@/components/placeholder/services.ts";
 import { clampSize, defaultConfig, isValidSize, MAX_SIZE, normalizeSuffix } from "@/components/placeholder/util.ts";
-import { Field, FieldLabel } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Button } from "@/components/ui/button.tsx";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card.tsx";
+import { Field, FieldDescription, FieldLabel } from "@/components/ui/field.tsx";
+import { Input } from "@/components/ui/input.tsx";
+import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select.tsx";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs.tsx";
 import { ColorPicker } from "./color-picker.tsx";
 
 const initialConfig = defaultConfig();
+
+const sizePresets = [
+  { label: "1:1", width: 800, height: 800 },
+  { label: "4:3", width: 800, height: 600 },
+  { label: "16:9", width: 1920, height: 1080 },
+  { label: "横幅", width: 1200, height: 630 },
+  { label: "手机", width: 375, height: 812 },
+];
 
 const suffixOptions = [
   { label: "PNG", value: ".png" },
   { label: "JPG", value: ".jpg" },
   { label: "SVG", value: ".svg" },
+];
+
+const sources = [
+  { key: "local", label: "本地生成", shortLabel: "本地生成" },
+  ...imageServices.map((service) => ({
+    key: service.key,
+    label: service.label,
+    shortLabel: service.shortLabel,
+  })),
 ];
 
 export const Component: FC = () => {
@@ -28,8 +46,8 @@ export const Component: FC = () => {
   const [bgColor, setBgColor] = useState<string>(initialConfig.bgColor);
   const [textColor, setTextColor] = useState<string>(initialConfig.textColor);
   const [text, setText] = useState<string>(initialConfig.text);
+  const [activeKey, setActiveKey] = useState<string>(sources[0].key);
 
-  // 派生状态直接用 useMemo，不再往 state 里回写
   const config = useMemo<PlaceholderConfig>(
     () => ({
       width: clampSize(width, initialConfig.width),
@@ -53,81 +71,95 @@ export const Component: FC = () => {
     return warnings;
   }, [width, height, config.width, config.height]);
 
-  const { formatHex } = culori;
+  const activeSource = sources.find((source) => source.key === activeKey) ?? sources[0];
 
-  const colorPresets: ColorPickerProps["presets"] = useMemo(() => {
-    return [
-      {
-        label: "Gray",
-        colors: values(colors.gray).map((c) => formatHex(c) || ""),
-      },
-      {
-        label: "Cyan",
-        colors: values(colors.cyan).map((c) => formatHex(c) || ""),
-      },
-      {
-        label: "Red",
-        colors: values(colors.red).map((c) => formatHex(c) || ""),
-      },
-    ];
-  }, []);
+  const renderPreview = (key: string) => {
+    if (key === "local") {
+      return <LocalImage {...config} />;
+    }
 
-  const tabsProps: TabsProps = {
-    items: [
-      {
-        key: "local",
-        label: "本地生成",
-        children: <LocalImage {...config} />,
-      },
-      ...imageServices.map((service) => ({
-        key: service.key,
-        label: service.label,
-        children: (
-          <RemotePreview
-            url={service.buildUrl(config)}
-            width={config.width}
-            height={config.height}
-            text={config.text}
-            note={service.note?.(config)}
-          />
-        ),
-      })),
-    ],
+    const service = imageServices.find((item) => item.key === key);
+    if (!service) {
+      return null;
+    }
+
+    return (
+      <RemotePreview
+        url={service.buildUrl(config)}
+        width={config.width}
+        height={config.height}
+        text={config.text}
+        note={service.note?.(config)}
+      />
+    );
   };
 
   return (
-    <AntdApp component={false}>
-      <div className="mx-auto max-w-screen-lg p-4">
-        <Card>
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
+    <div className="mx-auto max-w-6xl p-4">
+      <header className="mb-4">
+        <h1 className="font-heading text-lg font-medium">占位图生成</h1>
+        <p className="text-sm text-muted-foreground">
+          调好尺寸与配色实时预览。本地生成可直接导出图片，在线服务则复制链接贴到代码里。
+        </p>
+      </header>
+
+      <div className="grid items-start gap-4 lg:grid-cols-[360px_minmax(0,1fr)]">
+        <Card size="sm">
+          <CardHeader>
+            <CardTitle>参数</CardTitle>
+            <CardDescription>修改后右侧即时更新</CardDescription>
+          </CardHeader>
+
+          <CardContent className="flex flex-col gap-4">
             <Field>
-              <FieldLabel htmlFor="width">宽度</FieldLabel>
-              <Input
-                id="width"
-                type="number"
-                min={1}
-                max={MAX_SIZE}
-                placeholder={`1-${MAX_SIZE}`}
-                value={width}
-                onChange={(e) => setWidth(e.target.value)}
-              />
+              <FieldLabel>常用尺寸</FieldLabel>
+              <div className="flex flex-wrap gap-1.5">
+                {sizePresets.map((preset) => {
+                  const active = width === String(preset.width) && height === String(preset.height);
+                  return (
+                    <Button
+                      key={preset.label}
+                      size="xs"
+                      variant={active ? "secondary" : "outline"}
+                      onClick={() => {
+                        setWidth(String(preset.width));
+                        setHeight(String(preset.height));
+                      }}
+                    >
+                      {preset.label}
+                    </Button>
+                  );
+                })}
+              </div>
             </Field>
+
+            <div className="grid grid-cols-2 gap-3">
+              <Field>
+                <FieldLabel htmlFor="width">宽度</FieldLabel>
+                <Input
+                  id="width"
+                  inputMode="numeric"
+                  placeholder={`1-${MAX_SIZE}`}
+                  value={width}
+                  onChange={(event) => setWidth(event.target.value)}
+                />
+              </Field>
+              <Field>
+                <FieldLabel htmlFor="height">高度</FieldLabel>
+                <Input
+                  id="height"
+                  inputMode="numeric"
+                  placeholder={`1-${MAX_SIZE}`}
+                  value={height}
+                  onChange={(event) => setHeight(event.target.value)}
+                />
+              </Field>
+            </div>
+
             <Field>
-              <FieldLabel htmlFor="height">高度</FieldLabel>
-              <Input
-                id="height"
-                type="number"
-                min={1}
-                max={MAX_SIZE}
-                placeholder={`1-${MAX_SIZE}`}
-                value={height}
-                onChange={(e) => setHeight(e.target.value)}
-              />
-            </Field>
-            <Field>
-              <FieldLabel>格式</FieldLabel>
+              <FieldLabel>导出格式</FieldLabel>
               <Select items={suffixOptions} value={suffix} onValueChange={(val) => setSuffix(val)}>
-                <SelectTrigger>
+                <SelectTrigger className="w-full">
                   <SelectValue placeholder="格式" />
                 </SelectTrigger>
                 <SelectContent>
@@ -141,48 +173,56 @@ export const Component: FC = () => {
                 </SelectContent>
               </Select>
             </Field>
-            <Field>
-              <FieldLabel>背景颜色</FieldLabel>
-              <ColorPicker
-                showText
-                value={bgColor}
-                onChange={(color) => {
-                  setBgColor(color.toHexString());
-                }}
-                presets={colorPresets}
-              />
-            </Field>
-            <Field>
-              <FieldLabel>文本颜色</FieldLabel>
-              <ColorPicker
-                value={textColor}
-                onChange={(color) => {
-                  setTextColor(color.toHexString());
-                }}
-                presets={colorPresets}
-              />
-            </Field>
+
+            <ColorPicker label="背景色" value={bgColor} onChange={setBgColor} />
+            <ColorPicker label="文字色" value={textColor} onChange={setTextColor} />
+
             <Field>
               <FieldLabel htmlFor="text">文本</FieldLabel>
-              <Input id="text" type="text" value={text} onChange={(e) => setText(e.target.value)} />
+              <Input
+                id="text"
+                value={text}
+                placeholder="留空则只输出纯色块"
+                onChange={(event) => setText(event.target.value)}
+              />
+              <FieldDescription>文字固定居中，字号 24px。</FieldDescription>
             </Field>
-          </div>
 
-          {sizeWarnings.length > 0 ? (
-            <div className="mt-3 flex flex-col gap-1">
-              {sizeWarnings.map((warning) => (
-                <Typography.Text key={warning} type="warning" className="text-xs">
-                  {warning}
-                </Typography.Text>
+            {sizeWarnings.map((warning) => (
+              <p key={warning} className="text-xs text-amber-600">
+                {warning}
+              </p>
+            ))}
+          </CardContent>
+        </Card>
+
+        <Card size="sm" className="lg:sticky lg:top-4">
+          <CardHeader>
+            <CardTitle>预览</CardTitle>
+            <CardDescription>
+              {activeSource.label} · {config.width} × {config.height} · {config.suffix.slice(1).toUpperCase()}
+            </CardDescription>
+          </CardHeader>
+
+          <CardContent>
+            <Tabs value={activeKey} onValueChange={(value) => setActiveKey(String(value))} className="gap-4">
+              <TabsList className="w-full">
+                {sources.map((source) => (
+                  <TabsTrigger key={source.key} value={source.key} className="text-xs">
+                    <span className="truncate">{source.shortLabel}</span>
+                  </TabsTrigger>
+                ))}
+              </TabsList>
+
+              {sources.map((source) => (
+                <TabsContent key={source.key} value={source.key}>
+                  {renderPreview(source.key)}
+                </TabsContent>
               ))}
-            </div>
-          ) : null}
-
-          <div className="mt-4">
-            <Tabs {...tabsProps} />
-          </div>
+            </Tabs>
+          </CardContent>
         </Card>
       </div>
-    </AntdApp>
+    </div>
   );
 };
