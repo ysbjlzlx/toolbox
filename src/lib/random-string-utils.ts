@@ -32,10 +32,8 @@ const defaultOptions: GeneratePasswordOptions = {
   nolookalikes: true,
   includeAllTypes: true,
 };
-const generatePassword = (options?: GeneratePasswordOptions) => {
+const buildCharset = (options?: GeneratePasswordOptions) => {
   const opts = { ...defaultOptions, ...options };
-  const length = opts.length;
-
   const chars = [];
   if (opts.numbers) {
     chars.push(opts.nolookalikes ? numbersNolookalikes : numbers);
@@ -53,6 +51,19 @@ const generatePassword = (options?: GeneratePasswordOptions) => {
     chars.push(lowercase);
   }
 
+  return chars;
+};
+
+/** 当前选项下可选字符的总数，用于估算熵值 */
+const getPasswordCharsetSize = (options?: GeneratePasswordOptions) => {
+  return new Set(buildCharset(options).join("")).size;
+};
+
+const generatePassword = (options?: GeneratePasswordOptions) => {
+  const opts = { ...defaultOptions, ...options };
+  const length = opts.length;
+  const chars = buildCharset(opts);
+
   let result = "";
   if (opts.includeAllTypes) {
     const required = [];
@@ -69,4 +80,4 @@ const generatePassword = (options?: GeneratePasswordOptions) => {
   return result;
 };
 
-export { type GeneratePasswordOptions, generatePassword };
+export { type GeneratePasswordOptions, generatePassword, getPasswordCharsetSize };

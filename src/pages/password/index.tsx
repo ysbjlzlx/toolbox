@@ -1,23 +1,24 @@
-import type { CardProps } from "antd";
-import { Card } from "antd";
-import type React from "react";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router";
-
+import { Card } from "@/components/ui/card";
 import { Icon } from "@/components/ui/Icon.tsx";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Passphrase } from "./passphrase";
 import { Pin } from "./pin";
 import { Random } from "./random";
 
-const tabList: CardProps["tabList"] = [
-  { label: "# PIN", key: "pin" },
+const tabs = [
+  { value: "pin", label: "PIN" },
   {
+    value: "random",
     label: (
-      <span>
-        <Icon name="Shuffle" /> 随机
+      <span className="inline-flex items-center gap-1.5">
+        <Icon name="Shuffle" className="h-3.5 w-3.5" />
+        随机
       </span>
     ),
-    key: "random",
   },
+  { value: "phrase", label: "短语密码" },
 ];
 
 export const Component = () => {
@@ -31,12 +32,7 @@ export const Component = () => {
     }
   }, [searchParams]);
 
-  const contentList: Record<string, React.ReactNode> = {
-    pin: <Pin />,
-    random: <Random />,
-  };
-
-  const onTabChange: CardProps["onTabChange"] = (key) => {
+  const onTabChange = (key: string) => {
     setActiveTabKey(key);
 
     const params = new URLSearchParams(searchParams);
@@ -46,8 +42,28 @@ export const Component = () => {
 
   return (
     <div className="p-4">
-      <Card tabList={tabList} onTabChange={onTabChange} activeTabKey={activeTabKey}>
-        {contentList[activeTabKey]}
+      <Card className="gap-0 py-0">
+        <Tabs value={activeTabKey} onValueChange={onTabChange}>
+          <TabsList variant="line" className="h-11 w-full justify-start gap-1 border-b px-3">
+            {tabs.map((tab) => (
+              <TabsTrigger key={tab.value} value={tab.value} className="flex-none px-3">
+                {tab.label}
+              </TabsTrigger>
+            ))}
+          </TabsList>
+
+          <div className="p-4">
+            <TabsContent value="pin">
+              <Pin />
+            </TabsContent>
+            <TabsContent value="random">
+              <Random />
+            </TabsContent>
+            <TabsContent value="phrase">
+              <Passphrase />
+            </TabsContent>
+          </div>
+        </Tabs>
       </Card>
     </div>
   );

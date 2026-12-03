@@ -132,14 +132,6 @@ export const routes: RouteObject[] = [
         lazy: () => import("@/pages/url/page.tsx"),
       },
       {
-        path: "user-pass",
-        lazy: () => import("@/pages/user-pass/index.tsx"),
-      },
-      {
-        path: "username",
-        lazy: () => import("@/pages/username/index.tsx"),
-      },
-      {
         path: "writer",
         children: [{ index: true, lazy: () => import("@/pages/writer/page.tsx") }],
       },
