@@ -97,8 +97,7 @@ export const Component: FC = () => {
   return (
     <div className="mx-auto max-w-6xl p-4">
       <header className="mb-4">
-        <h1 className="font-heading text-lg font-medium">占位图生成</h1>
-        <p className="text-sm text-muted-foreground">
+        <p className="text-muted-foreground text-sm">
           调好尺寸与配色实时预览。本地生成可直接导出图片，在线服务则复制链接贴到代码里。
         </p>
       </header>

@@ -109,7 +109,6 @@ export const routes: RouteObject[] = [
             lazy: () => import("@/pages/markdown/mdx-editor"),
           },
           { path: "milkdown", lazy: () => import("@/pages/markdown/milkdown") },
-          { path: "vditor", lazy: () => import("@/pages/markdown/vditor") },
         ],
       },
       {
