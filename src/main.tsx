@@ -1,5 +1,4 @@
 import { registerSW } from "virtual:pwa-register";
-import { StyleProvider } from "@ant-design/cssinjs";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { createBrowserRouter } from "react-router";
@@ -18,10 +17,8 @@ const router = createBrowserRouter(routes);
 
 createRoot(document.getElementById("root") as HTMLElement).render(
   <StrictMode>
-    <StyleProvider layer>
-      <TooltipProvider>
-        <RouterProvider router={router} />
-      </TooltipProvider>
-    </StyleProvider>
+    <TooltipProvider>
+      <RouterProvider router={router} />
+    </TooltipProvider>
   </StrictMode>,
 );

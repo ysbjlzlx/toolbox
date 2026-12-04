@@ -74,6 +74,13 @@
 
 `pnpm remove antd @ant-design/cssinjs`，移除 `main.tsx` 的 `StyleProvider`、`globals.css` 的 `antd` layer，检查亮/暗色与移动端。
 
+## 三·五、阶段 4 完成记录
+
+- 依赖：`pnpm remove antd @ant-design/cssinjs`（`@ant-design/cssinjs` 既是直接依赖也是 antd 的传递依赖，一并移除）
+- `main.tsx`：删除 `StyleProvider`，`TooltipProvider` 直接挂在 `StrictMode` 下
+- `globals.css`：层声明改为 `@layer theme, base, components, utilities;`，不再有 `antd` 层
+- 验收：`tsc -b`、`vite build` 通过；抽查 `/json/excel`、`/password`、`/image/qrcode`、`/tiptap`、`/totp`、`/transform`、`/json/json-editor` 七个页面无报错，亮色与 `.dark` 暗色均正常
+
 ## 四、antd 使用白名单
 
-迁移完成一个文件就从这里删除。当前 0 个文件（公共组件与页面均已清零），可以进入阶段 4 卸载 antd。
+迁移完成一个文件就从这里删除。当前 0 个文件，antd 依赖已移除，完成。
