@@ -1,4 +1,3 @@
-import { Button, Card, Input, Space } from "antd";
 import {
   formatISO,
   formatISO9075,
@@ -13,7 +12,9 @@ import type { ChangeEvent } from "react";
 import { useEffect, useState } from "react";
 
 import InputCopyable from "@/components/InputCopyable.tsx";
+import { Card, CardContent } from "@/components/ui/card";
 import { Icon } from "@/components/ui/Icon.tsx";
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group";
 import { isDateStr, isMillisecond, isNumber, isUnixSecond } from "@/utils/validator.ts";
 
 interface TimestampVO {
@@ -51,10 +52,10 @@ export const Component = () => {
     } else {
       instance = parseISO(input);
     }
-    console.log(instance.toISOString());
+
     setTimeList([
-      { tag: "Unix timestamp (Second)", value: getUnixTime(instance).toString() },
-      { tag: "Timestamp (Millisecond)", value: instance.valueOf().toString() },
+      { tag: "秒时间戳", value: getUnixTime(instance).toString() },
+      { tag: "毫秒时间戳", value: instance.valueOf().toString() },
       { tag: "ISO 8601", value: formatISO(instance) },
       { tag: "ISO 9075", value: formatISO9075(instance) },
       { tag: "RFC 3339", value: formatRFC3339(instance) },
@@ -63,24 +64,28 @@ export const Component = () => {
   }, [input]);
 
   return (
-    <div className="pt-4">
-      <Card className="mx-auto max-w-screen-sm">
-        <div>
-          <Space.Compact style={{ width: "100%" }}>
-            <Input
+    <div className="p-4">
+      <Card className="mx-auto max-w-3xl">
+        <CardContent className="flex flex-col gap-4">
+          <InputGroup className="h-9">
+            <InputGroupInput
               value={input}
               onChange={inputOnChange}
               placeholder="请输入 10 位数字（秒）、13 位数字（毫秒）或者 YYYY-MM-DD HH:mm:ss 格式字符串"
-              showCount
             />
-            <Button icon={<Icon name="RefreshCcw" />} onClick={refreshInputDate} />
-          </Space.Compact>
-        </div>
-        <div className="mt-8">
-          {timeList.map((timestampVO) => {
-            return <InputCopyable key={timestampVO.tag} {...timestampVO} />;
-          })}
-        </div>
+            <InputGroupAddon align="inline-end">
+              <InputGroupButton size="icon-xs" aria-label="使用当前时间" onClick={refreshInputDate}>
+                <Icon name="RefreshCcw" className="h-3.5 w-3.5" />
+              </InputGroupButton>
+            </InputGroupAddon>
+          </InputGroup>
+
+          <div className="divide-border -mx-3 divide-y">
+            {timeList.map((timestampVO) => (
+              <InputCopyable key={timestampVO.tag} {...timestampVO} />
+            ))}
+          </div>
+        </CardContent>
       </Card>
     </div>
   );

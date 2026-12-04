@@ -33,8 +33,8 @@ const CopyTextButton: FC<Props> = ({ text, children, icon = true, variant = "out
 
   return (
     <Button variant={variant} size={size} aria-label={children ? undefined : "复制"} onClick={onClick} {...props}>
-      {icon ? <Icon name="Copy" className="h-3.5 w-3.5" /> : null}
-      {copied ? "已复制" : children}
+      {icon ? <Icon name={copied && !children ? "Check" : "Copy"} className="h-3.5 w-3.5" /> : null}
+      {copied && children ? "已复制" : children}
     </Button>
   );
 };

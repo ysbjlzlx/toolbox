@@ -60,6 +60,7 @@
   --radius-xl: calc(var(--radius) * 1.4);
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
+
   /* maia 预设默认 rounded-4xl = radius × 2.6（胶囊形）；按官方变量收成 8px 方角圆边 */
   --radius-4xl: 0.5rem;
 }

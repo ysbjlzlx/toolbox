@@ -1,7 +1,10 @@
-import { Button, Card, Input, Space } from "antd";
 import type { FC } from "react";
 import { useState } from "react";
+
 import TextResultBox from "@/components/TextResultBox.tsx";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Textarea } from "@/components/ui/textarea";
 
 export const Component: FC = () => {
   const [uri, setUri] = useState<string>("");
@@ -16,28 +19,30 @@ export const Component: FC = () => {
   };
 
   return (
-    <div className="mx-auto max-w-screen-lg">
+    <div className="mx-auto max-w-3xl p-4">
       <Card>
-        <div>
-          <Input.TextArea
-            rows={5}
-            value={uri}
-            placeholder="URL"
-            onChange={(e) => {
-              setUri(e.target.value);
-            }}
-            showCount
-          />
-        </div>
-        <div className="mt-4">
-          <Space.Compact>
+        <CardContent className="flex flex-col gap-4">
+          <div className="flex flex-col gap-1.5">
+            <Textarea
+              value={uri}
+              placeholder="输入 URL 或需要编码的文本"
+              className="min-h-32 font-mono text-sm"
+              onChange={(e) => {
+                setUri(e.target.value);
+              }}
+            />
+            <p className="text-muted-foreground text-right text-xs tabular-nums">{uri.length} 字符</p>
+          </div>
+
+          <div className="flex gap-2">
             <Button onClick={handleEncodeURIComponent}>编码</Button>
-            <Button onClick={handleDecodeURIComponent}>解码</Button>
-          </Space.Compact>
-        </div>
-        <div className="mt-4">
+            <Button variant="outline" onClick={handleDecodeURIComponent}>
+              解码
+            </Button>
+          </div>
+
           <TextResultBox title="结果" text={encodedURI} />
-        </div>
+        </CardContent>
       </Card>
     </div>
   );

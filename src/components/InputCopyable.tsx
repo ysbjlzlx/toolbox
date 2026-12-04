@@ -1,26 +1,29 @@
 import CopyTextButton from "@/components/CopyTextButton";
-import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from "@/components/ui/input-group";
+import { cn } from "@/lib/utils";
 
 export interface Props {
   value?: string;
   tag?: string | null;
+  className?: string;
 }
 
-const InputCopyable = ({ value, tag }: Props) => {
+/** 只读结果行：左侧标签、中间等宽值、右侧复制按钮；窄屏时标签换到值上方 */
+const InputCopyable = ({ value, tag, className }: Props) => {
   return (
-    <InputGroup className="my-4 h-9">
-      {tag ? (
-        <InputGroupAddon>
-          <InputGroupText>{tag}</InputGroupText>
-        </InputGroupAddon>
-      ) : null}
-      <InputGroupInput readOnly value={value ?? ""} />
-      <InputGroupAddon align="inline-end">
-        <CopyTextButton text={value} icon={false} variant="ghost" size="sm">
-          复制
-        </CopyTextButton>
-      </InputGroupAddon>
-    </InputGroup>
+    <div
+      className={cn(
+        "hover:bg-muted/60 flex flex-col gap-1 rounded-lg px-3 py-2.5 transition-colors sm:flex-row sm:items-start sm:gap-3",
+        className,
+      )}
+    >
+      {tag ? <span className="text-muted-foreground shrink-0 text-xs leading-5 sm:w-24 sm:pt-0.5">{tag}</span> : null}
+      <div className="flex min-w-0 flex-1 items-start gap-2">
+        <span className="min-w-0 flex-1 font-mono text-sm leading-5 break-all select-all">
+          {value || <span className="text-muted-foreground">—</span>}
+        </span>
+        <CopyTextButton text={value} variant="ghost" size="icon-sm" className="text-muted-foreground shrink-0" />
+      </div>
+    </div>
   );
 };
 

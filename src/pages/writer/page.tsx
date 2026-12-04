@@ -1,39 +1,46 @@
-import { Card } from "antd";
 import Quill from "quill";
 import type { FC } from "react";
-import { useCallback, useState } from "react";
+import { useCallback, useRef, useState } from "react";
+
 import CopyTextButton from "@/components/CopyTextButton";
+import { Card, CardContent } from "@/components/ui/card";
 
 import "quill/dist/quill.snow.css";
 
 export const Component: FC = () => {
   const [value, setValue] = useState<string>("");
+  const initedRef = useRef<boolean>(false);
 
   const quillRef = useCallback((node: HTMLElement | null) => {
-    if (node) {
-      const quill = new Quill(node, {
-        modules: {
-          toolbar: true,
-        },
-        theme: "snow",
-      });
-      setValue(quill.getSemanticHTML());
-      quill.on("text-change", () => {
-        setValue(quill.getSemanticHTML());
-      });
+    // React 严格模式会重复执行 ref 回调，避免在同一节点上重复挂载 Quill
+    if (!node || initedRef.current) {
+      return;
     }
+    initedRef.current = true;
+
+    const quill = new Quill(node, {
+      modules: {
+        toolbar: true,
+      },
+      theme: "snow",
+    });
+    setValue(quill.getSemanticHTML());
+    quill.on("text-change", () => {
+      setValue(quill.getSemanticHTML());
+    });
   }, []);
 
   return (
-    <div className="flex h-full flex-col">
-      <div>
-        <Card className="mb-4">
+    <div className="flex h-full flex-col p-4">
+      <Card className="mb-4">
+        <CardContent className="flex items-center justify-between gap-3">
+          <p className="text-muted-foreground text-sm">在下方编辑，复制的是语义化 HTML</p>
           <CopyTextButton text={value} icon={false}>
             复制源码
           </CopyTextButton>
-        </Card>
-      </div>
-      <div ref={quillRef} className="flex-1 overflow-auto rounded-b-[8px] bg-white">
+        </CardContent>
+      </Card>
+      <div ref={quillRef} className="flex-1 overflow-auto rounded-lg bg-white">
         <h2>Demo Content</h2>
         <p>
           Preset build with <code>snow</code> theme, and some common formats.

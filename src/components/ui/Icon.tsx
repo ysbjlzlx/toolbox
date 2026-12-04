@@ -1,5 +1,6 @@
 import {
   ArrowLeftRight,
+  Check,
   ChevronDown,
   Code,
   CodeXml,
@@ -51,6 +52,7 @@ const ICON_MAP = {
   Quote,
   CodeXml,
   Copy,
+  Check,
   Download,
   Image,
   Pen,
