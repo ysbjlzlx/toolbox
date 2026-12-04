@@ -62,9 +62,7 @@
 
 ### 阶段 2：轻页面
 
-进度：`base64`、`code/conversion`、`generator/id`、`string` 已完成（Tabs 替 Segmented，Select 替 antd Select）；`timestamp`、`url`、`transform`、`writer`、`hash` 已完成（InputGroup / Textarea / Field + Input + Select 替 Space.Compact / InputNumber）；`json/json-formatter`、`markdown/mdx-editor` 已完成（Divider 改分隔线、antd Button 改 shadcn Button）；`json/json-editor` 已完成（antd 可编辑 Tabs 改 shadcn Tabs + 自定义关闭/新增按钮，移除隐藏未启用的上传/下载下拉菜单）；`code/formatter` 已完成（antd Form/Select/Checkbox 改 Field + shadcn Select + Checkbox）；`json/excel` 已完成（antd Table 改 TanStack Table v9 原生 API（tableFeatures + useTable + table.FlexRender）+ shadcn Table，Upload 改原生 file input，Tabs/Select/Alert 改 shadcn 组件；CSV 按 UTF-8 文本解析修复中文乱码）；`image/qrcode`、`totp/TotpCard` 已完成（antd QRCode 改 qrcode.react 的 QRCodeCanvas / QRCodeSVG）；`password/shared` 的 antd Slider 改用 shadcn Slider（marks 用绝对定位自行渲染）。
-
-`base64`、`code/conversion`、`generator/id`、`string`、`timestamp`、`url`、`transform`、`writer`、`hash`、`json/json-formatter`、`markdown/mdx-editor`、`tiptap`、`image/qrcode`、`totp`、`password`（Slider）。
+进度：`base64`、`code/conversion`、`generator/id`、`string` 已完成（Tabs 替 Segmented，Select 替 antd Select）；`timestamp`、`url`、`transform`、`writer`、`hash` 已完成（InputGroup / Textarea / Field + Input + Select 替 Space.Compact / InputNumber）；`json/json-formatter`、`markdown/mdx-editor` 已完成（Divider 改分隔线、antd Button 改 shadcn Button）；`tiptap` 已完成（工具栏 antd Button/Tooltip/Dropdown 改 shadcn Button + Tooltip + DropdownMenu，H4–H6 收进下拉，复制 HTML 改剪贴板）；`json/json-editor` 已完成（antd 可编辑 Tabs 改 shadcn Tabs + 自定义关闭/新增按钮，移除隐藏未启用的上传/下载下拉菜单）；`code/formatter` 已完成（antd Form/Select/Checkbox 改 Field + shadcn Select + Checkbox）；`json/excel` 已完成（antd Table 改 TanStack Table v9 原生 API（tableFeatures + useTable + table.FlexRender）+ shadcn Table，Upload 改原生 file input，Tabs/Select/Alert 改 shadcn 组件；CSV 按 UTF-8 文本解析修复中文乱码）；`image/qrcode`、`totp/TotpCard` 已完成（antd QRCode 改 qrcode.react 的 QRCodeCanvas / QRCodeSVG）；`password/shared` 的 antd Slider 改用 shadcn Slider（marks 用绝对定位自行渲染）。
 
 ### 阶段 3：重页面
 
@@ -78,6 +76,4 @@
 
 ## 四、antd 使用白名单
 
-迁移完成一个文件就从这里删除。当前 1 个文件（公共组件已清零）：
-
-- 页面：`pages/tiptap/page.tsx`
+迁移完成一个文件就从这里删除。当前 0 个文件（公共组件与页面均已清零），可以进入阶段 4 卸载 antd。
