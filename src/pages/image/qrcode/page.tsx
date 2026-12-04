@@ -1,8 +1,16 @@
-import { Button, Card, Checkbox, Input, QRCode, Select, Tabs, Typography } from "antd";
+import { QRCodeCanvas } from "qrcode.react";
 import type { FC } from "react";
 import { useCallback, useMemo, useRef, useState } from "react";
 
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Checkbox } from "@/components/ui/checkbox";
+import { FieldLabel } from "@/components/ui/field";
 import { Icon } from "@/components/ui/Icon.tsx";
+import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Textarea } from "@/components/ui/textarea";
 
 /** 内容为空时展示的默认二维码 */
 const DEFAULT_VALUE = "toolbox.fanfou.dev";
@@ -209,98 +217,115 @@ export const Component: FC = () => {
     });
   }, [ssid, passwordText, cardHint]);
 
-  const tabItems = [
-    {
-      key: "text",
-      label: "文本",
-      children: (
-        <Input.TextArea
-          value={text}
-          onChange={(event) => {
-            setText(event.target.value);
-          }}
-          placeholder="输入任意文本，扫码即可看到内容"
-          autoSize={{ minRows: 7, maxRows: 7 }}
-        />
-      ),
-    },
-    {
-      key: "url",
-      label: "网址",
-      children: (
-        <Input
-          value={url}
-          onChange={(event) => {
-            setUrl(event.target.value);
-          }}
-          placeholder="https://example.com"
-          allowClear
-        />
-      ),
-    },
-    {
-      key: "wifi",
-      label: "Wi-Fi",
-      children: (
-        <div className="flex flex-col gap-3">
-          <Input
-            value={ssid}
-            onChange={(event) => {
-              setSsid(event.target.value);
-            }}
-            placeholder="Wi-Fi 名称（SSID）"
-            allowClear
-          />
-          <div className="flex gap-3">
-            <Select value={encryption} options={encryptionOptions} onChange={setEncryption} className="w-52 shrink-0" />
-            <Input.Password
-              value={password}
-              onChange={(event) => {
-                setPassword(event.target.value);
-              }}
-              placeholder="Wi-Fi 密码"
-              disabled={encryption === "nopass"}
-            />
-          </div>
-          <Checkbox
-            checked={hidden}
-            onChange={(event) => {
-              setHidden(event.target.checked);
-            }}
-          >
-            隐藏网络
-          </Checkbox>
-        </div>
-      ),
-    },
-  ];
-
   return (
     <div className="px-4 pt-4 pb-8">
       <Card className="mx-auto max-w-screen-lg">
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-4">
-          <div className="sm:col-span-3">
-            <Tabs activeKey={activeKey} items={tabItems} onChange={setActiveKey} />
-          </div>
-          <div className="flex flex-col items-center gap-2 sm:col-span-1">
-            <QRCode value={payload || DEFAULT_VALUE} className="h-full w-full" />
-            <Typography.Text type="secondary" className="w-full text-xs break-all" ellipsis={{ tooltip: payload }}>
-              {payload || "内容为空，当前使用默认地址"}
-            </Typography.Text>
-          </div>
-        </div>
+        <CardContent>
+          <Tabs value={activeKey} onValueChange={setActiveKey}>
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-4">
+              <div className="sm:col-span-3">
+                <TabsList className="w-full">
+                  <TabsTrigger value="text" className="flex-1">
+                    文本
+                  </TabsTrigger>
+                  <TabsTrigger value="url" className="flex-1">
+                    网址
+                  </TabsTrigger>
+                  <TabsTrigger value="wifi" className="flex-1">
+                    Wi-Fi
+                  </TabsTrigger>
+                </TabsList>
+
+                <TabsContent value="text" className="pt-3">
+                  <Textarea
+                    value={text}
+                    onChange={(event) => {
+                      setText(event.target.value);
+                    }}
+                    placeholder="输入任意文本，扫码即可看到内容"
+                    className="min-h-44"
+                  />
+                </TabsContent>
+
+                <TabsContent value="url" className="pt-3">
+                  <Input
+                    value={url}
+                    onChange={(event) => {
+                      setUrl(event.target.value);
+                    }}
+                    placeholder="https://example.com"
+                  />
+                </TabsContent>
+
+                <TabsContent value="wifi" className="flex flex-col gap-3 pt-3">
+                  <Input
+                    value={ssid}
+                    onChange={(event) => {
+                      setSsid(event.target.value);
+                    }}
+                    placeholder="Wi-Fi 名称（SSID）"
+                  />
+                  <div className="flex gap-3">
+                    <Select
+                      items={encryptionOptions}
+                      value={encryption}
+                      onValueChange={(value) => setEncryption((value ?? "WPA") as WifiEncryption)}
+                    >
+                      <SelectTrigger className="w-52 shrink-0" aria-label="加密方式">
+                        <SelectValue placeholder="加密方式" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectGroup>
+                          {encryptionOptions.map((item) => (
+                            <SelectItem key={item.value} value={item.value}>
+                              {item.label}
+                            </SelectItem>
+                          ))}
+                        </SelectGroup>
+                      </SelectContent>
+                    </Select>
+                    <Input
+                      type="password"
+                      value={password}
+                      onChange={(event) => {
+                        setPassword(event.target.value);
+                      }}
+                      placeholder="Wi-Fi 密码"
+                      disabled={encryption === "nopass"}
+                    />
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Checkbox
+                      id="wifi-hidden"
+                      checked={hidden}
+                      onCheckedChange={(checked) => {
+                        setHidden(Boolean(checked));
+                      }}
+                    />
+                    <FieldLabel htmlFor="wifi-hidden">隐藏网络</FieldLabel>
+                  </div>
+                </TabsContent>
+              </div>
+
+              <div className="flex flex-col items-center gap-2 sm:col-span-1">
+                <div className="rounded-lg bg-white p-2">
+                  <QRCodeCanvas value={payload || DEFAULT_VALUE} size={176} level="M" />
+                </div>
+                <p className="text-muted-foreground w-full text-xs break-all" title={payload}>
+                  {payload || "内容为空，当前使用默认地址"}
+                </p>
+              </div>
+            </div>
+          </Tabs>
+        </CardContent>
       </Card>
 
       {activeKey === "wifi" ? (
         <div className="mx-auto mt-4 max-w-screen-lg">
           <div className="mb-2 flex items-center justify-between">
-            <span className="text-sm text-slate-500">卡片预览 · 导出 PNG 1200 × 760</span>
-            <Button
-              icon={<Icon name="Download" />}
-              onClick={handleSaveImage}
-              disabled={ssid.trim().length === 0}
-              type="primary"
-            >
+            <span className="text-muted-foreground text-sm">卡片预览 · 导出 PNG 1200 × 760</span>
+            <Button onClick={handleSaveImage} disabled={ssid.trim().length === 0}>
+              <Icon name="Download" />
               保存图片
             </Button>
           </div>
@@ -317,8 +342,8 @@ export const Component: FC = () => {
                 <p className="mt-3 text-[11px] leading-snug text-slate-500">{cardHint}</p>
               </div>
 
-              <div ref={cardRef}>
-                <QRCode value={wifiPayload || DEFAULT_VALUE} size={116} bordered={false} errorLevel="M" />
+              <div ref={cardRef} className="shrink-0">
+                <QRCodeCanvas value={wifiPayload || DEFAULT_VALUE} size={116} level="M" />
               </div>
             </div>
 

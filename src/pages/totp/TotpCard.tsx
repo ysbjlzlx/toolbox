@@ -1,5 +1,5 @@
-import { QRCode } from "antd";
 import type { TOTP } from "otpauth";
+import { QRCodeSVG } from "qrcode.react";
 import type { FC } from "react";
 import { useCopyToClipboard } from "usehooks-ts";
 
@@ -25,7 +25,7 @@ export const TotpCard: FC<Props> = ({ totp, token, remaining, percent }) => {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
         <div className="bg-white p-2">
           {uri ? (
-            <QRCode value={uri} size={112} bordered={false} />
+            <QRCodeSVG value={uri} size={112} level="M" />
           ) : (
             <div className="border-muted-foreground/30 text-muted-foreground flex h-28 w-28 items-center justify-center border border-dashed text-xs">
               暂无
