@@ -1,8 +1,7 @@
 "use client";
 
-import type { Monaco, OnChange, OnMount, OnValidate } from "@monaco-editor/react";
+import type { Monaco, OnChange, OnMount } from "@monaco-editor/react";
 import { Editor } from "@monaco-editor/react";
-import { Divider } from "antd";
 import type { editor } from "monaco-editor";
 import { type FC, useEffect, useRef, useState } from "react";
 import { LanguageSelect } from "@/components/monaco-editor/LanguageSelect.tsx";
@@ -55,10 +54,6 @@ export const Component: FC = () => {
     // editorRef.current?.getAction("editor.action.formatDocument")?.run();
   };
 
-  const handleEditorValidate: OnValidate = (markers) => {
-    console.log(markers);
-  };
-
   return (
     <div className="h-full">
       <div className="h-[48px] p-2">
@@ -83,13 +78,12 @@ export const Component: FC = () => {
         defaultValue={value}
         onMount={handleEditorDidMount}
         onChange={handleEditorChange}
-        onValidate={handleEditorValidate}
       />
-      <div className={cn("h-[22px] px-4 text-sm tabular-nums")}>
+      <div className={cn("text-muted-foreground flex h-[22px] items-center gap-2 px-4 text-xs tabular-nums")}>
         <span>{`Ln ${editorStatus.lineNumber}, Col ${editorStatus.column}`}</span>
-        <Divider orientation={"vertical"} />
+        <span aria-hidden className="bg-border h-3 w-px" />
         <span>{`Space ${options.tabSize}`}</span>
-        <Divider orientation={"vertical"} />
+        <span aria-hidden className="bg-border h-3 w-px" />
         <span>JSON with Comments</span>
       </div>
     </div>

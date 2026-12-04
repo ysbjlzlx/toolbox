@@ -31,15 +31,17 @@ import {
   toolbarPlugin,
   UndoRedo,
 } from "@mdxeditor/editor";
-import { Button } from "antd";
 import { type FC, useRef } from "react";
+import { useCopyToClipboard } from "usehooks-ts";
 
+import { Button } from "@/components/ui/button";
 import { Card, CardHeader } from "@/components/ui/card";
 
 import "@mdxeditor/editor/style.css";
 
 export const Component: FC = () => {
   const editorRef = useRef<MDXEditorMethods>(null);
+  const [, copyToClipboard] = useCopyToClipboard();
   const plugins = [
     headingsPlugin(),
     listsPlugin(),
@@ -88,14 +90,30 @@ export const Component: FC = () => {
     }),
   ];
   return (
-    <div>
+    <div className="p-4">
       <Card>
         <CardHeader>
-          <div className="mt-4 mb-4 flex gap-4">
-            <Button onClick={() => editorRef.current?.insertMarkdown("new markdown to insert")}>
-              Insert new markdown
+          <div className="flex gap-2">
+            <Button
+              variant="outline"
+              onClick={() => {
+                const markdown = editorRef.current?.getMarkdown() ?? "";
+                editorRef.current?.setMarkdown(`${markdown}\n\n**新的 Markdown 文本**`);
+              }}
+            >
+              追加示例文本
             </Button>
-            <Button onClick={() => console.log(editorRef.current?.getMarkdown())}>Get markdown</Button>
+            <Button
+              variant="outline"
+              onClick={() => {
+                const markdown = editorRef.current?.getMarkdown();
+                if (markdown) {
+                  copyToClipboard(markdown);
+                }
+              }}
+            >
+              复制 Markdown
+            </Button>
           </div>
         </CardHeader>
 
