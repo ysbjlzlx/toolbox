@@ -1,7 +1,7 @@
-import { Slider } from "antd";
 import { type FC, useEffect, useState } from "react";
 import { Field, FieldContent, FieldDescription, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { Slider } from "@/components/ui/slider";
 
 interface SliderFieldProps {
   id: string;
@@ -10,12 +10,11 @@ interface SliderFieldProps {
   value: number;
   min: number;
   max: number;
-  marks?: Record<number, string>;
   onChange: (value: number) => void;
 }
 
 /** 滑块 + 数字输入的统一写法：输入框保留草稿态，失焦或回车时才截断到区间内 */
-export const SliderField: FC<SliderFieldProps> = ({ id, label, description, value, min, max, marks, onChange }) => {
+export const SliderField: FC<SliderFieldProps> = ({ id, label, description, value, min, max, onChange }) => {
   const [draft, setDraft] = useState<string>(String(value));
 
   useEffect(() => {
@@ -51,7 +50,15 @@ export const SliderField: FC<SliderFieldProps> = ({ id, label, description, valu
         />
       </div>
       <FieldContent>
-        <Slider min={min} max={max} step={1} value={value} marks={marks} onChange={(next: number) => onChange(next)} />
+        <Slider
+          min={min}
+          max={max}
+          step={1}
+          value={[value]}
+          onValueChange={(next) => {
+            onChange(Array.isArray(next) ? (next[0] ?? value) : next);
+          }}
+        />
         {description ? <FieldDescription>{description}</FieldDescription> : null}
       </FieldContent>
     </Field>

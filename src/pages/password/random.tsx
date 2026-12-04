@@ -98,7 +98,6 @@ export const Random: FC = () => {
           value={generatorOptions.length}
           min={MIN_LENGTH}
           max={MAX_LENGTH}
-          marks={{ 6: "6", 16: "16", 32: "32", 64: "64" }}
           onChange={(length) => updateOptions({ length })}
         />
       </div>

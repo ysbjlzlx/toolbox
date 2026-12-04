@@ -99,7 +99,6 @@ export const Passphrase: FC = () => {
           value={count}
           min={MIN_WORDS}
           max={MAX_WORDS}
-          marks={{ 3: "3", 6: "6", 8: "8" }}
           onChange={setCount}
         />
 

@@ -30,7 +30,6 @@ export const Pin: FC = () => {
         value={length}
         min={MIN_LENGTH}
         max={MAX_LENGTH}
-        marks={{ 6: "6", 8: "8" }}
         onChange={setLength}
       />
 
