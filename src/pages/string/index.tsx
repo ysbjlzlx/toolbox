@@ -1,11 +1,12 @@
 import type { FC } from "react";
 
+import PageContainer from "@/components/PageContainer";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 export const Component: FC = () => {
   return (
-    <div className="p-4">
+    <PageContainer>
       <Card>
         <CardContent>
           <Tabs defaultValue="base-x">
@@ -18,6 +19,6 @@ export const Component: FC = () => {
           </Tabs>
         </CardContent>
       </Card>
-    </div>
+    </PageContainer>
   );
 };

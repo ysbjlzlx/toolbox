@@ -1,8 +1,8 @@
 import Quill from "quill";
 import type { FC } from "react";
 import { useCallback, useRef, useState } from "react";
-
 import CopyTextButton from "@/components/CopyTextButton";
+import PageContainer from "@/components/PageContainer";
 import { Card, CardContent } from "@/components/ui/card";
 
 import "quill/dist/quill.snow.css";
@@ -31,8 +31,8 @@ export const Component: FC = () => {
   }, []);
 
   return (
-    <div className="flex h-full flex-col p-4">
-      <Card className="mb-4">
+    <PageContainer size="wide" className="overflow-hidden">
+      <Card className="shrink-0">
         <CardContent className="flex items-center justify-between gap-3">
           <p className="text-muted-foreground text-sm">在下方编辑，复制的是语义化 HTML</p>
           <CopyTextButton text={value} icon={false}>
@@ -40,12 +40,12 @@ export const Component: FC = () => {
           </CopyTextButton>
         </CardContent>
       </Card>
-      <div ref={quillRef} className="flex-1 overflow-auto rounded-lg bg-white">
+      <div ref={quillRef} className="min-h-0 flex-1 overflow-auto rounded-lg border bg-white">
         <h2>Demo Content</h2>
         <p>
           Preset build with <code>snow</code> theme, and some common formats.
         </p>
       </div>
-    </div>
+    </PageContainer>
   );
 };

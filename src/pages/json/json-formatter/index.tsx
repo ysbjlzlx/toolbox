@@ -5,7 +5,7 @@ import { Editor } from "@monaco-editor/react";
 import type { editor } from "monaco-editor";
 import { type FC, useEffect, useRef, useState } from "react";
 import { LanguageSelect } from "@/components/monaco-editor/LanguageSelect.tsx";
-import { cn } from "@/lib/utils.ts";
+import PageContainer from "@/components/PageContainer";
 import useJSONFormatterStore from "@/stores/JSONFormatterStore.ts";
 
 export const Component: FC = () => {
@@ -55,37 +55,39 @@ export const Component: FC = () => {
   };
 
   return (
-    <div className="h-full">
-      <div className="h-[48px] p-2">
+    <PageContainer size="wide" className="overflow-hidden gap-3">
+      <div className="shrink-0">
         <LanguageSelect value={language} onChange={setLanguage} />
       </div>
-      <Editor
-        height="calc(100% - 70px)"
-        language={language}
-        options={{
-          automaticLayout: true,
-          tabSize: options.tabSize,
-          //  formatOnPaste: true,
-          formatOnType: true,
-          stickyTabStops: true,
-          stickyScroll: {
-            enabled: true,
-            maxLineCount: 10,
-            defaultModel: "foldingProviderModel",
-          },
-        }}
-        theme="light"
-        defaultValue={value}
-        onMount={handleEditorDidMount}
-        onChange={handleEditorChange}
-      />
-      <div className={cn("text-muted-foreground flex h-[22px] items-center gap-2 px-4 text-xs tabular-nums")}>
+      <div className="min-h-0 flex-1 overflow-hidden rounded-lg border">
+        <Editor
+          height="100%"
+          language={language}
+          options={{
+            automaticLayout: true,
+            tabSize: options.tabSize,
+            //  formatOnPaste: true,
+            formatOnType: true,
+            stickyTabStops: true,
+            stickyScroll: {
+              enabled: true,
+              maxLineCount: 10,
+              defaultModel: "foldingProviderModel",
+            },
+          }}
+          theme="light"
+          defaultValue={value}
+          onMount={handleEditorDidMount}
+          onChange={handleEditorChange}
+        />
+      </div>
+      <div className="text-muted-foreground flex shrink-0 items-center gap-2 text-xs tabular-nums">
         <span>{`Ln ${editorStatus.lineNumber}, Col ${editorStatus.column}`}</span>
         <span aria-hidden className="bg-border h-3 w-px" />
         <span>{`Space ${options.tabSize}`}</span>
         <span aria-hidden className="bg-border h-3 w-px" />
         <span>JSON with Comments</span>
       </div>
-    </div>
+    </PageContainer>
   );
 };

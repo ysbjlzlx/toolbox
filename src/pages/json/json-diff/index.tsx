@@ -1,9 +1,8 @@
 import { DiffEditor, type DiffOnMount, type Monaco } from "@monaco-editor/react";
 import type { editor } from "monaco-editor";
 import { type FC, useRef } from "react";
-
 import { LanguageSelect } from "@/components/monaco-editor/LanguageSelect.tsx";
-import { cn } from "@/lib/utils.ts";
+import PageContainer from "@/components/PageContainer";
 import useJsonDiffStore from "@/stores/JsonDiffStore.ts";
 
 export const Component: FC = () => {
@@ -32,13 +31,13 @@ export const Component: FC = () => {
   };
 
   return (
-    <div className={cn("h-full")}>
-      <div className="h-[48px] p-2">
+    <PageContainer size="wide" className="overflow-hidden gap-3">
+      <div className="shrink-0">
         <LanguageSelect value={language} onChange={setLanguage} />
       </div>
-      <div className="h-[calc(100%-48px)]">
+      <div className="min-h-0 flex-1 overflow-hidden rounded-lg border">
         <DiffEditor language={language} onMount={onMount} options={{ originalEditable: true, readOnly: false }} />
       </div>
-    </div>
+    </PageContainer>
   );
 };

@@ -10,6 +10,7 @@ import "ace-builds/src-noconflict/mode-json";
 import "ace-builds/src-noconflict/mode-json5";
 import "ace-builds/src-noconflict/theme-textmate";
 
+import PageContainer from "@/components/PageContainer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -252,7 +253,7 @@ export const Component = () => {
   const jsonResult = useMemo(() => (excelRows.length > 0 ? JSON.stringify(excelRows, null, 2) : ""), [excelRows]);
 
   return (
-    <div className="mx-auto max-w-screen-xl px-4 pt-4">
+    <PageContainer size="wide">
       <Card>
         <CardContent>
           <Tabs value={activeKey} onValueChange={setActiveKey}>
@@ -388,6 +389,6 @@ export const Component = () => {
           </Tabs>
         </CardContent>
       </Card>
-    </div>
+    </PageContainer>
   );
 };

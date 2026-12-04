@@ -1,6 +1,7 @@
 import type { FC } from "react";
 import { useMemo, useState } from "react";
 
+import PageContainer from "@/components/PageContainer";
 import type { PlaceholderConfig } from "@/components/placeholder";
 import LocalImage from "@/components/placeholder/LocalImage.tsx";
 import RemotePreview from "@/components/placeholder/RemotePreview.tsx";
@@ -95,8 +96,8 @@ export const Component: FC = () => {
   };
 
   return (
-    <div className="mx-auto max-w-6xl p-4">
-      <header className="mb-4">
+    <PageContainer size="wide">
+      <header className="shrink-0">
         <p className="text-muted-foreground text-sm">
           调好尺寸与配色实时预览。本地生成可直接导出图片，在线服务则复制链接贴到代码里。
         </p>
@@ -222,6 +223,6 @@ export const Component: FC = () => {
           </CardContent>
         </Card>
       </div>
-    </div>
+    </PageContainer>
   );
 };

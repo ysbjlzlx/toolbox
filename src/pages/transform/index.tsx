@@ -1,6 +1,7 @@
 import type { FC } from "react";
 import { useEffect, useState } from "react";
 
+import PageContainer from "@/components/PageContainer";
 import { Card, CardContent } from "@/components/ui/card";
 import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -46,8 +47,8 @@ export const Component: FC = () => {
   }, [bitRateValue, bitRateUnit, byteRateUnit]);
 
   return (
-    <div className="h-full p-4">
-      <Card className="mx-auto max-w-4xl">
+    <PageContainer>
+      <Card>
         <CardContent className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <Field>
             <FieldLabel htmlFor="bit-rate">宽带大小</FieldLabel>
@@ -107,6 +108,6 @@ export const Component: FC = () => {
           </Field>
         </CardContent>
       </Card>
-    </div>
+    </PageContainer>
   );
 };

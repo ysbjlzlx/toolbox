@@ -10,6 +10,7 @@ import "ace-builds/src-noconflict/mode-xml";
 import "ace-builds/src-noconflict/mode-yaml";
 import "ace-builds/src-noconflict/theme-monokai";
 
+import PageContainer from "@/components/PageContainer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -57,7 +58,7 @@ export const Component = () => {
   };
 
   return (
-    <div className="flex h-[calc(100dvh-64px)] flex-col gap-4 p-4">
+    <PageContainer size="wide" className="overflow-hidden">
       <Card className="shrink-0">
         <CardContent className="flex flex-wrap items-center gap-4">
           <Select
@@ -98,7 +99,7 @@ export const Component = () => {
         </CardContent>
       </Card>
 
-      <div className="min-h-0 flex-1 overflow-hidden rounded-lg">
+      <div className="min-h-0 flex-1 overflow-hidden rounded-lg border">
         <AceEditor
           width="100%"
           height="100%"
@@ -111,6 +112,6 @@ export const Component = () => {
           commands={commands}
         />
       </div>
-    </div>
+    </PageContainer>
   );
 };

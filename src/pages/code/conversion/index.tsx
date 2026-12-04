@@ -6,6 +6,7 @@ import type { IAceOptions } from "react-ace";
 import AceEditor from "react-ace";
 import YAML from "yaml";
 
+import PageContainer from "@/components/PageContainer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Icon } from "@/components/ui/Icon.tsx";
@@ -96,8 +97,8 @@ export const Component = () => {
   };
 
   return (
-    <div className="mx-auto flex h-full max-w-screen-xl flex-col p-4">
-      <Card>
+    <PageContainer size="wide" className="overflow-hidden">
+      <Card className="shrink-0">
         <CardContent className="flex flex-wrap items-center gap-3">
           <Select items={typeOptions} value={sourceType} onValueChange={(value) => setSourceType(value ?? "json")}>
             <SelectTrigger className="w-[150px]">
@@ -137,13 +138,13 @@ export const Component = () => {
         </CardContent>
       </Card>
 
-      <div className="mt-4 grid flex-1 grid-cols-1 gap-4 md:grid-cols-2">
+      <div className="grid min-h-0 flex-1 grid-cols-1 gap-4 md:grid-cols-2">
         <AceEditor
           mode={sourceType}
           theme="monokai"
           width="100%"
           height=""
-          className="h-full rounded-lg"
+          className="h-full rounded-lg border"
           setOptions={options}
           value={sourceValue}
           onChange={setSourceValue}
@@ -153,12 +154,12 @@ export const Component = () => {
           theme="monokai"
           width="100%"
           height=""
-          className="h-full rounded-lg"
+          className="h-full rounded-lg border"
           setOptions={targetAceEditorOptions}
           value={targetValue}
           onChange={setTargetValue}
         />
       </div>
-    </div>
+    </PageContainer>
   );
 };

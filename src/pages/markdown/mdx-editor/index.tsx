@@ -34,6 +34,7 @@ import {
 import { type FC, useRef } from "react";
 import { useCopyToClipboard } from "usehooks-ts";
 
+import PageContainer from "@/components/PageContainer";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader } from "@/components/ui/card";
 
@@ -90,7 +91,7 @@ export const Component: FC = () => {
     }),
   ];
   return (
-    <div className="p-4">
+    <PageContainer>
       <Card>
         <CardHeader>
           <div className="flex gap-2">
@@ -124,6 +125,6 @@ export const Component: FC = () => {
           plugins={plugins}
         />
       </Card>
-    </div>
+    </PageContainer>
   );
 };

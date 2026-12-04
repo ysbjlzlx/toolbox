@@ -2,6 +2,7 @@ import { QRCodeCanvas } from "qrcode.react";
 import type { FC } from "react";
 import { useCallback, useMemo, useRef, useState } from "react";
 
+import PageContainer from "@/components/PageContainer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -218,8 +219,8 @@ export const Component: FC = () => {
   }, [ssid, passwordText, cardHint]);
 
   return (
-    <div className="px-4 pt-4 pb-8">
-      <Card className="mx-auto max-w-screen-lg">
+    <PageContainer>
+      <Card>
         <CardContent>
           <Tabs value={activeKey} onValueChange={setActiveKey}>
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-4">
@@ -351,6 +352,6 @@ export const Component: FC = () => {
           </div>
         </div>
       ) : null}
-    </div>
+    </PageContainer>
   );
 };

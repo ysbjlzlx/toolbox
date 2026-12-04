@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router";
+import PageContainer from "@/components/PageContainer";
 import { Card } from "@/components/ui/card";
 import { Icon } from "@/components/ui/Icon.tsx";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -41,7 +42,7 @@ export const Component = () => {
   };
 
   return (
-    <div className="p-4">
+    <PageContainer>
       <Card className="gap-0 py-0">
         <Tabs value={activeTabKey} onValueChange={onTabChange}>
           <TabsList variant="line" className="h-11 w-full justify-start gap-1 border-b px-3">
@@ -65,6 +66,6 @@ export const Component = () => {
           </div>
         </Tabs>
       </Card>
-    </div>
+    </PageContainer>
   );
 };

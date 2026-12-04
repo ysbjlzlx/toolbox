@@ -2,6 +2,7 @@ import { useLocalStorageState } from "ahooks";
 import { nanoid } from "nanoid";
 import { type FC, useEffect, useState } from "react";
 
+import PageContainer from "@/components/PageContainer";
 import { Card } from "@/components/ui/card";
 import { AccountList } from "./AccountList";
 import { DetailInfo } from "./DetailInfo";
@@ -55,7 +56,7 @@ export const Component: FC = () => {
   };
 
   return (
-    <div className="p-4">
+    <PageContainer>
       <Card className="gap-0 overflow-hidden py-0">
         <div className="grid lg:grid-cols-[300px_minmax(0,1fr)]">
           <div className="border-b lg:border-r lg:border-b-0">
@@ -82,6 +83,6 @@ export const Component: FC = () => {
           </div>
         </div>
       </Card>
-    </div>
+    </PageContainer>
   );
 };

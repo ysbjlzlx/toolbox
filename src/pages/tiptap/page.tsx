@@ -13,6 +13,7 @@ import type { FC, ReactNode } from "react";
 import { useCallback, useMemo } from "react";
 import { useCopyToClipboard } from "usehooks-ts";
 
+import PageContainer from "@/components/PageContainer";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -326,11 +327,13 @@ export const Component: FC = () => {
   });
 
   return (
-    <div className="flex h-full flex-col overflow-hidden rounded-lg border">
-      <MenuBar editor={editor} />
-      <div className="min-h-0 flex-1 overflow-auto">
-        <EditorContent editor={editor} className="px-4 py-3" />
+    <PageContainer size="wide" className="overflow-hidden">
+      <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-lg border">
+        <MenuBar editor={editor} />
+        <div className="min-h-0 flex-1 overflow-auto">
+          <EditorContent editor={editor} className="px-4 py-3" />
+        </div>
       </div>
-    </div>
+    </PageContainer>
   );
 };

@@ -1,5 +1,6 @@
 import { useCallback, useState } from "react";
 
+import PageContainer from "@/components/PageContainer";
 import TextResultBox from "@/components/TextResultBox.tsx";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -30,7 +31,7 @@ export const Component = () => {
   }, [type, plain]);
 
   return (
-    <div className="mx-auto max-w-3xl p-4">
+    <PageContainer size="narrow">
       <Card>
         <CardContent className="flex flex-col gap-4">
           <Tabs value={type} onValueChange={(value) => setType(value as BaseType)}>
@@ -63,6 +64,6 @@ export const Component = () => {
           <TextResultBox title="结果" text={target} />
         </CardContent>
       </Card>
-    </div>
+    </PageContainer>
   );
 };

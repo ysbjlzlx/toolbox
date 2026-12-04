@@ -12,6 +12,7 @@ import type { ChangeEvent } from "react";
 import { useEffect, useState } from "react";
 
 import InputCopyable from "@/components/InputCopyable.tsx";
+import PageContainer from "@/components/PageContainer";
 import { Card, CardContent } from "@/components/ui/card";
 import { Icon } from "@/components/ui/Icon.tsx";
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group";
@@ -64,8 +65,8 @@ export const Component = () => {
   }, [input]);
 
   return (
-    <div className="p-4">
-      <Card className="mx-auto max-w-3xl">
+    <PageContainer size="narrow">
+      <Card>
         <CardContent className="flex flex-col gap-4">
           <InputGroup className="h-9">
             <InputGroupInput
@@ -87,6 +88,6 @@ export const Component = () => {
           </div>
         </CardContent>
       </Card>
-    </div>
+    </PageContainer>
   );
 };

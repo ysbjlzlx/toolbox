@@ -3,8 +3,8 @@ import { sha256 as SHA256, sha512 as SHA512 } from "@noble/hashes/sha2.js";
 import { bytesToHex } from "@noble/hashes/utils.js";
 import type { FC } from "react";
 import { useEffect, useState } from "react";
-
 import InputCopyable from "@/components/InputCopyable.tsx";
+import PageContainer from "@/components/PageContainer";
 import { Card, CardContent } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 
@@ -36,8 +36,8 @@ export const Component: FC = () => {
   }, [plainText]);
 
   return (
-    <div className="p-4">
-      <Card className="mx-auto max-w-3xl">
+    <PageContainer size="narrow">
+      <Card>
         <CardContent className="flex flex-col gap-4">
           <div className="flex flex-col gap-1.5">
             <Textarea
@@ -59,6 +59,6 @@ export const Component: FC = () => {
           </div>
         </CardContent>
       </Card>
-    </div>
+    </PageContainer>
   );
 };

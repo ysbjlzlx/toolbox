@@ -1,6 +1,7 @@
 import { last } from "es-toolkit";
 import { useState } from "react";
 
+import PageContainer from "@/components/PageContainer";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/Icon.tsx";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -34,39 +35,41 @@ export const Component = () => {
   };
 
   return (
-    <Tabs value={activeKey} onValueChange={setActiveKey} className="h-[calc(100dvh-64px)] gap-0">
-      <div className="flex shrink-0 items-center gap-2 px-4 pt-3">
-        <TabsList className="h-9 flex-wrap justify-start">
-          {jsonTabs.map((key) => (
-            <div key={key} className="relative flex items-center">
-              <TabsTrigger value={key} className="pr-7 pl-3">
-                {`Tab ${key}`}
-              </TabsTrigger>
-              <Button
-                variant="ghost"
-                size="icon-xs"
-                aria-label={`关闭 Tab ${key}`}
-                className="text-muted-foreground hover:text-foreground absolute right-1"
-                onClick={(event) => {
-                  event.stopPropagation();
-                  remove(key);
-                }}
-              >
-                <Icon name="X" className="h-3 w-3" />
-              </Button>
-            </div>
-          ))}
-        </TabsList>
-        <Button variant="ghost" size="icon-sm" aria-label="新建标签页" onClick={add}>
-          <Icon name="Plus" />
-        </Button>
-      </div>
+    <PageContainer size="wide" className="overflow-hidden">
+      <Tabs value={activeKey} onValueChange={setActiveKey} className="flex min-h-0 flex-1 flex-col gap-3">
+        <div className="flex shrink-0 items-center gap-2">
+          <TabsList className="h-9 flex-wrap justify-start">
+            {jsonTabs.map((key) => (
+              <div key={key} className="relative flex items-center">
+                <TabsTrigger value={key} className="pr-7 pl-3">
+                  {`Tab ${key}`}
+                </TabsTrigger>
+                <Button
+                  variant="ghost"
+                  size="icon-xs"
+                  aria-label={`关闭 Tab ${key}`}
+                  className="text-muted-foreground hover:text-foreground absolute right-1"
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    remove(key);
+                  }}
+                >
+                  <Icon name="X" className="h-3 w-3" />
+                </Button>
+              </div>
+            ))}
+          </TabsList>
+          <Button variant="ghost" size="icon-sm" aria-label="新建标签页" onClick={add}>
+            <Icon name="Plus" />
+          </Button>
+        </div>
 
-      {jsonTabs.map((key) => (
-        <TabsContent key={key} value={key} className="min-h-0 flex-1 overflow-hidden px-4 pt-2">
-          <JsonEditor idx={key} />
-        </TabsContent>
-      ))}
-    </Tabs>
+        {jsonTabs.map((key) => (
+          <TabsContent key={key} value={key} className="min-h-0 flex-1 overflow-hidden rounded-lg border p-2">
+            <JsonEditor idx={key} />
+          </TabsContent>
+        ))}
+      </Tabs>
+    </PageContainer>
   );
 };

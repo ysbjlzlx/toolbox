@@ -8,6 +8,7 @@ import { useEditor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import type { FC } from "react";
 import { Link, RichTextEditor } from "@/components/editor";
+import PageContainer from "@/components/PageContainer";
 import "@/components/editor/style.css";
 
 export function MyEditor() {
@@ -77,8 +78,8 @@ export function MyEditor() {
 
 export const Component: FC = () => {
   return (
-    <div className="pt-16">
+    <PageContainer size="wide" className="overflow-hidden">
       <MyEditor />
-    </div>
+    </PageContainer>
   );
 };

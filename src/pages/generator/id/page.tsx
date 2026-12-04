@@ -6,6 +6,7 @@ import type { FC } from "react";
 import { useState } from "react";
 import { v4 as uuidv4 } from "uuid";
 
+import PageContainer from "@/components/PageContainer";
 import TextResultBox from "@/components/TextResultBox.tsx";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -43,7 +44,7 @@ export const Component: FC = () => {
   const [result, setResult] = useState<string>(() => generate("cuid"));
 
   return (
-    <div className="mx-auto max-w-3xl p-4">
+    <PageContainer size="narrow">
       <Card>
         <CardContent className="flex flex-col gap-4">
           <Tabs
@@ -70,6 +71,6 @@ export const Component: FC = () => {
           <TextResultBox title="结果" text={result} />
         </CardContent>
       </Card>
-    </div>
+    </PageContainer>
   );
 };
