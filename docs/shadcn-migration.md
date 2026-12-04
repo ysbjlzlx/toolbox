@@ -1,0 +1,81 @@
+# 从 antd 迁移到 shadcn/ui
+
+目标：UI 层只保留 shadcn/ui + Tailwind，antd 作为待拆除的过渡依赖，最终从 `package.json` 移除。
+
+## 一、`src/components/ui` 目录约定
+
+1. `ui/` 只放 `pnpm dlx shadcn@latest add <组件>` 产出的原始代码，**不做手改**。
+2. 需要不同的外观或行为，按以下优先级处理：
+   - 传 `className`、`size`、`variant` 等 props；
+   - 调整 `src/globals.css` 里的 CSS 变量（`--radius`、`--radius-*`、配色、字体）；
+   - 在外层写业务包裹组件（放在 `src/components/`），不修改 `ui/` 里的文件。
+3. 官方组件确实有缺陷时：
+   - 先考虑升级或重新拉取能否解决；
+   - 仍无法解决，则把该组件从 `ui/` 复制到 `src/components/` 下自维护并重命名，`ui/` 内保留官方版本。
+4. 视觉不要求和迁移前一致，以 shadcn 官方默认（尺寸、间距、圆角）为准，避免为了复刻 antd 密度写覆盖样式。
+
+### 当前主题调整记录
+
+- `--radius: 0.5rem`；`--radius-4xl` 从 `calc(var(--radius) * 2.6)` 覆盖为 `0.5rem`。原因是 maia 预设把 `rounded-4xl` 用在 `input`/`button`/`select`/`tabs` 上，原值 26px 会让输入框呈胶囊形。
+- 如需整体更换设计语言，改 `components.json` 的 `style`（当前 `base-maia`）并重新拉取组件，而不是手改 class。
+
+## 二、组件映射
+
+| antd | 替代方案 |
+| --- | --- |
+| `Card` / `Button` / `Input` / `Checkbox` | shadcn 同名组件（已安装） |
+| `Space` | `flex gap-*` |
+| `Divider` | `Separator` |
+| `Typography` | 原生标签 + `text-muted-foreground` |
+| `Spin` | `Loading` / `Skeleton` |
+| `Segmented` | `Tabs` 或 `ToggleGroup` |
+| `InputNumber` | `Input type="number"` |
+| `Select` / `Tabs` / `Tooltip` / `Dropdown` | `select` / `tabs` / `tooltip` / `dropdown-menu`（已安装） |
+| `Select`（可搜索，如语言选择） | `combobox`（已安装） |
+| `Alert` | `border` + `text-destructive` 的内联提示 |
+| `Form` | 受控 state + `Field` |
+| `QRCode` | `qrcode.react` |
+| `Slider` | 原生 `input[type=range]` + 自绘刻度 |
+| `Table` | TanStack Table |
+| `Upload` | 原生 `input[type=file]` + 拖拽区 |
+
+## 三、阶段与验收
+
+每阶段独立提交，提交前跑 `pnpm exec biome check --write <改动文件>`、`pnpm exec tsc -b`、`pnpm exec vite build`。
+
+### 阶段 0：地基
+
+- [x] `globals.css` 调整 `--radius` 与 `--radius-4xl`（仅改 CSS 变量，不动组件）
+- [ ] biome 增加 `noRestrictedImports`，禁止新代码 import `antd`，存量文件进白名单
+- [ ] 删除未被引用的 `src/components/ui/slider.tsx`（本地改过的版本，按约定不应保留）
+
+### 阶段 1：公共组件（已完成）
+
+- [x] `CopyTextButton`：antd `Button` + `App.useApp()` → shadcn `Button` + `useCopyToClipboard`，复制后 2 秒显示「已复制」；顺带修复原先缺失 `<App>` 导致复制提示不生效的问题
+- [x] `InputCopyable`：`Space.Compact` → `InputGroup`
+- [x] `Loading`：`Spin` → `Skeleton`
+- [x] `NotFound`：`Typography` → 原生标签 + 返回首页链接
+- [x] `TextResultBox`：antd `Card` + `TextArea` → `Card` + `textarea`，字符数改为右下角统计
+- [x] `monaco-editor/LanguageSelect`：antd `Select`（showSearch）→ 官方 `combobox`（`dlx add combobox`，未改动其他 ui 文件）
+
+验收：`grep -r 'from "antd"' src/components` 无结果。
+
+### 阶段 2：轻页面
+
+`base64`、`code/conversion`、`generator/id`、`string`、`timestamp`、`url`、`transform`、`writer`、`hash`、`json/json-formatter`、`markdown/mdx-editor`、`tiptap`、`image/qrcode`、`totp`、`password`（Slider）。
+
+### 阶段 3：重页面
+
+- `json/excel`：`Table` → TanStack Table，`Upload` → 原生；`xlsx` 解析逻辑不动
+- `code/formatter`：`Form` → 受控 state
+- `json/json-editor`：`Dropdown` → `dropdown-menu`
+
+### 阶段 4：卸载
+
+`pnpm remove antd @ant-design/cssinjs`，移除 `main.tsx` 的 `StyleProvider`、`globals.css` 的 `antd` layer，检查亮/暗色与移动端。
+
+## 四、antd 使用白名单
+
+迁移完成一个文件就从这里删除。当前 18 个文件（公共组件已清零）：
+
+- 页面：`pages/base64/page.tsx`、`pages/code/conversion/index.tsx`、`pages/code/formatter/index.tsx`、`pages/generator/id/page.tsx`、`pages/hash/page.tsx`、`pages/image/qrcode/page.tsx`、`pages/json/excel/page.tsx`、`pages/json/json-editor/index.tsx`、`pages/json/json-formatter/index.tsx`、`pages/markdown/mdx-editor/index.tsx`、`pages/password/shared.tsx`、`pages/string/index.tsx`、`pages/timestamp/page.tsx`、`pages/tiptap/page.tsx`、`pages/totp/TotpCard.tsx`、`pages/transform/index.tsx`、`pages/url/page.tsx`、`pages/writer/page.tsx`

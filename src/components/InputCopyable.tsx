@@ -1,20 +1,26 @@
-import { Input, Space } from "antd";
 import CopyTextButton from "@/components/CopyTextButton";
+import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from "@/components/ui/input-group";
 
 export interface Props {
   value?: string;
   tag?: string | null;
 }
 
-const InputCopyable = (props: Props) => {
+const InputCopyable = ({ value, tag }: Props) => {
   return (
-    <div className="my-4">
-      <Space.Compact block>
-        <Space.Addon>{props.tag}</Space.Addon>
-        <Input value={props.value || ""} showCount />
-        <CopyTextButton text={props.value} />
-      </Space.Compact>
-    </div>
+    <InputGroup className="my-4 h-9">
+      {tag ? (
+        <InputGroupAddon>
+          <InputGroupText>{tag}</InputGroupText>
+        </InputGroupAddon>
+      ) : null}
+      <InputGroupInput readOnly value={value ?? ""} />
+      <InputGroupAddon align="inline-end">
+        <CopyTextButton text={value} icon={false} variant="ghost" size="sm">
+          复制
+        </CopyTextButton>
+      </InputGroupAddon>
+    </InputGroup>
   );
 };
 
