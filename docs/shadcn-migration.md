@@ -62,7 +62,7 @@
 
 ### 阶段 2：轻页面
 
-进度：`base64`、`code/conversion`、`generator/id`、`string` 已完成（Tabs 替 Segmented，Select 替 antd Select）；`timestamp`、`url`、`transform`、`writer`、`hash` 已完成（InputGroup / Textarea / Field + Input + Select 替 Space.Compact / InputNumber）；`json/json-formatter`、`markdown/mdx-editor` 已完成（Divider 改分隔线、antd Button 改 shadcn Button）；`json/json-editor` 已完成（antd 可编辑 Tabs 改 shadcn Tabs + 自定义关闭/新增按钮，移除隐藏未启用的上传/下载下拉菜单）；`code/formatter` 已完成（antd Form/Select/Checkbox 改 Field + shadcn Select + Checkbox）。
+进度：`base64`、`code/conversion`、`generator/id`、`string` 已完成（Tabs 替 Segmented，Select 替 antd Select）；`timestamp`、`url`、`transform`、`writer`、`hash` 已完成（InputGroup / Textarea / Field + Input + Select 替 Space.Compact / InputNumber）；`json/json-formatter`、`markdown/mdx-editor` 已完成（Divider 改分隔线、antd Button 改 shadcn Button）；`json/json-editor` 已完成（antd 可编辑 Tabs 改 shadcn Tabs + 自定义关闭/新增按钮，移除隐藏未启用的上传/下载下拉菜单）；`code/formatter` 已完成（antd Form/Select/Checkbox 改 Field + shadcn Select + Checkbox）；`json/excel` 已完成（antd Table 改 TanStack Table v9 原生 API（tableFeatures + useTable + table.FlexRender）+ shadcn Table，Upload 改原生 file input，Tabs/Select/Alert 改 shadcn 组件；CSV 按 UTF-8 文本解析修复中文乱码）。
 
 `base64`、`code/conversion`、`generator/id`、`string`、`timestamp`、`url`、`transform`、`writer`、`hash`、`json/json-formatter`、`markdown/mdx-editor`、`tiptap`、`image/qrcode`、`totp`、`password`（Slider）。
 
@@ -80,4 +80,4 @@
 
 迁移完成一个文件就从这里删除。当前 14 个文件（公共组件已清零）：
 
-- 页面：`pages/image/qrcode/page.tsx`、`pages/json/excel/page.tsx`、`pages/password/shared.tsx`、`pages/tiptap/page.tsx`、`pages/totp/TotpCard.tsx`
+- 页面：`pages/image/qrcode/page.tsx`、`pages/password/shared.tsx`、`pages/tiptap/page.tsx`、`pages/totp/TotpCard.tsx`
