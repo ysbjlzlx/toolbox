@@ -46,8 +46,7 @@
 ### 阶段 0：地基
 
 - [x] `globals.css` 调整 `--radius` 与 `--radius-4xl`（仅改 CSS 变量，不动组件）
-- [ ] biome 增加 `noRestrictedImports`，禁止新代码 import `antd`，存量文件进白名单
-- [ ] 删除未被引用的 `src/components/ui/slider.tsx`（本地改过的版本，按约定不应保留）
+- [x] ~~biome 增加 `noRestrictedImports`，禁止新代码 import `antd`，存量文件进白名单~~（antd 已完全移除，该守卫不再需要）
 
 ### 阶段 1：公共组件（已完成）
 

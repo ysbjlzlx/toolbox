@@ -75,10 +75,6 @@ export default defineConfig({
         codeSplitting: {
           groups: [
             {
-              test: /node_modules\/antd/,
-              name: "antd",
-            },
-            {
               test: /node_modules\/vanilla-jsoneditor/,
               name: "json-editor",
             },
