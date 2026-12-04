@@ -1,5 +1,3 @@
-import type { SelectProps } from "antd";
-import { Button, Card, Select } from "antd";
 import XMLBuilder from "fast-xml-builder";
 import { XMLParser } from "fast-xml-parser";
 import * as LosslessJSON from "lossless-json";
@@ -8,7 +6,10 @@ import type { IAceOptions } from "react-ace";
 import AceEditor from "react-ace";
 import YAML from "yaml";
 
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import { Icon } from "@/components/ui/Icon.tsx";
+import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { format } from "@/utils/formatter.ts";
 
 import "ace-builds/src-noconflict/ext-searchbox";
@@ -17,7 +18,7 @@ import "ace-builds/src-noconflict/mode-xml";
 import "ace-builds/src-noconflict/mode-yaml";
 import "ace-builds/src-noconflict/theme-monokai";
 
-const CodeTypeOptions: SelectProps["options"] = [
+const typeOptions = [
   { label: "JSON", value: "json" },
   { label: "YAML", value: "yaml" },
   { label: "XML", value: "xml" },
@@ -36,6 +37,7 @@ const targetAceEditorOptions: IAceOptions = {
   wrap: true,
   showLineNumbers: true,
 };
+
 export const Component = () => {
   const [sourceType, setSourceType] = useState<string>("json");
   const [targetType, setTargetType] = useState<string>("yaml");
@@ -47,6 +49,7 @@ export const Component = () => {
     setTargetType(sourceType);
     setSourceType(targetTypeTmp);
   };
+
   const onClickConversionBtn = () => {
     if (sourceValue === undefined || sourceValue === "") {
       return;
@@ -91,49 +94,70 @@ export const Component = () => {
       alert(e);
     }
   };
+
   return (
-    <div className="mx-auto flex h-full max-w-screen-xl flex-col">
+    <div className="mx-auto flex h-full max-w-screen-xl flex-col p-4">
       <Card>
-        <div className="flex gap-4">
-          <div className="max-w-[150px] flex-auto">
-            <Select options={CodeTypeOptions} value={sourceType} onSelect={setSourceType} className="w-full" />
-          </div>
-          <div className="flex-auto flex-shrink-0 flex-grow-0">
-            <Button icon={<Icon name="ArrowLeftRight" />} onClick={onClickSyncAltBtn} />
-          </div>
-          <div className="max-w-[150px] flex-auto">
-            <Select options={CodeTypeOptions} value={targetType} onSelect={setTargetType} className="w-full" />
-          </div>
-          <div className="flex-auto">
-            <Button onClick={onClickConversionBtn}>转换</Button>
-          </div>
-        </div>
+        <CardContent className="flex flex-wrap items-center gap-3">
+          <Select items={typeOptions} value={sourceType} onValueChange={(value) => setSourceType(value ?? "json")}>
+            <SelectTrigger className="w-[150px]">
+              <SelectValue placeholder="源格式" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectGroup>
+                {typeOptions.map((item) => (
+                  <SelectItem key={item.value} value={item.value}>
+                    {item.label}
+                  </SelectItem>
+                ))}
+              </SelectGroup>
+            </SelectContent>
+          </Select>
+
+          <Button variant="outline" size="icon" aria-label="交换源与目标格式" onClick={onClickSyncAltBtn}>
+            <Icon name="ArrowLeftRight" />
+          </Button>
+
+          <Select items={typeOptions} value={targetType} onValueChange={(value) => setTargetType(value ?? "yaml")}>
+            <SelectTrigger className="w-[150px]">
+              <SelectValue placeholder="目标格式" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectGroup>
+                {typeOptions.map((item) => (
+                  <SelectItem key={item.value} value={item.value}>
+                    {item.label}
+                  </SelectItem>
+                ))}
+              </SelectGroup>
+            </SelectContent>
+          </Select>
+
+          <Button onClick={onClickConversionBtn}>转换</Button>
+        </CardContent>
       </Card>
+
       <div className="mt-4 grid flex-1 grid-cols-1 gap-4 md:grid-cols-2">
-        <div>
-          <AceEditor
-            mode={sourceType}
-            theme="monokai"
-            width="100%"
-            height=""
-            className="h-full rounded-[8px]"
-            setOptions={options}
-            value={sourceValue}
-            onChange={setSourceValue}
-          />
-        </div>
-        <div>
-          <AceEditor
-            mode={targetType}
-            theme="monokai"
-            width="100%"
-            height=""
-            className="h-full rounded-[8px]"
-            setOptions={targetAceEditorOptions}
-            value={targetValue}
-            onChange={setTargetValue}
-          />
-        </div>
+        <AceEditor
+          mode={sourceType}
+          theme="monokai"
+          width="100%"
+          height=""
+          className="h-full rounded-lg"
+          setOptions={options}
+          value={sourceValue}
+          onChange={setSourceValue}
+        />
+        <AceEditor
+          mode={targetType}
+          theme="monokai"
+          width="100%"
+          height=""
+          className="h-full rounded-lg"
+          setOptions={targetAceEditorOptions}
+          value={targetValue}
+          onChange={setTargetValue}
+        />
       </div>
     </div>
   );

@@ -1,12 +1,22 @@
-import { Card, Segmented, type SegmentedProps } from "antd";
 import type { FC } from "react";
 
-const segmentedOptions: SegmentedProps["options"] = [{ label: "Base-X", value: "base-x" }];
+import { Card, CardContent } from "@/components/ui/card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+
 export const Component: FC = () => {
   return (
     <div className="p-4">
       <Card>
-        <Segmented options={segmentedOptions} />
+        <CardContent>
+          <Tabs defaultValue="base-x">
+            <TabsList>
+              <TabsTrigger value="base-x">Base-X</TabsTrigger>
+            </TabsList>
+            <TabsContent value="base-x">
+              <p className="text-muted-foreground text-sm">Base-X 系列编码工具还在补充中。</p>
+            </TabsContent>
+          </Tabs>
+        </CardContent>
       </Card>
     </div>
   );

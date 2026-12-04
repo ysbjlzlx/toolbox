@@ -62,6 +62,8 @@
 
 ### 阶段 2：轻页面
 
+进度：`base64`、`code/conversion`、`generator/id`、`string` 已完成（Tabs 替 Segmented，Select 替 antd Select）。
+
 `base64`、`code/conversion`、`generator/id`、`string`、`timestamp`、`url`、`transform`、`writer`、`hash`、`json/json-formatter`、`markdown/mdx-editor`、`tiptap`、`image/qrcode`、`totp`、`password`（Slider）。
 
 ### 阶段 3：重页面
@@ -76,6 +78,6 @@
 
 ## 四、antd 使用白名单
 
-迁移完成一个文件就从这里删除。当前 18 个文件（公共组件已清零）：
+迁移完成一个文件就从这里删除。当前 14 个文件（公共组件已清零）：
 
-- 页面：`pages/base64/page.tsx`、`pages/code/conversion/index.tsx`、`pages/code/formatter/index.tsx`、`pages/generator/id/page.tsx`、`pages/hash/page.tsx`、`pages/image/qrcode/page.tsx`、`pages/json/excel/page.tsx`、`pages/json/json-editor/index.tsx`、`pages/json/json-formatter/index.tsx`、`pages/markdown/mdx-editor/index.tsx`、`pages/password/shared.tsx`、`pages/string/index.tsx`、`pages/timestamp/page.tsx`、`pages/tiptap/page.tsx`、`pages/totp/TotpCard.tsx`、`pages/transform/index.tsx`、`pages/url/page.tsx`、`pages/writer/page.tsx`
+- 页面：`pages/code/formatter/index.tsx`、`pages/hash/page.tsx`、`pages/image/qrcode/page.tsx`、`pages/json/excel/page.tsx`、`pages/json/json-editor/index.tsx`、`pages/json/json-formatter/index.tsx`、`pages/markdown/mdx-editor/index.tsx`、`pages/password/shared.tsx`、`pages/timestamp/page.tsx`、`pages/tiptap/page.tsx`、`pages/totp/TotpCard.tsx`、`pages/transform/index.tsx`、`pages/url/page.tsx`、`pages/writer/page.tsx`
