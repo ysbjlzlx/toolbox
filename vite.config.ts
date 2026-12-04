@@ -75,11 +75,12 @@ export default defineConfig({
         codeSplitting: {
           groups: [
             {
-              test: /node_modules\/vanilla-jsoneditor/,
-              name: "json-editor",
+              // 显式固定框架层，避免被下面的编辑器组吞并后反向拽进入口
+              test: /node_modules\/(react|react-dom|scheduler|react-router|react-router-dom)\//,
+              name: "vendor",
             },
             {
-              test: /node_modules\/ace-builds|node_modules\/react-ace/,
+              test: /node_modules\/(ace-builds|react-ace)/,
               name: "ace",
             },
           ],
