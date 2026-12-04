@@ -31,7 +31,7 @@ export const Component: FC = () => {
   };
 
   return (
-    <PageContainer size="wide" className="overflow-hidden gap-3">
+    <PageContainer size="wide" fill className="gap-3">
       <div className="shrink-0">
         <LanguageSelect value={language} onChange={setLanguage} />
       </div>

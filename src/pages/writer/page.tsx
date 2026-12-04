@@ -31,7 +31,7 @@ export const Component: FC = () => {
   }, []);
 
   return (
-    <PageContainer size="wide" className="overflow-hidden">
+    <PageContainer size="wide" fill>
       <Card className="shrink-0">
         <CardContent className="flex items-center justify-between gap-3">
           <p className="text-muted-foreground text-sm">在下方编辑，复制的是语义化 HTML</p>

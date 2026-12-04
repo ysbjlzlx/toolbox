@@ -31,7 +31,7 @@ export const Component: FC = () => {
   }, []);
 
   return (
-    <PageContainer size="wide" className="overflow-hidden">
+    <PageContainer size="wide" fill>
       <div className="min-h-0 flex-1 overflow-auto rounded-lg border">
         <div ref={editorRef} className="min-h-full" />
       </div>

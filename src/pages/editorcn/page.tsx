@@ -78,7 +78,7 @@ export function MyEditor() {
 
 export const Component: FC = () => {
   return (
-    <PageContainer size="wide" className="overflow-hidden">
+    <PageContainer size="wide" fill>
       <MyEditor />
     </PageContainer>
   );

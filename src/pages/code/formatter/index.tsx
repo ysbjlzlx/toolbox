@@ -58,7 +58,7 @@ export const Component = () => {
   };
 
   return (
-    <PageContainer size="wide" className="overflow-hidden">
+    <PageContainer size="wide" fill>
       <Card className="shrink-0">
         <CardContent className="flex flex-wrap items-center gap-4">
           <Select

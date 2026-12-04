@@ -37,7 +37,7 @@ React 19 + Vite 8（rolldown） + Tailwind 4（`@tailwindcss/vite`） + shadcn�
 
 1. **`src/components/ui/**` 和 `src/components/editor/**` 不手改。** 它们是 `shadcn` / registry 生成物，同时被 biome、knip 忽略。要调外观只能改调用处 props、`src/globals.css` 的 CSS 变量，或在外面包一层组件。需要新版组件时用 `shadcn` CLI 重新拉取。
 2. `ui/` 内部 `import { cn } from "cn"` 来自 npm 包 `cn`，不是 `@/lib/utils`。不要"顺手修正"这个导入。
-3. **每个页面最外层必须是 `PageContainer`**（`src/components/PageContainer.tsx`），并按内容选 `size`：`narrow`（max-w-3xl，短表单）/ `default`（max-w-5xl）/ `wide`（max-w-7xl，编辑器与表格）/ `full`。页面自身不负责滚动，也不写 `h-dvh`。
+3. **每个页面最外层必须是 `PageContainer`**（`src/components/PageContainer.tsx`），并按内容选 `size`：`narrow`（max-w-3xl，短表单）/ `default`（max-w-5xl）/ `wide`（max-w-7xl，编辑器与表格）/ `full`。默认高度随内容、短页面由 `min-h-full` 撑满可视区，超出由 layout 的滚动容器承担；**需要锁定为视口高度的页面（编辑器类）必须传 `fill`**，否则内部 `flex-1` 与 `h-full` 会塌缩。
 4. 例外：`/`（首页 `src/pages/page.tsx`）和 `/playground` 不在 `NextLayout` 内，不用 `PageContainer`。不要"统一"它们。
 5. 编辑器类页面统一用「`PageContainer` + `rounded-lg border` 面板」结构，不要自己加 `padding`/`height` 计算。
 

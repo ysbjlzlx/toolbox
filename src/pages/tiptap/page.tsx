@@ -327,7 +327,7 @@ export const Component: FC = () => {
   });
 
   return (
-    <PageContainer size="wide" className="overflow-hidden">
+    <PageContainer size="wide" fill>
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-lg border">
         <MenuBar editor={editor} />
         <div className="min-h-0 flex-1 overflow-auto">

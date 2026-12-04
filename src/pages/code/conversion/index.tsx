@@ -97,7 +97,7 @@ export const Component = () => {
   };
 
   return (
-    <PageContainer size="wide" className="overflow-hidden">
+    <PageContainer size="wide" fill>
       <Card className="shrink-0">
         <CardContent className="flex flex-wrap items-center gap-3">
           <Select items={typeOptions} value={sourceType} onValueChange={(value) => setSourceType(value ?? "json")}>
