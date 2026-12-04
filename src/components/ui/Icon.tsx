@@ -16,6 +16,7 @@ import {
   ListOrdered,
   Pen,
   Pilcrow,
+  Plus,
   Quote,
   RefreshCcw,
   Repeat,
@@ -25,6 +26,7 @@ import {
   Subscript,
   Superscript,
   Timer,
+  Trash2,
   Underline,
   Upload,
   WholeWord,
@@ -63,6 +65,9 @@ const ICON_MAP = {
   FilePen,
   Repeat,
   ArrowLeftRight,
+  // 页面：TOTP
+  Plus,
+  Trash2,
 } as const;
 
 export type IconName = keyof typeof ICON_MAP;

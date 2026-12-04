@@ -1,72 +1,71 @@
-// biome-ignore-all lint/correctness/noNestedComponentDefinitions: ignore
+import { type FC, useEffect, useState } from "react";
+import { useCopyToClipboard } from "usehooks-ts";
 
-import { useCountDown } from "ahooks";
-import { Form, Input, Progress, Space } from "antd";
-import { getSeconds } from "date-fns";
-import type { TOTP } from "otpauth";
-import { useEffect, useState } from "react";
-import CopyTextButton from "@/components/CopyTextButton";
+import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/Icon";
+import { cn } from "@/lib/utils";
 
 interface Props {
-  totp?: TOTP;
+  token: string;
+  remaining: number;
+  percent: number;
 }
 
-const TokenField = ({ totp }: Props) => {
-  const [targetDate, setTargetDate] = useState<number>(0);
-  const [token, setToken] = useState<string>("");
+/** 验证码展示：等宽大字号 + 剩余时间进度条 + 一键复制 */
+export const TokenField: FC<Props> = ({ token, remaining, percent }) => {
+  const [, copy] = useCopyToClipboard();
+  const [copied, setCopied] = useState<boolean>(false);
 
   useEffect(() => {
-    setTargetDate(0);
-    if (totp) {
-      const date = new Date();
-      const second = getSeconds(date);
-      const millisecond = date.getTime();
-      const duration = (second >= 30 ? 60 - second : 30 - second) * 1000;
-      setTargetDate(millisecond + duration);
-      setToken(totp.generate());
+    if (!copied) {
+      return;
     }
-  }, [totp]);
+    const timer = window.setTimeout(() => setCopied(false), 2000);
+    return () => window.clearTimeout(timer);
+  }, [copied]);
 
-  const [countTime] = useCountDown({
-    targetDate,
-    onEnd: () => {
-      setTargetDate(0);
-      if (totp) {
-        const date = new Date();
-        const second = getSeconds(date);
-        const millisecond = date.getTime();
-        const duration = (second >= 30 ? 60 - second : 30 - second) * 1000;
-        setTargetDate(millisecond + duration);
-        setToken(totp.generate());
-      }
-    },
-  });
-
-  // biome-ignore-start lint: Do not define component TokenProcess inside a function.
-  const TokenProcess = () => {
-    return (
-      <Progress
-        type="circle"
-        percent={((30 - Math.round(countTime / 1000)) / 30) * 100}
-        format={() => {
-          return Math.round(countTime / 1000);
-        }}
-        size={20}
-      />
-    );
-  };
-  // biome-ignore-end lint: Do not define component TokenProcess inside a function.
+  const display = token.length === 6 ? `${token.slice(0, 3)} ${token.slice(3)}` : "— — —";
 
   return (
-    <Form.Item label="Token">
-      <Space.Compact>
-        <Input value={token} />
-        <Space.Addon>
-          <TokenProcess />
-        </Space.Addon>
-        <CopyTextButton text={token} />
-      </Space.Compact>
-    </Form.Item>
+    <div className="flex flex-col gap-3">
+      <div className="flex items-center justify-between gap-3">
+        <span
+          className={cn(
+            "font-mono text-3xl font-semibold tracking-[0.2em] tabular-nums",
+            !token && "text-muted-foreground",
+          )}
+        >
+          {display}
+        </span>
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={() => {
+            if (!token) {
+              return;
+            }
+            copy(token).then(() => setCopied(true));
+          }}
+          disabled={!token}
+        >
+          <Icon name="Copy" className="h-3.5 w-3.5" />
+          {copied ? "已复制" : "复制"}
+        </Button>
+      </div>
+
+      {token ? (
+        <div className="flex items-center gap-2">
+          <div className="bg-muted h-1 flex-1 overflow-hidden rounded-full">
+            <div
+              className="bg-primary h-full rounded-full transition-[width] duration-500 ease-linear"
+              style={{ width: `${percent}%` }}
+            />
+          </div>
+          <span className="text-muted-foreground w-10 text-right text-xs tabular-nums">{remaining}s</span>
+        </div>
+      ) : (
+        <p className="text-muted-foreground text-xs">填写合法的 Issuer 与 Secret 后显示验证码</p>
+      )}
+    </div>
   );
 };
-export default TokenField;

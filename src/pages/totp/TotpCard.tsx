@@ -1,30 +1,49 @@
-import { Input, QRCode, Space } from "antd";
+import { QRCode } from "antd";
 import type { TOTP } from "otpauth";
+import type { FC } from "react";
+import { useCopyToClipboard } from "usehooks-ts";
 
-import CopyTextButton from "@/components/CopyTextButton";
-import TokenField from "./TokenField.tsx";
+import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/Icon";
+import { TokenField } from "./TokenField";
 
 interface Props {
-  totp?: TOTP;
+  totp: TOTP | null;
+  token: string;
+  remaining: number;
+  percent: number;
 }
 
-const TotpCard = ({ totp }: Props) => {
-  return (
-    <div>
-      <div>
-        <QRCode value={totp?.toString() || "-"} style={{ width: 128, height: 128 }} />
-      </div>
-      <div className="mt-4">
-        <TokenField totp={totp} />
-      </div>
+export const TotpCard: FC<Props> = ({ totp, token, remaining, percent }) => {
+  const [, copy] = useCopyToClipboard();
+  const uri = totp?.toString() ?? "";
 
-      <div className="mt-4">
-        <Space.Compact className="w-full">
-          <Input value={totp?.toString() || ""} />
-          <CopyTextButton text={totp?.toString()} />
-        </Space.Compact>
+  return (
+    <div className="flex flex-col gap-4">
+      <TokenField token={token} remaining={remaining} percent={percent} />
+
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
+        <div className="bg-white p-2">
+          {uri ? (
+            <QRCode value={uri} size={112} bordered={false} />
+          ) : (
+            <div className="border-muted-foreground/30 text-muted-foreground flex h-28 w-28 items-center justify-center border border-dashed text-xs">
+              暂无
+            </div>
+          )}
+        </div>
+
+        <div className="flex min-w-0 flex-1 flex-col gap-2">
+          <div className="text-muted-foreground text-xs">otpauth 链接，可用于导入其他验证器</div>
+          <div className="bg-muted/50 max-h-20 overflow-y-auto rounded-md border p-2 font-mono text-xs break-all">
+            {uri || "填写 Issuer 与 Secret 后自动生成"}
+          </div>
+          <Button variant="outline" size="sm" className="self-start" disabled={!uri} onClick={() => copy(uri)}>
+            <Icon name="Copy" className="h-3.5 w-3.5" />
+            复制链接
+          </Button>
+        </div>
       </div>
     </div>
   );
 };
-export default TotpCard;

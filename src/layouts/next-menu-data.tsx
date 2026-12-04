@@ -79,6 +79,7 @@ export const menuData: MenuNode[] = [
     children: [
       { name: "ID", tips: "生成 Cuid2、ObjectId、NanoID、UUID、雪花 ID", path: "/generator/id" },
       { name: "密码", tips: "生成密码", path: "/password" },
+      { name: "TOTP 验证码", tips: "本地生成 6 位动态验证码，兼容常见身份验证器", path: "/totp" },
     ],
   },
 ];
