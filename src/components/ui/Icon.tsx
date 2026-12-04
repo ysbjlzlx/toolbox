@@ -31,6 +31,7 @@ import {
   Underline,
   Upload,
   WholeWord,
+  X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -62,6 +63,7 @@ const ICON_MAP = {
   Timer,
   Upload,
   WholeWord,
+  X,
   // 菜单：JSON / 文本编辑器 / 换算 / 交换
   FileBraces,
   FilePen,
