@@ -47,6 +47,7 @@ React 19 + Vite 8（rolldown） + Tailwind 4（`@tailwindcss/vite`） + shadcn�
 
 - `oxfmt` 语义等同 Prettier（`semi: true`、`trailingComma: "all"`、`printWidth: 120`），并开启了 `sortImports` 与 `sortTailwindcss`（`stylesheet: src/globals.css`，函数名单 `cn` / `clsx` / `cva`）。**类名顺序由 oxfmt 负责，不要手动重排，也不要新增同类排序规则。**
 - `sortPackageJson` 开启，`package.json` 的键顺序由 oxfmt 维护；**不要手动调整键顺序**，改动后跑 `pnpm exec oxfmt --write package.json`。
+- 需要保住手写排版的句子（例如刻意单行的字符数组），用 `// prettier-ignore` 让 oxfmt 跳过；旧的 `// biome-ignore format:` 已失效，不要再用。
 - 写法上遇到的 `eslint` 规则名在 oxlint 里带插件前缀（如 `eslint/no-shadow`），但无需手写禁用——优先修代码。
 - 原来 CSS 由 stylelint 校验，现已移除：`src/globals.css` 只被格式化，规则正确性靠人工把关。
 

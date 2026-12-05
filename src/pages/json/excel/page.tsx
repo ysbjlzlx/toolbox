@@ -193,6 +193,7 @@ export const Component = () => {
 
     const reader = new FileReader();
 
+    // oxlint-disable-next-line unicorn/prefer-add-event-listener -- 一次性 FileReader，无需复用监听
     reader.onload = (readerEvent) => {
       setJsonText(String(readerEvent.target?.result ?? ""));
     };
@@ -213,6 +214,7 @@ export const Component = () => {
     // CSV 直接按 UTF-8 文本解析，否则中文会乱码
     const isCsv = file.name.toLowerCase().endsWith(".csv");
 
+    // oxlint-disable-next-line unicorn/prefer-add-event-listener -- 一次性 FileReader，无需复用监听
     reader.onload = (readerEvent) => {
       try {
         const result = readerEvent.target?.result;
@@ -230,6 +232,7 @@ export const Component = () => {
       }
     };
 
+    // oxlint-disable-next-line unicorn/prefer-add-event-listener -- 一次性 FileReader，无需复用监听
     reader.onerror = () => {
       setFileError("文件读取失败");
     };

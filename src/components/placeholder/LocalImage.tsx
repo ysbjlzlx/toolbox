@@ -33,6 +33,7 @@ const rasterize = (svg: string, width: number, height: number, mime: string, bac
     const objectUrl = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml;charset=utf-8" }));
     const image = new Image();
 
+    // oxlint-disable-next-line unicorn/prefer-add-event-listener -- 一次性 Image，无需复用监听
     image.onload = () => {
       const canvas = document.createElement("canvas");
       canvas.width = width;
@@ -60,6 +61,7 @@ const rasterize = (svg: string, width: number, height: number, mime: string, bac
       );
     };
 
+    // oxlint-disable-next-line unicorn/prefer-add-event-listener -- 一次性 Image，无需复用监听
     image.onerror = () => {
       URL.revokeObjectURL(objectUrl);
       reject(new Error("SVG 渲染失败"));

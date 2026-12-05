@@ -14,9 +14,9 @@ const NextLayout: FC = () => {
   const scrollRef = useRef<HTMLDivElement>(null);
 
   // 切换路由时回到顶部，避免从长页面跳到短页面时停在中间
-  // oxlint-disable-next-line react/exhaustive-effect-dependencies -- pathname 只作为「路由变化」的触发条件
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: 0 });
+    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- pathname 只作为「路由变化」的触发条件
   }, [pathname]);
 
   return (
