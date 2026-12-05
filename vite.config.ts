@@ -102,10 +102,6 @@ export default defineConfig({
               test: /node_modules\/(react|react-dom|scheduler|react-router|react-router-dom)\//,
               name: "vendor",
             },
-            {
-              test: /node_modules\/(ace-builds|react-ace)/,
-              name: "ace",
-            },
           ],
         },
       },

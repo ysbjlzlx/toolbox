@@ -53,23 +53,22 @@ React 19 + Vite 8（rolldown） + Tailwind 4（`@tailwindcss/vite`） + shadcn�
 
 ## 构建与分包
 
-`vite.config.ts` 的 `codeSplitting.groups` **只允许 `vendor`（react / react-dom / scheduler / react-router）和 `ace` 两组**。
+`vite.config.ts` 的 `codeSplitting.groups` **只允许 `vendor`（react / react-dom / scheduler / react-router）这一组**。
 
 不要给其它库新建命名组。曾经的 `json-editor` 组把 Vite 的 modulepreload 辅助模块和 React 一起吞进 chunk，导致入口反向静态依赖 ace 与 vanilla-jsoneditor，全站每条路由白下载约 482 KB gz。新增任何分组前先 `pnpm build`，确认 `dist/assets/index-*.js` 的静态 `from"./xxx.js"` 里没有出现编辑器大 chunk。
 
 ## 编辑器归属（并存，各有各的页面）
 
-| 库                                | 使用页面                                                                                                |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Ace（`react-ace` + `ace-builds`） | `code/formatter`、`code/conversion`、`json/excel`                                                       |
-| Monaco（`@monaco-editor/react`）  | `json/formatter`、`json/json-diff`（由 `src/lib/monaco.ts` 本地打包，页面须先 `import "@/lib/monaco"`） |
-| `vanilla-jsoneditor`              | `json/json-editor`                                                                                      |
-| Quill（`quill`）                  | `writer`                                                                                                |
-| CodeMirror                        | 仅作为 `vanilla-jsoneditor`、`@mdxeditor/editor`、`@milkdown/crepe` 的内部依赖，项目不直接引用          |
+| 库                               | 使用页面                                                                                                        |
+| -------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Monaco（`@monaco-editor/react`） | `code/formatter`、`code/conversion`、`json/excel`、`json/formatter`、`json/json-diff`，统一走 `CodeEditor` 封装 |
+| `vanilla-jsoneditor`             | `json/json-editor`                                                                                              |
+| Quill（`quill`）                 | `writer`                                                                                                        |
+| CodeMirror                       | 仅作为 `vanilla-jsoneditor`、`@mdxeditor/editor`、`@milkdown/crepe` 的内部依赖，项目不直接引用                  |
 
 改编辑器相关代码前先确认页面归属，不要把某一套编辑器的用法套到另一页上。
 
-Monaco 由 `src/lib/monaco.ts` 统一注册：本地打包、worker 走 `new Worker(new URL(...), import.meta.url)`，页面只用加一行 `import "@/lib/monaco";`。monaco 0.58 的语言服务挂在顶层命名空间（`monaco.json.jsonDefaults`、`monaco.html.registerHTMLLanguageService`），`monaco.languages.json` 这类 0.55 老写法已不存在。
+Monaco 由 `src/lib/monaco.ts` 统一注册：本地打包、worker 走 `new Worker(new URL(...), import.meta.url)`，页面只用加一行 `import "@/lib/monaco";`。代码面板统一用 `src/components/monaco-editor/CodeEditor.tsx`（深色主题、关 minimap），不要再直接 new `Editor`。monaco 0.58 的语言服务挂在顶层命名空间（`monaco.json.jsonDefaults`、`monaco.html.registerHTMLLanguageService`），`monaco.languages.json` 这类 0.55 老写法已不存在。Groovy 没有 Monaco 语法定义，`code/formatter` 里退化为纯文本高亮，格式化仍走 groovy-beautify。
 
 ## 验证与交付
 

@@ -1,14 +1,6 @@
-import { useState } from "react";
-import type { IAceOptions, ICommand } from "react-ace";
-import AceEditor from "react-ace";
-import "ace-builds/src-noconflict/ext-searchbox";
-import "ace-builds/src-noconflict/mode-groovy";
-import "ace-builds/src-noconflict/mode-json";
-import "ace-builds/src-noconflict/mode-json5";
-import "ace-builds/src-noconflict/mode-xml";
-import "ace-builds/src-noconflict/mode-yaml";
-import "ace-builds/src-noconflict/theme-monokai";
+import { useEffect, useRef, useState } from "react";
 
+import { CodeEditor } from "@/components/monaco-editor/CodeEditor.tsx";
 import PageContainer from "@/components/PageContainer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -26,35 +18,31 @@ const languageOptions = [
   { label: "Groovy", value: "groovy" },
 ];
 
+/** Monaco 没有 Groovy 语法定义，退化为纯文本高亮，格式化仍走 groovy-beautify */
+const monacoLanguageMap: Record<string, string> = {
+  json: "json",
+  json5: "json",
+  yaml: "yaml",
+  xml: "xml",
+  groovy: "plaintext",
+};
+
 export const Component = () => {
-  const [options, setOptions] = useState<IAceOptions>({
-    useWorker: false,
-    showLineNumbers: true,
-    tabSize: 2,
-    wrap: true,
-    fontSize: 14,
-    theme: "ace/theme/monokai",
-  });
+  const [wrap, setWrap] = useState(true);
   const [code, setCode] = useState<string>("");
   const [model, setModel] = useState<string>("json");
-
-  const commands: ICommand[] = [
-    {
-      name: "formatter",
-      bindKey: { win: "Ctrl-Alt-L", mac: "Command-Option-L" },
-      exec: (editor) => {
-        format(editor.getValue(), model as parser).then((result: string) => {
-          setCode(result);
-        });
-      },
-    },
-  ];
 
   const runFormat = () => {
     format(code, model as parser).then((result: string) => {
       setCode(result);
     });
   };
+
+  // 快捷键在挂载时绑定一次，靠 ref 读取当前选中的目标语言
+  const modelRef = useRef(model);
+  useEffect(() => {
+    modelRef.current = model;
+  }, [model]);
 
   return (
     <PageContainer size="wide" fill>
@@ -84,9 +72,9 @@ export const Component = () => {
           <div className="flex items-center gap-2">
             <Checkbox
               id="formatter-wrap"
-              checked={options.wrap}
+              checked={wrap}
               onCheckedChange={(checked) => {
-                setOptions({ ...options, wrap: Boolean(checked) });
+                setWrap(Boolean(checked));
               }}
             />
             <FieldLabel htmlFor="formatter-wrap">自动换行</FieldLabel>
@@ -99,16 +87,19 @@ export const Component = () => {
       </Card>
 
       <div className="min-h-0 flex-1 overflow-hidden rounded-lg border">
-        <AceEditor
-          width="100%"
-          height="100%"
-          mode={model}
-          onChange={setCode}
-          name="UNIQUE_ID_OF_DIV"
-          setOptions={options}
-          editorProps={{ $blockScrolling: true }}
+        <CodeEditor
           value={code}
-          commands={commands}
+          onChange={setCode}
+          language={monacoLanguageMap[model]}
+          wordWrap={wrap}
+          onMount={(editor, monaco) => {
+            // 保留原 Ace 的格式化快捷键：Cmd/Ctrl + Option/Alt + L
+            editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyMod.Alt | monaco.KeyCode.KeyL, () => {
+              format(editor.getValue(), modelRef.current as parser).then((result: string) => {
+                setCode(result);
+              });
+            });
+          }}
         />
       </div>
     </PageContainer>

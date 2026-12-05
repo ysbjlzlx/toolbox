@@ -2,10 +2,9 @@ import XMLBuilder from "fast-xml-builder";
 import { XMLParser } from "fast-xml-parser";
 import * as LosslessJSON from "lossless-json";
 import { useState } from "react";
-import type { IAceOptions } from "react-ace";
-import AceEditor from "react-ace";
 import YAML from "yaml";
 
+import { CodeEditor } from "@/components/monaco-editor/CodeEditor.tsx";
 import PageContainer from "@/components/PageContainer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -13,31 +12,11 @@ import { Icon } from "@/components/ui/Icon.tsx";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { format } from "@/utils/formatter.ts";
 
-import "ace-builds/src-noconflict/ext-searchbox";
-import "ace-builds/src-noconflict/mode-json";
-import "ace-builds/src-noconflict/mode-xml";
-import "ace-builds/src-noconflict/mode-yaml";
-import "ace-builds/src-noconflict/theme-monokai";
-
 const typeOptions = [
   { label: "JSON", value: "json" },
   { label: "YAML", value: "yaml" },
   { label: "XML", value: "xml" },
 ];
-
-const options: IAceOptions = {
-  useWorker: false,
-  tabSize: 2,
-  wrap: true,
-  showLineNumbers: true,
-};
-
-const targetAceEditorOptions: IAceOptions = {
-  useWorker: false,
-  tabSize: 2,
-  wrap: true,
-  showLineNumbers: true,
-};
 
 export const Component = () => {
   const [sourceType, setSourceType] = useState<string>("json");
@@ -139,26 +118,12 @@ export const Component = () => {
       </Card>
 
       <div className="grid min-h-0 flex-1 grid-cols-1 gap-4 md:grid-cols-2">
-        <AceEditor
-          mode={sourceType}
-          theme="monokai"
-          width="100%"
-          height=""
-          className="h-full rounded-lg border"
-          setOptions={options}
-          value={sourceValue}
-          onChange={setSourceValue}
-        />
-        <AceEditor
-          mode={targetType}
-          theme="monokai"
-          width="100%"
-          height=""
-          className="h-full rounded-lg border"
-          setOptions={targetAceEditorOptions}
-          value={targetValue}
-          onChange={setTargetValue}
-        />
+        <div className="min-h-0 overflow-hidden rounded-lg border">
+          <CodeEditor value={sourceValue} onChange={setSourceValue} language={sourceType} />
+        </div>
+        <div className="min-h-0 overflow-hidden rounded-lg border">
+          <CodeEditor value={targetValue} onChange={setTargetValue} language={targetType} />
+        </div>
       </div>
     </PageContainer>
   );

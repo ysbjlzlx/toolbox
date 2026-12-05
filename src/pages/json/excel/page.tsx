@@ -1,14 +1,9 @@
 import FileSaver from "file-saver";
 import JSON5 from "json5";
 import { type ChangeEvent, useCallback, useMemo, useRef, useState } from "react";
-import type { IAceOptions } from "react-ace";
-import AceEditor from "react-ace";
 import * as XLSX from "xlsx";
-import "ace-builds/src-noconflict/ext-searchbox";
-import "ace-builds/src-noconflict/mode-json";
-import "ace-builds/src-noconflict/mode-json5";
-import "ace-builds/src-noconflict/theme-textmate";
 
+import { CodeEditor } from "@/components/monaco-editor/CodeEditor.tsx";
 import PageContainer from "@/components/PageContainer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -19,14 +14,6 @@ import DataPreviewTable from "./DataPreviewTable.tsx";
 
 /** 表格预览的最大行数，避免超大文件卡住页面（下载不受影响） */
 const PREVIEW_LIMIT = 200;
-
-const aceOptions: IAceOptions = {
-  useWorker: false,
-  showLineNumbers: true,
-  tabSize: 2,
-  wrap: true,
-  fontSize: 14,
-};
 
 const SAMPLE_JSON = `[
   { "name": "张三", "age": 28, "city": "南阳" },
@@ -295,15 +282,21 @@ export const Component = () => {
                   <div className="mb-1 text-xs text-muted-foreground">
                     JSON 输入（支持 JSON5：可留尾逗号、省略引号）
                   </div>
-                  <AceEditor
-                    height="320px"
-                    mode="json5"
-                    onChange={setJsonText}
-                    setOptions={aceOptions}
-                    theme="textmate"
-                    value={jsonText}
-                    width="100%"
-                  />
+                  <div className="overflow-hidden rounded-lg border">
+                    <CodeEditor
+                      height={320}
+                      language="json"
+                      value={jsonText}
+                      onChange={setJsonText}
+                      onMount={(_editor, monaco) => {
+                        // 输入区按 JSON5 宽松校验：允许注释与尾逗号
+                        monaco.json.jsonDefaults.setDiagnosticsOptions({
+                          allowComments: true,
+                          trailingCommas: "ignore",
+                        });
+                      }}
+                    />
+                  </div>
                 </div>
 
                 <div className="min-w-0">
@@ -377,15 +370,9 @@ export const Component = () => {
 
                 <div className="min-w-0">
                   <div className="mb-1 text-xs text-muted-foreground">JSON 结果</div>
-                  <AceEditor
-                    height="320px"
-                    mode="json"
-                    readOnly
-                    setOptions={aceOptions}
-                    theme="textmate"
-                    value={jsonResult}
-                    width="100%"
-                  />
+                  <div className="overflow-hidden rounded-lg border">
+                    <CodeEditor height={320} language="json" readOnly value={jsonResult} />
+                  </div>
                 </div>
               </div>
             </TabsContent>

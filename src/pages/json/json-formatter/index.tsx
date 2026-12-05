@@ -40,6 +40,7 @@ export const Component: FC = () => {
 
     monaco.json.jsonDefaults.setDiagnosticsOptions({
       allowComments: true,
+      trailingCommas: "error",
     });
 
     monaco.html.registerHTMLLanguageService(
