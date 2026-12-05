@@ -55,12 +55,13 @@ export const Passphrase: FC = () => {
       .then((text) => {
         if (cancelled) return;
 
-        setWords(
-          text
-            .split(/\r?\n/)
-            .map((word) => word.trim())
-            .filter((word) => word.length > 0),
-        );
+        const nextWords = text
+          .split(/\r?\n/)
+          .map((word) => word.trim())
+          .filter((word) => word.length > 0);
+
+        setWords(nextWords);
+        setPhrase(buildPhrase(nextWords, DEFAULT_WORDS, "-", "lower"));
         setLoading(false);
       })
       .catch(() => {
@@ -72,11 +73,30 @@ export const Passphrase: FC = () => {
     };
   }, []);
 
-  useEffect(() => {
-    if (words.length === 0) return;
+  // 词表或任一参数变化都在事件里重新生成，渲染阶段保持纯净
+  const regenerate = (patch?: { count?: number; separator?: string; caseStyle?: string }) => {
+    if (words.length === 0) {
+      return;
+    }
+    setPhrase(buildPhrase(words, patch?.count ?? count, patch?.separator ?? separator, patch?.caseStyle ?? caseStyle));
+  };
 
-    setPhrase(buildPhrase(words, count, separator, caseStyle));
-  }, [words, count, separator, caseStyle]);
+  const handleCountChange = (nextCount: number) => {
+    setCount(nextCount);
+    regenerate({ count: nextCount });
+  };
+
+  const handleSeparatorChange = (nextValue: string | null) => {
+    const nextSeparator = nextValue ?? "-";
+    setSeparator(nextSeparator);
+    regenerate({ separator: nextSeparator });
+  };
+
+  const handleCaseStyleChange = (nextValue: string | null) => {
+    const nextCaseStyle = nextValue ?? "lower";
+    setCaseStyle(nextCaseStyle);
+    regenerate({ caseStyle: nextCaseStyle });
+  };
 
   const entropy = useMemo(
     () => (words.length > 0 ? Math.round(count * Math.log2(words.length)) : 0),
@@ -101,12 +121,12 @@ export const Passphrase: FC = () => {
           value={count}
           min={MIN_WORDS}
           max={MAX_WORDS}
-          onChange={setCount}
+          onChange={handleCountChange}
         />
 
         <Field>
           <FieldLabel htmlFor="passphrase-separator">分隔符</FieldLabel>
-          <Select items={separatorOptions} value={separator} onValueChange={(value) => setSeparator(value ?? "-")}>
+          <Select items={separatorOptions} value={separator} onValueChange={handleSeparatorChange}>
             <SelectTrigger id="passphrase-separator" className="w-full">
               <SelectValue placeholder="分隔符" />
             </SelectTrigger>
@@ -124,7 +144,7 @@ export const Passphrase: FC = () => {
 
         <Field>
           <FieldLabel htmlFor="passphrase-case">大小写</FieldLabel>
-          <Select items={caseOptions} value={caseStyle} onValueChange={(value) => setCaseStyle(value ?? "lower")}>
+          <Select items={caseOptions} value={caseStyle} onValueChange={handleCaseStyleChange}>
             <SelectTrigger id="passphrase-case" className="w-full">
               <SelectValue placeholder="大小写" />
             </SelectTrigger>
@@ -149,10 +169,7 @@ export const Passphrase: FC = () => {
               text={loading ? "正在加载词表……" : phrase}
               copyBtnText="复制短语"
               refreshBtnText="重新生成"
-              onClickRefreshBtn={() => {
-                if (words.length === 0) return;
-                setPhrase(buildPhrase(words, count, separator, caseStyle));
-              }}
+              onClickRefreshBtn={() => regenerate()}
             />
             {loading ? (
               <FieldDescription>词表体积约 66KB，首次进入需要几百毫秒</FieldDescription>

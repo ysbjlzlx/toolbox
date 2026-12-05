@@ -1,4 +1,4 @@
-import { type FC, useEffect, useMemo, useState } from "react";
+import { type FC, useMemo, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field";
@@ -26,14 +26,17 @@ export const DetailInfo: FC<Props> = ({ account, step, remaining, percent, onSav
   const [secret, setSecret] = useState<string>("");
   const [uriInput, setUriInput] = useState<string>("");
   const [error, setError] = useState<string | null>(null);
+  const [syncedId, setSyncedId] = useState<string | null>(account?.id ?? null);
 
-  useEffect(() => {
+  // 切换到另一个账号时重置表单：按 id 比较，避免父组件重建对象导致的误判
+  if ((account?.id ?? null) !== syncedId) {
+    setSyncedId(account?.id ?? null);
     setIssuer(account?.issuer ?? "");
     setAccountName(account?.account ?? "");
     setSecret(account?.secretKey ?? "");
     setUriInput("");
     setError(null);
-  }, [account]);
+  }
 
   const totp = useMemo(() => createTotp(issuer, accountName, secret), [issuer, accountName, secret]);
   const token = useMemo(() => totp?.generate({ timestamp: step * PERIOD * 1000 }) ?? "", [totp, step]);

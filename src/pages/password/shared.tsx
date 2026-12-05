@@ -1,4 +1,4 @@
-import { type FC, useEffect, useState } from "react";
+import { type FC, useState } from "react";
 
 import { Field, FieldContent, FieldDescription, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -17,10 +17,13 @@ interface SliderFieldProps {
 /** 滑块 + 数字输入的统一写法：输入框保留草稿态，失焦或回车时才截断到区间内 */
 export const SliderField: FC<SliderFieldProps> = ({ id, label, description, value, min, max, onChange }) => {
   const [draft, setDraft] = useState<string>(String(value));
+  const [syncedValue, setSyncedValue] = useState<number>(value);
 
-  useEffect(() => {
+  // 外部值变化时重置草稿：在同一次渲染里完成，避免先渲染旧值再闪一下
+  if (value !== syncedValue) {
+    setSyncedValue(value);
     setDraft(String(value));
-  }, [value]);
+  }
 
   const commitDraft = () => {
     const parsed = Number.parseInt(draft, 10);

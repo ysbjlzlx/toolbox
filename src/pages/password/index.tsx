@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router";
 
 import PageContainer from "@/components/PageContainer";
@@ -25,19 +24,13 @@ const tabs = [
 ];
 
 export const Component = () => {
-  const [activeTabKey, setActiveTabKey] = useState<string>("pin");
   const [searchParams, setSearchParams] = useSearchParams();
 
-  useEffect(() => {
-    const tab = searchParams?.get("tab");
-    if (tab && tab.length > 0) {
-      setActiveTabKey(tab);
-    }
-  }, [searchParams]);
+  // URL 是 tab 的唯一数据源，刷新与前进后退都能还原
+  const tabParam = searchParams?.get("tab") ?? "";
+  const activeTabKey = tabs.some((tab) => tab.value === tabParam) ? tabParam : "pin";
 
   const onTabChange = (key: string) => {
-    setActiveTabKey(key);
-
     const params = new URLSearchParams(searchParams);
     params.set("tab", key);
     setSearchParams(params);

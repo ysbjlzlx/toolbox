@@ -2,7 +2,7 @@ import { md5 as MD5, sha1 as SHA1 } from "@noble/hashes/legacy.js";
 import { sha256 as SHA256, sha512 as SHA512 } from "@noble/hashes/sha2.js";
 import { bytesToHex } from "@noble/hashes/utils.js";
 import type { FC } from "react";
-import { useEffect, useState } from "react";
+import { useMemo, useState } from "react";
 
 import InputCopyable from "@/components/InputCopyable.tsx";
 import PageContainer from "@/components/PageContainer";
@@ -20,20 +20,18 @@ const emptyResult: HashResult = { md5: "", sha1: "", sha256: "", sha512: "" };
 
 export const Component: FC = () => {
   const [plainText, setPlainText] = useState<string>("");
-  const [hashResult, setHashResult] = useState<HashResult>(emptyResult);
 
-  useEffect(() => {
+  const hashResult = useMemo<HashResult>(() => {
     if (!plainText) {
-      setHashResult(emptyResult);
-      return;
+      return emptyResult;
     }
     const bytes = new TextEncoder().encode(plainText);
-    setHashResult({
+    return {
       md5: bytesToHex(MD5(bytes)),
       sha1: bytesToHex(SHA1(bytes)),
       sha256: bytesToHex(SHA256(bytes)),
       sha512: bytesToHex(SHA512(bytes)),
-    });
+    };
   }, [plainText]);
 
   return (

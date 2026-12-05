@@ -1,4 +1,4 @@
-import { type FC, useEffect, useMemo, useState } from "react";
+import { type FC, useMemo, useState } from "react";
 
 import { RandomTextResult } from "@/components/RandomTextResult";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -30,19 +30,18 @@ const charsetOptions = [
 
 export const Random: FC = () => {
   const [generatorOptions, setGeneratorOptions] = useState<GeneratePasswordOptions>(initialOptions);
-  const [randomString, setRandomString] = useState<string>("");
-
-  useEffect(() => {
-    setRandomString(generatePassword(generatorOptions));
-  }, [generatorOptions]);
+  const [randomString, setRandomString] = useState<string>(() => generatePassword(initialOptions));
 
   const bits = useMemo(
     () => generatorOptions.length * Math.log2(getPasswordCharsetSize(generatorOptions)),
     [generatorOptions],
   );
 
+  // 选项变化即重新生成，随机串只在事件里产生，不放进渲染过程
   const updateOptions = (patch: Partial<GeneratePasswordOptions>) => {
-    setGeneratorOptions((previous) => ({ ...previous, ...patch }));
+    const nextOptions = { ...generatorOptions, ...patch };
+    setGeneratorOptions(nextOptions);
+    setRandomString(generatePassword(nextOptions));
   };
 
   return (

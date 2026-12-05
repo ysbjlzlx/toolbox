@@ -1,5 +1,5 @@
 import type { FC } from "react";
-import { useEffect, useState } from "react";
+import { useMemo, useState } from "react";
 
 import PageContainer from "@/components/PageContainer";
 import { Card, CardContent } from "@/components/ui/card";
@@ -39,11 +39,10 @@ export const Component: FC = () => {
   const [bitRateValue, setBitRateValue] = useState<string>("3000");
   const [bitRateUnit, setBitRateUnit] = useState<string>("Mbps");
   const [byteRateUnit, setByteRateUnit] = useState<string>("MiB/s");
-  const [byteRateValue, setByteRateValue] = useState<number>(0);
 
-  useEffect(() => {
+  const byteRateValue = useMemo(() => {
     const bit = (Number.parseFloat(bitRateValue) || 0) * (bitRateFactors[bitRateUnit] ?? 1);
-    setByteRateValue(bit / (byteRateFactors[byteRateUnit] ?? 8));
+    return bit / (byteRateFactors[byteRateUnit] ?? 8);
   }, [bitRateValue, bitRateUnit, byteRateUnit]);
 
   return (

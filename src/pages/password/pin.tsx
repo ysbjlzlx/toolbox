@@ -1,6 +1,6 @@
 import { customAlphabet } from "nanoid";
 import { numbers } from "nanoid-dictionary";
-import { type FC, useEffect, useMemo, useState } from "react";
+import { type FC, useMemo, useState } from "react";
 
 import { RandomTextResult } from "@/components/RandomTextResult";
 import { Field, FieldContent, FieldLabel } from "@/components/ui/field";
@@ -15,13 +15,14 @@ const random = customAlphabet(numbers, DEFAULT_LENGTH);
 
 export const Pin: FC = () => {
   const [length, setLength] = useState<number>(DEFAULT_LENGTH);
-  const [value, setValue] = useState<string>("");
-
-  useEffect(() => {
-    setValue(random(length));
-  }, [length]);
+  const [value, setValue] = useState<string>(() => random(DEFAULT_LENGTH));
 
   const bits = useMemo(() => length * Math.log2(10), [length]);
+
+  const handleLengthChange = (nextLength: number) => {
+    setLength(nextLength);
+    setValue(random(nextLength));
+  };
 
   return (
     <div className="grid items-start gap-6 lg:grid-cols-[360px_minmax(0,1fr)]">
@@ -32,7 +33,7 @@ export const Pin: FC = () => {
         value={length}
         min={MIN_LENGTH}
         max={MAX_LENGTH}
-        onChange={setLength}
+        onChange={handleLengthChange}
       />
 
       <Field>

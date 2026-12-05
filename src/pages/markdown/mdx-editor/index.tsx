@@ -40,56 +40,57 @@ import { Card, CardHeader } from "@/components/ui/card";
 
 import "@mdxeditor/editor/style.css";
 
+const plugins = [
+  headingsPlugin(),
+  listsPlugin(),
+  linkPlugin(),
+  linkDialogPlugin(),
+  quotePlugin(),
+  markdownShortcutPlugin(),
+  imagePlugin(),
+  tablePlugin(),
+  thematicBreakPlugin(),
+  codeBlockPlugin({ defaultCodeBlockLanguage: "txt" }),
+  codeMirrorPlugin({
+    codeBlockLanguages: { js: "JavaScript", css: "CSS", json: "JSON", txt: "TEXT", tsx: "TypeScript" },
+  }),
+  directivesPlugin({ directiveDescriptors: [AdmonitionDirectiveDescriptor] }),
+  diffSourcePlugin({ viewMode: "rich-text" }),
+  toolbarPlugin({
+    toolbarClassName: "my-classname",
+    toolbarContents: () => (
+      <>
+        <DiffSourceToggleWrapper options={["rich-text", "source"]}>
+          <UndoRedo />
+          <Separator />
+          <BoldItalicUnderlineToggles />
+          <CodeToggle />
+          <Separator />
+          <StrikeThroughSupSubToggles />
+          <Separator />
+          <ListsToggle />
+          <Separator />
+          <BlockTypeSelect />
+          <Separator />
+          <CreateLink />
+          <InsertImage />
+          <Separator />
+          <InsertTable />
+          <InsertThematicBreak />
+          <Separator />
+          <InsertCodeBlock />
+          <Separator />
+          <InsertAdmonition />
+          <Separator />
+        </DiffSourceToggleWrapper>
+      </>
+    ),
+  }),
+];
+
 export const Component: FC = () => {
   const editorRef = useRef<MDXEditorMethods>(null);
   const [, copyToClipboard] = useCopyToClipboard();
-  const plugins = [
-    headingsPlugin(),
-    listsPlugin(),
-    linkPlugin(),
-    linkDialogPlugin(),
-    quotePlugin(),
-    markdownShortcutPlugin(),
-    imagePlugin(),
-    tablePlugin(),
-    thematicBreakPlugin(),
-    codeBlockPlugin({ defaultCodeBlockLanguage: "txt" }),
-    codeMirrorPlugin({
-      codeBlockLanguages: { js: "JavaScript", css: "CSS", json: "JSON", txt: "TEXT", tsx: "TypeScript" },
-    }),
-    directivesPlugin({ directiveDescriptors: [AdmonitionDirectiveDescriptor] }),
-    diffSourcePlugin({ viewMode: "rich-text" }),
-    toolbarPlugin({
-      toolbarClassName: "my-classname",
-      toolbarContents: () => (
-        <>
-          <DiffSourceToggleWrapper options={["rich-text", "source"]}>
-            <UndoRedo />
-            <Separator />
-            <BoldItalicUnderlineToggles />
-            <CodeToggle />
-            <Separator />
-            <StrikeThroughSupSubToggles />
-            <Separator />
-            <ListsToggle />
-            <Separator />
-            <BlockTypeSelect />
-            <Separator />
-            <CreateLink />
-            <InsertImage />
-            <Separator />
-            <InsertTable />
-            <InsertThematicBreak />
-            <Separator />
-            <InsertCodeBlock />
-            <Separator />
-            <InsertAdmonition />
-            <Separator />
-          </DiffSourceToggleWrapper>
-        </>
-      ),
-    }),
-  ];
   return (
     <PageContainer>
       <Card>

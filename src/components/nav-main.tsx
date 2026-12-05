@@ -1,5 +1,5 @@
 import { ChevronRight } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link, useLocation } from "react-router";
 
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
@@ -56,12 +56,15 @@ function NavLeaf({ item, pathname }: { item: MenuItem; pathname: string }) {
 function NavGroupItem({ group, pathname }: { group: MenuGroup; pathname: string }) {
   const active = isActive(pathname, group);
   const [open, setOpen] = useState(active);
+  const [prevActive, setPrevActive] = useState(active);
 
-  useEffect(() => {
+  // 路由切到本组时自动展开：在与 props 变化同一轮渲染里调整 state，避免额外渲染
+  if (active !== prevActive) {
+    setPrevActive(active);
     if (active) {
       setOpen(true);
     }
-  }, [active]);
+  }
 
   return (
     <Collapsible open={open} onOpenChange={setOpen}>

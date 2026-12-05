@@ -9,7 +9,7 @@ import {
   parseISO,
 } from "date-fns";
 import type { ChangeEvent } from "react";
-import { useEffect, useState } from "react";
+import { useMemo, useState } from "react";
 
 import InputCopyable from "@/components/InputCopyable.tsx";
 import PageContainer from "@/components/PageContainer";
@@ -18,6 +18,9 @@ import { Icon } from "@/components/ui/Icon.tsx";
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group";
 import { isDateStr, isMillisecond, isNumber, isUnixSecond } from "@/utils/validator.ts";
 
+// 输入格式里年月日与时分秒都是完整的，参考日期不参与结果，用固定值保证解析是纯函数
+const REFERENCE_DATE = new Date(0);
+
 interface TimestampVO {
   tag: string;
   value: string;
@@ -25,7 +28,6 @@ interface TimestampVO {
 
 export const Component = () => {
   const [input, setInput] = useState<string>(() => formatISO9075(new Date()));
-  const [timeList, setTimeList] = useState<TimestampVO[]>([]);
 
   const inputOnChange = (e: ChangeEvent<HTMLInputElement>) => {
     setInput(e.target.value);
@@ -35,9 +37,9 @@ export const Component = () => {
     setInput(formatISO9075(new Date()));
   };
 
-  useEffect(() => {
-    if (input === null || input === undefined || input === "") {
-      return;
+  const timeList = useMemo<TimestampVO[]>(() => {
+    if (!input) {
+      return [];
     }
     let instance: Date;
     if (isUnixSecond(input)) {
@@ -47,21 +49,21 @@ export const Component = () => {
     } else if (isNumber(input)) {
       instance = fromUnixTime(Number.parseInt(input, 10));
     } else if (isDateStr(input, "yyyy-MM-dd HH:mm:ss")) {
-      instance = parse(input, "yyyy-MM-dd HH:mm:ss", new Date());
+      instance = parse(input, "yyyy-MM-dd HH:mm:ss", REFERENCE_DATE);
     } else if (isDateStr(input, "yyyy-MM-dd")) {
-      instance = parse(input, "yyyy-MM-dd", new Date());
+      instance = parse(input, "yyyy-MM-dd", REFERENCE_DATE);
     } else {
       instance = parseISO(input);
     }
 
-    setTimeList([
+    return [
       { tag: "秒时间戳", value: getUnixTime(instance).toString() },
       { tag: "毫秒时间戳", value: instance.valueOf().toString() },
       { tag: "ISO 8601", value: formatISO(instance) },
       { tag: "ISO 9075", value: formatISO9075(instance) },
       { tag: "RFC 3339", value: formatRFC3339(instance) },
       { tag: "RFC 7231", value: formatRFC7231(instance) },
-    ]);
+    ];
   }, [input]);
 
   return (
