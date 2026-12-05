@@ -45,8 +45,8 @@ export const Random: FC = () => {
   };
 
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-[360px_minmax(0,1fr)]">
-      <div className="flex flex-col gap-5">
+    <div className="grid items-start gap-4 lg:grid-cols-[360px_minmax(0,1fr)]">
+      <div className="flex flex-col gap-4">
         <FieldGroup className="gap-3">
           {charsetOptions.map((item) => (
             <Field key={item.id} orientation="horizontal">

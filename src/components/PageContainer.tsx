@@ -28,7 +28,7 @@ interface PageContainerProps extends ComponentProps<"div"> {
 const PageContainer: FC<PageContainerProps> = ({ size = "default", fill = false, className, children, ...props }) => (
   <div
     className={cn(
-      "mx-auto flex w-full flex-col gap-4 p-4 md:p-6",
+      "mx-auto flex w-full flex-col gap-3 p-4 md:gap-4 md:p-5",
       fill ? "h-full min-h-0 overflow-hidden" : "min-h-full",
       widthMap[size],
       className,

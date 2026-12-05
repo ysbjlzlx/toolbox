@@ -112,8 +112,8 @@ export const Passphrase: FC = () => {
   }, [keyword, words]);
 
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-[360px_minmax(0,1fr)]">
-      <div className="flex flex-col gap-5">
+    <div className="grid items-start gap-4 lg:grid-cols-[360px_minmax(0,1fr)]">
+      <div className="flex flex-col gap-4">
         <SliderField
           id="passphrase-count"
           label="单词数量"

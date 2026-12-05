@@ -26,7 +26,7 @@ export const RandomTextResult: FC<Props> = ({ text, onClickRefreshBtn, ...props 
   };
   return (
     <div>
-      <div className="mt-2 rounded-md border p-5 text-center wrap-break-word">
+      <div className="mt-2 rounded-md border p-4 text-center wrap-break-word">
         <span className="text-black-500 text-lg font-bold">{text}</span>
       </div>
       <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">

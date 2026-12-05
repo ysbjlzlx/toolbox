@@ -76,7 +76,7 @@ export const DetailInfo: FC<Props> = ({ account, step, remaining, percent, onSav
   };
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-4">
       <div className="flex items-start justify-between gap-3">
         <div>
           <h2 className="text-sm font-medium">{account ? "编辑账号" : "新增账号"}</h2>

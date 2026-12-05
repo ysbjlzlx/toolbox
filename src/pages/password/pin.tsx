@@ -25,7 +25,7 @@ export const Pin: FC = () => {
   };
 
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-[360px_minmax(0,1fr)]">
+    <div className="grid items-start gap-4 lg:grid-cols-[360px_minmax(0,1fr)]">
       <SliderField
         id="pin-length"
         label="长度"

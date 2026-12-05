@@ -223,7 +223,7 @@ export const Component: FC = () => {
       <Card>
         <CardContent>
           <Tabs value={activeKey} onValueChange={setActiveKey}>
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-4">
               <div className="sm:col-span-3">
                 <TabsList className="w-full">
                   <TabsTrigger value="text" className="flex-1">
