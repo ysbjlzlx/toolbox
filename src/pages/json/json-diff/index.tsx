@@ -4,6 +4,7 @@ import { type FC, useRef } from "react";
 
 import { LanguageSelect } from "@/components/monaco-editor/LanguageSelect.tsx";
 import PageContainer from "@/components/PageContainer";
+import "@/lib/monaco";
 import useJsonDiffStore from "@/stores/JsonDiffStore.ts";
 
 export const Component: FC = () => {
@@ -26,7 +27,7 @@ export const Component: FC = () => {
     modifiedEditor.onDidChangeModelContent(() => {
       setModified(modifiedEditor.getValue());
     });
-    monaco.languages.json.jsonDefaults.setDiagnosticsOptions({
+    monaco.json.jsonDefaults.setDiagnosticsOptions({
       allowComments: true,
     });
   };

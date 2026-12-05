@@ -60,6 +60,29 @@ const pwaOptions: Partial<VitePWAOptions> = {
   },
   workbox: {
     maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
+    // Monaco 主包与各语言 worker 体积很大且只在两个编辑器页面用到，不进预缓存，
+    // 首次访问时按需下载并写入运行时缓存，避免安装 service worker 就拉十几 MB
+    globIgnores: ["**/assets/editor.api-*.js", "**/assets/monaco-*.js", "**/assets/workers-*.js", "**/*.worker-*.js"],
+    runtimeCaching: [
+      {
+        urlPattern: /\/assets\/(?:editor\.api|monaco|workers)-[\w-]+\.js$/,
+        handler: "CacheFirst",
+        options: {
+          cacheName: "monaco-runtime",
+          expiration: { maxEntries: 6, maxAgeSeconds: 60 * 60 * 24 * 365 },
+          cacheableResponse: { statuses: [0, 200] },
+        },
+      },
+      {
+        urlPattern: /\/assets\/[\w-]+\.worker-[\w-]+\.js$/,
+        handler: "CacheFirst",
+        options: {
+          cacheName: "monaco-worker-runtime",
+          expiration: { maxEntries: 6, maxAgeSeconds: 60 * 60 * 24 * 365 },
+          cacheableResponse: { statuses: [0, 200] },
+        },
+      },
+    ],
   },
 };
 export default defineConfig({

@@ -59,15 +59,17 @@ React 19 + Vite 8（rolldown） + Tailwind 4（`@tailwindcss/vite`） + shadcn�
 
 ## 编辑器归属（并存，各有各的页面）
 
-| 库                                | 使用页面                                                                                       |
-| --------------------------------- | ---------------------------------------------------------------------------------------------- |
-| Ace（`react-ace` + `ace-builds`） | `code/formatter`、`code/conversion`、`json/excel`                                              |
-| Monaco（`@monaco-editor/react`）  | `json/formatter`、`json/json-diff`（运行时从 CDN 拉 monaco，属已知负债，弱网会卡在 Loading）   |
-| `vanilla-jsoneditor`              | `json/json-editor`                                                                             |
-| Quill（`quill`）                  | `writer`                                                                                       |
-| CodeMirror                        | 仅作为 `vanilla-jsoneditor`、`@mdxeditor/editor`、`@milkdown/crepe` 的内部依赖，项目不直接引用 |
+| 库                                | 使用页面                                                                                                |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Ace（`react-ace` + `ace-builds`） | `code/formatter`、`code/conversion`、`json/excel`                                                       |
+| Monaco（`@monaco-editor/react`）  | `json/formatter`、`json/json-diff`（由 `src/lib/monaco.ts` 本地打包，页面须先 `import "@/lib/monaco"`） |
+| `vanilla-jsoneditor`              | `json/json-editor`                                                                                      |
+| Quill（`quill`）                  | `writer`                                                                                                |
+| CodeMirror                        | 仅作为 `vanilla-jsoneditor`、`@mdxeditor/editor`、`@milkdown/crepe` 的内部依赖，项目不直接引用          |
 
 改编辑器相关代码前先确认页面归属，不要把某一套编辑器的用法套到另一页上。
+
+Monaco 由 `src/lib/monaco.ts` 统一注册：本地打包、worker 走 `new Worker(new URL(...), import.meta.url)`，页面只用加一行 `import "@/lib/monaco";`。monaco 0.58 的语言服务挂在顶层命名空间（`monaco.json.jsonDefaults`、`monaco.html.registerHTMLLanguageService`），`monaco.languages.json` 这类 0.55 老写法已不存在。
 
 ## 验证与交付
 

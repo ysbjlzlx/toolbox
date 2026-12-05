@@ -7,6 +7,7 @@ import { type FC, useEffect, useRef, useState } from "react";
 
 import { LanguageSelect } from "@/components/monaco-editor/LanguageSelect.tsx";
 import PageContainer from "@/components/PageContainer";
+import "@/lib/monaco";
 import useJSONFormatterStore from "@/stores/JSONFormatterStore.ts";
 
 export const Component: FC = () => {
@@ -37,11 +38,11 @@ export const Component: FC = () => {
       });
     });
 
-    monaco.languages.json.jsonDefaults.setDiagnosticsOptions({
+    monaco.json.jsonDefaults.setDiagnosticsOptions({
       allowComments: true,
     });
 
-    monaco.languages.html.registerHTMLLanguageService(
+    monaco.html.registerHTMLLanguageService(
       "xml",
       {},
       {
