@@ -58,6 +58,11 @@ export const formatMoney = (cents: number): string => {
   return `${sign}${yuan}.${rest}`;
 };
 
+/** 工具自身的访问地址，导出的图片和 JSON 都会带上，方便别人自己再算一遍 */
+export const getToolUrl = (): string => {
+  return `${window.location.origin}/aa-split`;
+};
+
 export const computeResult = (members: AaMember[], expenses: AaExpense[]): AaResult => {
   if (members.length === 0) {
     return { total: 0, perPerson: 0, balances: [], transfers: [] };

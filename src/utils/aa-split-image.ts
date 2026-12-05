@@ -1,5 +1,5 @@
 import type { AaExpense, AaMember, AaResult } from "@/utils/aa-split.ts";
-import { formatMoney, toCents } from "@/utils/aa-split.ts";
+import { formatMoney, getToolUrl, toCents } from "@/utils/aa-split.ts";
 
 const WIDTH = 720;
 const PADDING = 32;
@@ -47,13 +47,19 @@ const describeParticipants = (expense: AaExpense, members: AaMember[]): string =
   return `${names} ${picked.length} 人分摊`;
 };
 
-export const renderResultImage = (result: AaResult, members: AaMember[], expenses: AaExpense[]): HTMLCanvasElement => {
+export const renderResultImage = (
+  result: AaResult,
+  members: AaMember[],
+  expenses: AaExpense[],
+  tripDate?: string,
+): HTMLCanvasElement => {
   const validExpenses = expenses.filter((expense) => {
     return toCents(expense.amount) > 0;
   });
 
   const rowHeight = 46;
   const expenseRowHeight = 42;
+  const totalHeight = 64 + 16;
   const transferHeight = result.transfers.length > 0 ? 24 + result.transfers.length * 30 + 8 : 0;
   const expenseHeight = validExpenses.length > 0 ? 30 + validExpenses.length * expenseRowHeight + 12 : 0;
   const height =
@@ -63,9 +69,9 @@ export const renderResultImage = (result: AaResult, members: AaMember[], expense
     20 +
     1 +
     16 +
-    result.balances.length * rowHeight +
-    16 +
     expenseHeight +
+    totalHeight +
+    result.balances.length * rowHeight +
     16 +
     transferHeight +
     26;
@@ -92,12 +98,8 @@ export const renderResultImage = (result: AaResult, members: AaMember[], expense
   y += 24;
   ctx.fillStyle = COLORS.muted;
   setFont(ctx, 12);
-  const date = new Date().toLocaleDateString("zh-CN");
-  ctx.fillText(
-    `${date} · ${members.length} 人 · 总花费 ${formatMoney(result.total)} 元 · 人均 ${formatMoney(result.perPerson)} 元`,
-    PADDING,
-    y,
-  );
+  const date = tripDate ? tripDate.replaceAll("-", "/") : new Date().toLocaleDateString("zh-CN");
+  ctx.fillText(`${date} · ${members.length} 人`, PADDING, y);
 
   y += 18;
   ctx.strokeStyle = COLORS.line;
@@ -108,34 +110,6 @@ export const renderResultImage = (result: AaResult, members: AaMember[], expense
   ctx.stroke();
 
   y += 16;
-
-  result.balances.forEach((item, index) => {
-    const top = y + index * rowHeight;
-    ctx.fillStyle = index % 2 === 0 ? COLORS.surface : "#ffffff";
-    ctx.fillRect(PADDING, top, WIDTH - PADDING * 2, rowHeight);
-
-    const centerY = top + rowHeight / 2 + 5;
-    const amountX = WIDTH - PADDING - 16;
-
-    ctx.textAlign = "right";
-    ctx.fillStyle = item.balance > 0 ? COLORS.receive : item.balance < 0 ? COLORS.pay : COLORS.muted;
-    setFont(ctx, 14, 600);
-    const tag = item.balance > 0 ? "应收" : item.balance < 0 ? "应付" : "已平";
-    const value = item.balance === 0 ? "" : ` ${formatMoney(Math.abs(item.balance))}`;
-    ctx.fillText(`${tag}${value}`, amountX, centerY);
-
-    ctx.fillStyle = COLORS.muted;
-    setFont(ctx, 11);
-    ctx.fillText(`垫付 ${formatMoney(item.paid)} · 应摊 ${formatMoney(item.share)}`, amountX - 120, centerY);
-
-    ctx.textAlign = "left";
-    ctx.fillStyle = COLORS.text;
-    setFont(ctx, 14, 500);
-    ctx.fillText(clipText(ctx, item.name || "未命名", 180), PADDING + 16, centerY);
-  });
-
-  y += result.balances.length * rowHeight + 16;
-  ctx.textAlign = "left";
 
   // 支出明细：每笔一行，第二行小字说明谁垫的、几个人分摊
   if (validExpenses.length > 0) {
@@ -172,6 +146,61 @@ export const renderResultImage = (result: AaResult, members: AaMember[], expense
     y += 12;
   }
 
+  // 支出总额：明细先看完，再看总数和人均
+  ctx.fillStyle = COLORS.surface;
+  ctx.fillRect(PADDING, y, WIDTH - PADDING * 2, 64);
+
+  const totalCenterY = y + 32;
+
+  ctx.textAlign = "left";
+  ctx.fillStyle = COLORS.muted;
+  setFont(ctx, 11);
+  ctx.fillText("支出总额", PADDING + 16, totalCenterY - 8);
+
+  ctx.fillStyle = COLORS.text;
+  setFont(ctx, 22, 600);
+  ctx.fillText(`${formatMoney(result.total)} 元`, PADDING + 16, totalCenterY + 16);
+
+  ctx.textAlign = "right";
+  ctx.fillStyle = COLORS.muted;
+  setFont(ctx, 11);
+  ctx.fillText("人均", WIDTH - PADDING - 16, totalCenterY - 8);
+  ctx.fillStyle = COLORS.text;
+  setFont(ctx, 14, 600);
+  ctx.fillText(`${formatMoney(result.perPerson)} 元`, WIDTH - PADDING - 16, totalCenterY + 15);
+
+  ctx.textAlign = "left";
+  y += totalHeight;
+
+  // 每人金额：垫了多少、该摊多少、最后谁给谁钱
+  result.balances.forEach((item, index) => {
+    const top = y + index * rowHeight;
+    ctx.fillStyle = index % 2 === 0 ? COLORS.surface : "#ffffff";
+    ctx.fillRect(PADDING, top, WIDTH - PADDING * 2, rowHeight);
+
+    const centerY = top + rowHeight / 2 + 5;
+    const amountX = WIDTH - PADDING - 16;
+
+    ctx.textAlign = "right";
+    ctx.fillStyle = item.balance > 0 ? COLORS.receive : item.balance < 0 ? COLORS.pay : COLORS.muted;
+    setFont(ctx, 14, 600);
+    const tag = item.balance > 0 ? "应收" : item.balance < 0 ? "应付" : "已平";
+    const value = item.balance === 0 ? "" : ` ${formatMoney(Math.abs(item.balance))}`;
+    ctx.fillText(`${tag}${value}`, amountX, centerY);
+
+    ctx.fillStyle = COLORS.muted;
+    setFont(ctx, 11);
+    ctx.fillText(`垫付 ${formatMoney(item.paid)} · 应摊 ${formatMoney(item.share)}`, amountX - 120, centerY);
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = COLORS.text;
+    setFont(ctx, 14, 500);
+    ctx.fillText(clipText(ctx, item.name || "未命名", 180), PADDING + 16, centerY);
+  });
+
+  y += result.balances.length * rowHeight + 16;
+  ctx.textAlign = "left";
+
   if (result.transfers.length > 0) {
     ctx.fillStyle = COLORS.text;
     setFont(ctx, 13, 600);
@@ -192,23 +221,31 @@ export const renderResultImage = (result: AaResult, members: AaMember[], expense
 
   ctx.fillStyle = COLORS.muted;
   setFont(ctx, 10);
-  ctx.fillText("由 Toolbox AA 分摊生成", PADDING, height - 16);
+  const footer = `由 Toolbox AA 分摊生成 · ${getToolUrl()}`;
+  ctx.fillText(clipText(ctx, footer, WIDTH - PADDING * 2), PADDING, height - 16);
 
   return canvas;
 };
 
 /** 生成 PNG 并触发下载，文件名带上日期方便回看 */
-export const downloadResultImage = (result: AaResult, members: AaMember[], expenses: AaExpense[]): void => {
-  const canvas = renderResultImage(result, members, expenses);
+export const downloadResultImage = (
+  result: AaResult,
+  members: AaMember[],
+  expenses: AaExpense[],
+  tripDate?: string,
+  fileLabel?: string,
+): void => {
+  const canvas = renderResultImage(result, members, expenses, tripDate);
   canvas.toBlob((blob) => {
     if (!blob) {
       return;
     }
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
-    const stamp = new Date().toISOString().slice(0, 10);
+    const stamp = tripDate ?? new Date().toISOString().slice(0, 10);
     link.href = url;
-    link.download = `AA分摊-${stamp}.png`;
+    // 有行程名就用「行程名-日期」，否则退回日期
+    link.download = `${fileLabel || `AA分摊-${stamp}`}.png`;
     link.click();
     URL.revokeObjectURL(url);
   }, "image/png");

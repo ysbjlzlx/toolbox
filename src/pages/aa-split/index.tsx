@@ -17,7 +17,7 @@ import {
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import copy from "copy-to-clipboard";
-import type { FC } from "react";
+import type { ChangeEvent, FC } from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import PageContainer from "@/components/PageContainer";
@@ -171,13 +171,28 @@ export const Component: FC = () => {
   const removeExpense = useAaSplitStore((state) => state.removeExpense);
   const moveExpense = useAaSplitStore((state) => state.moveExpense);
   const reset = useAaSplitStore((state) => state.reset);
+  const trips = useAaSplitStore((state) => state.trips);
+  const currentTripId = useAaSplitStore((state) => state.currentTripId);
+  const tripDate = useAaSplitStore((state) => state.date);
+  const setDate = useAaSplitStore((state) => state.setDate);
+  const openTrip = useAaSplitStore((state) => state.openTrip);
+  const newTrip = useAaSplitStore((state) => state.newTrip);
+  const saveTripAs = useAaSplitStore((state) => state.saveTripAs);
+  const renameTrip = useAaSplitStore((state) => state.renameTrip);
+  const deleteTrip = useAaSplitStore((state) => state.deleteTrip);
+  const importTrips = useAaSplitStore((state) => state.importTrips);
+  const exportTrips = useAaSplitStore((state) => state.exportTrips);
 
   const [memberName, setMemberName] = useState("");
   const [copied, setCopied] = useState(false);
   const [exported, setExported] = useState(false);
   const [participantsForId, setParticipantsForId] = useState<string | null>(null);
   const [activeId, setActiveId] = useState<string | null>(null);
+  const [tripDialog, setTripDialog] = useState<"save" | "rename" | "delete" | null>(null);
+  const [tripName, setTripName] = useState("");
+  const [tripHint, setTripHint] = useState("");
   const listRef = useRef<HTMLDivElement>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
   // 拖动回调里要读最新的顺序，放在 ref 里避免闭包拿到旧数组
   const expensesRef = useRef(expenses);
   useEffect(() => {
@@ -214,6 +229,7 @@ export const Component: FC = () => {
   }, [members, expenses]);
 
   const hasSettlement = result.total > 0 && members.length > 0;
+  const currentTrip = trips.find((trip) => trip.id === currentTripId) ?? null;
   const activeExpense = expenses.find((expense) => expense.id === activeId) ?? null;
   const participantsTarget = expenses.find((expense) => expense.id === participantsForId) ?? null;
   const targetShared = participantsTarget
@@ -245,7 +261,7 @@ export const Component: FC = () => {
   };
 
   const handleExport = () => {
-    downloadResultImage(result, members, expenses);
+    downloadResultImage(result, members, expenses, tripDate, `AA分摊-${getFileLabel()}`);
     setExported(true);
     window.setTimeout(() => setExported(false), 1500);
   };
@@ -277,8 +293,174 @@ export const Component: FC = () => {
     window.setTimeout(() => setCopied(false), 1500);
   };
 
+  const flashTripHint = (text: string) => {
+    setTripHint(text);
+    window.setTimeout(() => setTripHint(""), 2600);
+  };
+
+  /** 导出文件名跟着行程走：有当前行程就用「行程名-日期」，草稿只有日期 */
+  const getFileLabel = () => {
+    const label = currentTrip ? `${currentTrip.name}-${currentTrip.date}` : tripDate;
+    return label.replace(/[\\/:*?"<>|]/g, "_");
+  };
+
+  const openTripDialog = (mode: "save" | "rename" | "delete") => {
+    setTripName(mode === "rename" ? (currentTrip?.name ?? "") : "");
+    setTripDialog(mode);
+  };
+
+  const handleTripDialogConfirm = () => {
+    const name = tripName.trim();
+    if (tripDialog === "save") {
+      if (!name) {
+        return;
+      }
+      saveTripAs(name);
+      flashTripHint(`已保存为「${name}」`);
+    } else if (tripDialog === "rename") {
+      if (!name || !currentTrip) {
+        return;
+      }
+      renameTrip(currentTrip.id, name);
+    } else if (tripDialog === "delete" && currentTrip) {
+      const deleted = currentTrip.name;
+      deleteTrip(currentTrip.id);
+      flashTripHint(`已删除「${deleted}」`);
+    }
+    setTripDialog(null);
+  };
+
+  const handleExportTrips = () => {
+    if (trips.length === 0) {
+      flashTripHint("还没有保存的行程");
+      return;
+    }
+    const blob = new Blob([exportTrips()], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `AA分摊-${getFileLabel()}.json`;
+    link.click();
+    URL.revokeObjectURL(url);
+    flashTripHint(`已导出 ${trips.length} 条行程`);
+  };
+
+  const handleImportFile = async (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    // 清空 value，选了同一个文件也能再次触发
+    event.target.value = "";
+    if (!file) {
+      return;
+    }
+    try {
+      const count = importTrips(JSON.parse(await file.text()));
+      flashTripHint(count > 0 ? `已导入 ${count} 条行程` : "文件里没有可用的行程数据");
+    } catch {
+      flashTripHint("文件解析失败，请确认是导出的 JSON");
+    }
+  };
+
   return (
     <PageContainer>
+      <Card>
+        <CardContent className="flex flex-col gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-col gap-0.5">
+              <p className="text-sm font-medium">行程</p>
+              <p className="text-xs text-muted-foreground">每趟出行存一条，切换后成员和支出整体换掉；改动会自动保存</p>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <Button variant="outline" size="sm" onClick={() => fileRef.current?.click()}>
+                <Icon name="Upload" />
+                导入
+              </Button>
+              <Button variant="outline" size="sm" onClick={handleExportTrips}>
+                <Icon name="Download" />
+                导出
+              </Button>
+              <Button size="sm" onClick={newTrip}>
+                <Icon name="Plus" />
+                新建行程
+              </Button>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5">
+            <div className="w-full min-w-0 md:w-auto md:flex-1">
+              <Select
+                items={trips.map((trip) => {
+                  return { label: `${trip.name} · ${trip.date}`, value: trip.id };
+                })}
+                value={currentTripId}
+                onValueChange={(value: string | null) => {
+                  if (value) {
+                    openTrip(value);
+                  }
+                }}
+              >
+                <SelectTrigger className="h-7 w-full min-w-0" aria-label="选择行程">
+                  <SelectValue placeholder="未保存的草稿" />
+                </SelectTrigger>
+                <SelectContent className="min-w-40">
+                  {trips.map((trip) => {
+                    return (
+                      <SelectItem key={trip.id} value={trip.id}>
+                        {trip.name} · {trip.date}
+                      </SelectItem>
+                    );
+                  })}
+                </SelectContent>
+              </Select>
+            </div>
+            <Input
+              type="date"
+              aria-label="行程日期"
+              value={tripDate}
+              onChange={(event) => setDate(event.target.value)}
+              className="h-7 w-34 shrink-0 px-1.5 text-xs"
+            />
+            <Button variant="outline" size="sm" className="shrink-0" onClick={() => openTripDialog("save")}>
+              另存为
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              className="shrink-0"
+              disabled={!currentTrip}
+              onClick={() => openTripDialog("rename")}
+            >
+              <Icon name="FilePen" />
+              重命名
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              className="shrink-0"
+              disabled={!currentTrip}
+              onClick={() => openTripDialog("delete")}
+            >
+              <Icon name="Trash2" />
+              删除
+            </Button>
+          </div>
+
+          <input
+            ref={fileRef}
+            type="file"
+            accept="application/json,.json"
+            className="hidden"
+            onChange={handleImportFile}
+          />
+
+          <p className="text-[0.625rem] text-muted-foreground">
+            {currentTrip
+              ? `当前：${currentTrip.name} · ${currentTrip.date} · 已保存 ${trips.length} 条行程`
+              : `当前是未保存的草稿（${tripDate}），点「另存为」存成一条行程`}
+            {tripHint ? ` · ${tripHint}` : ""}
+          </p>
+        </CardContent>
+      </Card>
+
       <Card>
         <CardContent className="flex flex-col gap-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -441,6 +623,54 @@ export const Component: FC = () => {
             </Button>
             <Button type="button" onClick={() => setParticipantsForId(null)}>
               完成
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog
+        open={tripDialog !== null}
+        onOpenChange={(open) => {
+          if (!open) {
+            setTripDialog(null);
+          }
+        }}
+      >
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>
+              {tripDialog === "rename" ? "重命名行程" : tripDialog === "delete" ? "删除这条行程" : "另存为一条新行程"}
+            </DialogTitle>
+            <DialogDescription>
+              {tripDialog === "delete"
+                ? `「${currentTrip?.name ?? ""}」的成员和支出会一起删掉，删除后不能恢复。`
+                : "起个名字方便以后切回来，比如「两河口 12/5」。"}
+            </DialogDescription>
+          </DialogHeader>
+          {tripDialog === "delete" ? null : (
+            <Input
+              aria-label="行程名称"
+              placeholder="行程名称"
+              value={tripName}
+              onChange={(event) => setTripName(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key === "Enter") {
+                  event.preventDefault();
+                  handleTripDialogConfirm();
+                }
+              }}
+            />
+          )}
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setTripDialog(null)}>
+              取消
+            </Button>
+            <Button
+              variant={tripDialog === "delete" ? "destructive" : "default"}
+              disabled={tripDialog !== "delete" && !tripName.trim()}
+              onClick={handleTripDialogConfirm}
+            >
+              {tripDialog === "delete" ? "删除" : "保存"}
             </Button>
           </DialogFooter>
         </DialogContent>
