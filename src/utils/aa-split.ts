@@ -13,6 +13,8 @@ export interface AaExpense {
   payerId: string;
   /** 这笔钱由谁分摊，空数组等同于全员 */
   participantIds: string[];
+  /** 行程第几天，从 1 开始 */
+  day: number;
 }
 
 /** 一位成员的结算明细，金额单位都是分 */
@@ -61,6 +63,16 @@ export const formatMoney = (cents: number): string => {
 /** 工具自身的访问地址，导出的图片和 JSON 都会带上，方便别人自己再算一遍 */
 export const getToolUrl = (): string => {
   return `${window.location.origin}/aa-split`;
+};
+
+/** 第 n 天对应的日期，按出行首日往后推，输出 M/D */
+export const formatDayDate = (startDate: string, day: number): string => {
+  const start = new Date(`${startDate}T00:00:00`);
+  if (Number.isNaN(start.getTime())) {
+    return "";
+  }
+  start.setDate(start.getDate() + day - 1);
+  return `${start.getMonth() + 1}/${start.getDate()}`;
 };
 
 export const computeResult = (members: AaMember[], expenses: AaExpense[]): AaResult => {

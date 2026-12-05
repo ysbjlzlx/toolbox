@@ -4,10 +4,11 @@ import {
   DragOverlay,
   KeyboardSensor,
   PointerSensor,
+  useDroppable,
   useSensor,
   useSensors,
 } from "@dnd-kit/core";
-import type { DragEndEvent, DragStartEvent } from "@dnd-kit/core";
+import type { DragEndEvent, DragOverEvent, DragStartEvent } from "@dnd-kit/core";
 import { restrictToVerticalAxis } from "@dnd-kit/modifiers";
 import {
   SortableContext,
@@ -17,8 +18,8 @@ import {
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import copy from "copy-to-clipboard";
-import type { ChangeEvent, FC } from "react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import type { ChangeEvent, FC, ReactNode } from "react";
+import { useMemo, useRef, useState } from "react";
 
 import PageContainer from "@/components/PageContainer";
 import { Button } from "@/components/ui/button";
@@ -40,7 +41,7 @@ import useAaSplitStore from "@/stores/AaSplitStore";
 import { downloadResultImage } from "@/utils/aa-split-image.ts";
 import type { AaExpense } from "@/utils/aa-split.ts";
 import type { AaMember } from "@/utils/aa-split.ts";
-import { computeResult, formatMoney, toCents } from "@/utils/aa-split.ts";
+import { computeResult, formatDayDate, formatMoney, toCents } from "@/utils/aa-split.ts";
 
 /** 拖影里显示的那张卡片，整行浮起来比只写名字更容易认 */
 const DragCard: FC<{ expense: AaExpense; payerName: string }> = ({ expense, payerName }) => {
@@ -56,6 +57,52 @@ const DragCard: FC<{ expense: AaExpense; payerName: string }> = ({ expense, paye
       <span className="shrink-0 text-muted-foreground">· {payerName}</span>
     </div>
   );
+};
+
+/** 某一天的容器：没有支出时也要能接住拖过来的那一笔 */
+const DayZone: FC<{ dayKey: string; day: number; isEmpty: boolean; children: ReactNode }> = ({
+  dayKey,
+  day,
+  isEmpty,
+  children,
+}) => {
+  const { setNodeRef, isOver } = useDroppable({ id: dayKey });
+  return (
+    <div ref={setNodeRef} className={`flex flex-col gap-2 rounded-lg transition-colors ${isOver ? "bg-muted/50" : ""}`}>
+      {children}
+      {isEmpty ? (
+        <p className="rounded-lg border border-dashed border-border px-3 py-2 text-[0.625rem] text-muted-foreground">
+          还没有支出，可以点上方「添加」，也可以把别的天拖到这里
+        </p>
+      ) : null}
+      <span className="sr-only">Day {day}</span>
+    </div>
+  );
+};
+
+/** 把支出按天拆成 { "1": [id...] } 的结构，空天也保留 */
+const groupByDay = (expenses: AaExpense[], dayCount: number): Record<string, string[]> => {
+  const groups: Record<string, string[]> = {};
+  for (let day = 1; day <= dayCount; day += 1) {
+    groups[String(day)] = [];
+  }
+  expenses.forEach((expense) => {
+    const key = String(expense.day);
+    if (!groups[key]) {
+      groups[key] = [];
+    }
+    groups[key].push(expense.id);
+  });
+  return groups;
+};
+
+const findDayKey = (groups: Record<string, string[]>, id: string): string | undefined => {
+  if (id in groups) {
+    return id;
+  }
+  return Object.keys(groups).find((key) => {
+    return groups[key].includes(id);
+  });
 };
 
 /** 支出行：项目 + 金额 + 垫付人，付款人从成员里选；整行可以按住把手拖动排序 */
@@ -169,7 +216,10 @@ export const Component: FC = () => {
   const addExpense = useAaSplitStore((state) => state.addExpense);
   const updateExpense = useAaSplitStore((state) => state.updateExpense);
   const removeExpense = useAaSplitStore((state) => state.removeExpense);
-  const moveExpense = useAaSplitStore((state) => state.moveExpense);
+  const setExpenses = useAaSplitStore((state) => state.setExpenses);
+  const addDay = useAaSplitStore((state) => state.addDay);
+  const removeDay = useAaSplitStore((state) => state.removeDay);
+  const dayCount = useAaSplitStore((state) => state.dayCount);
   const reset = useAaSplitStore((state) => state.reset);
   const trips = useAaSplitStore((state) => state.trips);
   const currentTripId = useAaSplitStore((state) => state.currentTripId);
@@ -191,13 +241,17 @@ export const Component: FC = () => {
   const [tripDialog, setTripDialog] = useState<"save" | "rename" | "delete" | null>(null);
   const [tripName, setTripName] = useState("");
   const [tripHint, setTripHint] = useState("");
+  const [dayToRemove, setDayToRemove] = useState<number | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
-  // 拖动回调里要读最新的顺序，放在 ref 里避免闭包拿到旧数组
-  const expensesRef = useRef(expenses);
-  useEffect(() => {
-    expensesRef.current = expenses;
-  }, [expenses]);
+
+  // 拖动时用本地分组做跨天移动，松手才写回 store，避免中途反复落盘
+  const storeGroups = useMemo(() => {
+    return groupByDay(expenses, Math.max(dayCount, 1));
+  }, [expenses, dayCount]);
+  // null 表示没在拖，直接用 store 的分组
+  const [dragGroups, setDragGroups] = useState<Record<string, string[]> | null>(null);
+  const groups = dragGroups ?? storeGroups;
 
   // 手指/鼠标移动 6px 才算拖动，免得点把手时误触；键盘也能用空格拾起、方向键挪
   const sensors = useSensors(
@@ -207,21 +261,75 @@ export const Component: FC = () => {
 
   const handleDragStart = (event: DragStartEvent) => {
     setActiveId(String(event.active.id));
+    setDragGroups(storeGroups);
+  };
+
+  const handleDragOver = (event: DragOverEvent) => {
+    const { active, over } = event;
+    if (!over) {
+      return;
+    }
+    const current = dragGroups ?? storeGroups;
+    const activeKey = findDayKey(current, String(active.id));
+    const overKey = findDayKey(current, String(over.id));
+    if (!activeKey || !overKey || activeKey === overKey) {
+      return;
+    }
+    const from = current[activeKey].filter((id) => id !== active.id);
+    const to = [...current[overKey]];
+    const overIndex = to.indexOf(String(over.id));
+    to.splice(overIndex >= 0 ? overIndex : to.length, 0, String(active.id));
+    setDragGroups({ ...current, [activeKey]: from, [overKey]: to });
   };
 
   const handleDragEnd = (event: DragEndEvent) => {
-    setActiveId(null);
     const { active, over } = event;
-    if (!over || active.id === over.id) {
-      return;
+    const current = dragGroups ?? storeGroups;
+    let finalGroups = current;
+    // 同一天内松手：按松手位置在组内挪一下（跨天的情况已经由 onDragOver 挪过了）
+    const activeKey = findDayKey(current, String(active.id));
+    const overKey = over ? findDayKey(current, String(over.id)) : undefined;
+    if (over && activeKey && overKey && activeKey === overKey) {
+      const list = current[activeKey];
+      const from = list.indexOf(String(active.id));
+      const to = list.indexOf(String(over.id));
+      if (from >= 0 && to >= 0 && from !== to) {
+        const nextList = [...list];
+        nextList.splice(from, 1);
+        nextList.splice(to, 0, String(active.id));
+        finalGroups = { ...current, [activeKey]: nextList };
+      }
     }
-    const list = expensesRef.current;
-    const from = list.findIndex((item) => item.id === active.id);
-    const to = list.findIndex((item) => item.id === over.id);
-    if (from < 0 || to < 0) {
-      return;
+
+    setActiveId(null);
+    setDragGroups(null);
+
+    const byId = new Map(expenses.map((expense) => [expense.id, expense]));
+    const next: AaExpense[] = [];
+    Object.keys(finalGroups)
+      .toSorted((a, b) => Number(a) - Number(b))
+      .forEach((key) => {
+        finalGroups[key].forEach((id) => {
+          const expense = byId.get(id);
+          if (expense) {
+            next.push({ ...expense, day: Number(key) });
+          }
+        });
+      });
+    const changed =
+      next.length !== expenses.length ||
+      next.some((expense, index) => {
+        const before = expenses[index];
+        return !before || before.id !== expense.id || before.day !== expense.day;
+      });
+    if (changed) {
+      setExpenses(next);
     }
-    moveExpense(from, to);
+  };
+
+  const handleDragCancel = () => {
+    setActiveId(null);
+    setDragGroups(null);
   };
 
   const result = useMemo(() => {
@@ -269,17 +377,50 @@ export const Component: FC = () => {
   const handleCopy = () => {
     const lines = [
       `总花费 ${formatMoney(result.total)} 元，${members.length} 人，人均 ${formatMoney(result.perPerson)} 元`,
-      "",
-      ...result.balances.map((item) => {
-        const tag =
-          item.balance > 0
-            ? `应收 ${formatMoney(item.balance)}`
-            : item.balance < 0
-              ? `应付 ${formatMoney(-item.balance)}`
-              : "已平";
-        return `${item.name || "未命名"}：垫付 ${formatMoney(item.paid)}，应摊 ${formatMoney(item.share)}，${tag}`;
-      }),
     ];
+
+    if (expenses.length > 0) {
+      lines.push("", "支出明细：");
+      const dayGroups = groupByDay(expenses, Math.max(dayCount, 1));
+      Object.keys(dayGroups)
+        .toSorted((a, b) => Number(a) - Number(b))
+        .forEach((key) => {
+          const dayExpenses = dayGroups[key]
+            .map((id) => {
+              return expenses.find((expense) => expense.id === id);
+            })
+            .filter((expense): expense is AaExpense => Boolean(expense));
+          if (dayExpenses.length === 0) {
+            return;
+          }
+          lines.push(`Day ${key} · ${formatDayDate(tripDate, Number(key))}`);
+          dayExpenses.forEach((expense) => {
+            const payerName = members.find((member) => member.id === expense.payerId)?.name || "未选付款人";
+            const shared =
+              expense.participantIds.length === 0 || expense.participantIds.length === members.length
+                ? "全员"
+                : expense.participantIds
+                    .map((id) => {
+                      return members.find((member) => member.id === id)?.name || "未命名";
+                    })
+                    .join("、");
+            lines.push(
+              `· ${expense.title.trim() || "未命名"} ${formatMoney(toCents(expense.amount))} 元（${payerName} 垫付，${shared}）`,
+            );
+          });
+        });
+    }
+
+    lines.push("");
+    result.balances.forEach((item) => {
+      const tag =
+        item.balance > 0
+          ? `应收 ${formatMoney(item.balance)}`
+          : item.balance < 0
+            ? `应付 ${formatMoney(-item.balance)}`
+            : "已平";
+      lines.push(`${item.name || "未命名"}：垫付 ${formatMoney(item.paid)}，应摊 ${formatMoney(item.share)}，${tag}`);
+    });
 
     if (result.transfers.length > 0) {
       lines.push("", "转账方案：");
@@ -377,6 +518,10 @@ export const Component: FC = () => {
               <Button variant="outline" size="sm" onClick={handleExportTrips}>
                 <Icon name="Download" />
                 导出
+              </Button>
+              <Button variant="outline" size="sm" disabled={!hasSettlement} onClick={handleExport}>
+                <Icon name="Download" />
+                {exported ? "已导出图片" : "导出图片"}
               </Button>
               <Button size="sm" onClick={newTrip}>
                 <Icon name="Plus" />
@@ -532,41 +677,86 @@ export const Component: FC = () => {
             <div className="flex flex-col gap-0.5">
               <p className="text-sm font-medium">支出明细</p>
               <p className="text-xs text-muted-foreground">
-                谁掏的钱就挂在谁名下，一笔一行；按住行首的小圆点可以拖动排序
+                按天分开记，谁掏的钱就挂在谁名下；按住行首小圆点可以排序，拖到别的天就是换个天
               </p>
             </div>
-            <Button onClick={addExpense}>
+            <Button variant="outline" onClick={addDay}>
               <Icon name="Plus" />
-              添加支出
+              添加一天
             </Button>
           </div>
-
-          {expenses.length === 0 ? <p className="text-xs text-muted-foreground">还没有支出，点右上角添加一笔</p> : null}
 
           <DndContext
             sensors={sensors}
             collisionDetection={closestCenter}
             modifiers={[restrictToVerticalAxis]}
             onDragStart={handleDragStart}
+            onDragOver={handleDragOver}
             onDragEnd={handleDragEnd}
-            onDragCancel={() => setActiveId(null)}
+            onDragCancel={handleDragCancel}
           >
-            <SortableContext items={expenses.map((expense) => expense.id)} strategy={verticalListSortingStrategy}>
-              <div ref={listRef} className="flex flex-col gap-2">
-                {expenses.map((expense) => {
+            <div ref={listRef} className="flex flex-col gap-4">
+              {Object.keys(groups)
+                .toSorted((a, b) => Number(a) - Number(b))
+                .map((key) => {
+                  const ids = groups[key];
                   return (
-                    <ExpenseRow
-                      key={expense.id}
-                      expense={expense}
-                      members={members}
-                      onUpdate={updateExpense}
-                      onRemove={removeExpense}
-                      onEditParticipants={setParticipantsForId}
-                    />
+                    <div key={key} className="flex flex-col gap-2">
+                      <div className="flex items-center justify-between">
+                        <p className="text-xs font-medium">
+                          Day {key}
+                          <span className="ml-1.5 font-normal text-muted-foreground">
+                            · {formatDayDate(tripDate, Number(key))}
+                          </span>
+                        </p>
+                        <div className="flex items-center gap-1">
+                          <Button variant="ghost" size="xs" onClick={() => addExpense(Number(key))}>
+                            <Icon name="Plus" />
+                            添加
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="icon-xs"
+                            aria-label={`删除 Day ${key}`}
+                            className="text-muted-foreground"
+                            disabled={dayCount <= 1}
+                            onClick={() => {
+                              const day = Number(key);
+                              if ((groups[key] ?? []).length === 0) {
+                                removeDay(day);
+                              } else {
+                                setDayToRemove(day);
+                              }
+                            }}
+                          >
+                            <Icon name="Trash2" />
+                          </Button>
+                        </div>
+                      </div>
+                      <SortableContext items={ids} strategy={verticalListSortingStrategy}>
+                        <DayZone dayKey={key} day={Number(key)} isEmpty={ids.length === 0}>
+                          {ids.map((id) => {
+                            const expense = expenses.find((item) => item.id === id);
+                            if (!expense) {
+                              return null;
+                            }
+                            return (
+                              <ExpenseRow
+                                key={id}
+                                expense={expense}
+                                members={members}
+                                onUpdate={updateExpense}
+                                onRemove={removeExpense}
+                                onEditParticipants={setParticipantsForId}
+                              />
+                            );
+                          })}
+                        </DayZone>
+                      </SortableContext>
+                    </div>
                   );
                 })}
-              </div>
-            </SortableContext>
+            </div>
             <DragOverlay dropAnimation={null}>
               {activeExpense ? (
                 <DragCard
@@ -676,6 +866,44 @@ export const Component: FC = () => {
         </DialogContent>
       </Dialog>
 
+      <Dialog
+        open={dayToRemove !== null}
+        onOpenChange={(open) => {
+          if (!open) {
+            setDayToRemove(null);
+          }
+        }}
+      >
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>删除 Day {dayToRemove}</DialogTitle>
+            <DialogDescription>
+              {dayToRemove === null
+                ? ""
+                : `这一天有 ${storeGroups[String(dayToRemove)]?.length ?? 0} 笔支出，删除后这些支出会并到 Day ${
+                    dayToRemove > 1 ? dayToRemove - 1 : 2
+                  }，后面的天会往前挪一位。`}
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setDayToRemove(null)}>
+              取消
+            </Button>
+            <Button
+              variant="destructive"
+              onClick={() => {
+                if (dayToRemove !== null) {
+                  removeDay(dayToRemove);
+                }
+                setDayToRemove(null);
+              }}
+            >
+              删除
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
       <Card>
         <CardContent className="flex flex-col gap-4">
           {!hasSettlement ? (
@@ -687,10 +915,6 @@ export const Component: FC = () => {
               <div className="flex items-center justify-between">
                 <p className="text-sm font-medium">结算</p>
                 <div className="flex items-center gap-1.5">
-                  <Button variant="outline" size="sm" onClick={handleExport}>
-                    <Icon name="Download" />
-                    {exported ? "已导出" : "导出图片"}
-                  </Button>
                   <Button variant="outline" size="sm" onClick={handleCopy}>
                     <Icon name="Copy" />
                     {copied ? "已复制" : "复制结果"}

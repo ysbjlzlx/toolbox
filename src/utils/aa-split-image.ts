@@ -1,5 +1,5 @@
 import type { AaExpense, AaMember, AaResult } from "@/utils/aa-split.ts";
-import { formatMoney, getToolUrl, toCents } from "@/utils/aa-split.ts";
+import { formatDayDate, formatMoney, getToolUrl, toCents } from "@/utils/aa-split.ts";
 
 const WIDTH = 720;
 const PADDING = 32;
@@ -57,11 +57,25 @@ export const renderResultImage = (
     return toCents(expense.amount) > 0;
   });
 
+  // 明细按天分组，只画真的有支出的天
+  const dayGroups = new Map<number, AaExpense[]>();
+  validExpenses.forEach((expense) => {
+    const day = expense.day >= 1 ? expense.day : 1;
+    const list = dayGroups.get(day) ?? [];
+    list.push(expense);
+    dayGroups.set(day, list);
+  });
+  const sortedDays = [...dayGroups.entries()].toSorted((a, b) => a[0] - b[0]);
+
   const rowHeight = 46;
   const expenseRowHeight = 42;
+  const dayTitleHeight = 26;
   const totalHeight = 64 + 16;
   const transferHeight = result.transfers.length > 0 ? 24 + result.transfers.length * 30 + 8 : 0;
-  const expenseHeight = validExpenses.length > 0 ? 30 + validExpenses.length * expenseRowHeight + 12 : 0;
+  const expenseHeight =
+    validExpenses.length > 0
+      ? 30 + sortedDays.length * dayTitleHeight + validExpenses.length * expenseRowHeight + 12
+      : 0;
   const height =
     PADDING * 2 +
     30 +
@@ -111,36 +125,48 @@ export const renderResultImage = (
 
   y += 16;
 
-  // 支出明细：每笔一行，第二行小字说明谁垫的、几个人分摊
+  // 支出明细：按天分组，每组一个小标题，组内每笔一行
   if (validExpenses.length > 0) {
     ctx.fillStyle = COLORS.text;
     setFont(ctx, 13, 600);
     ctx.fillText("支出明细", PADDING, y + 10);
     y += 30;
 
-    validExpenses.forEach((expense) => {
-      const payer = members.find((member) => member.id === expense.payerId);
-      const title = expense.title.trim() || "未命名支出";
-
-      setFont(ctx, 13, 500);
+    sortedDays.forEach(([day, list]) => {
       ctx.fillStyle = COLORS.text;
-      ctx.fillText(clipText(ctx, title, 420), PADDING, y + 12);
+      setFont(ctx, 11, 600);
+      const dayLabel = tripDate ? `Day ${day} · ${formatDayDate(tripDate, day)}` : `Day ${day}`;
+      ctx.fillText(dayLabel, PADDING, y + 12);
+      y += dayTitleHeight;
 
-      ctx.textAlign = "right";
-      setFont(ctx, 13, 600);
-      ctx.fillText(`${formatMoney(toCents(expense.amount))} 元`, WIDTH - PADDING, y + 12);
-      ctx.textAlign = "left";
+      list.forEach((expense) => {
+        const payer = members.find((member) => member.id === expense.payerId);
+        const title = expense.title.trim() || "未命名支出";
 
-      setFont(ctx, 10);
-      ctx.fillStyle = COLORS.muted;
-      ctx.fillText(`垫付 ${payer?.name || "未指定"} · ${describeParticipants(expense, members)}`, PADDING, y + 28);
+        setFont(ctx, 13, 500);
+        ctx.fillStyle = COLORS.text;
+        ctx.fillText(clipText(ctx, title, 420), PADDING + 8, y + 12);
 
-      y += expenseRowHeight;
-      ctx.strokeStyle = COLORS.line;
-      ctx.beginPath();
-      ctx.moveTo(PADDING, y - 6);
-      ctx.lineTo(WIDTH - PADDING, y - 6);
-      ctx.stroke();
+        ctx.textAlign = "right";
+        setFont(ctx, 13, 600);
+        ctx.fillText(`${formatMoney(toCents(expense.amount))} 元`, WIDTH - PADDING, y + 12);
+        ctx.textAlign = "left";
+
+        setFont(ctx, 10);
+        ctx.fillStyle = COLORS.muted;
+        ctx.fillText(
+          `垫付 ${payer?.name || "未指定"} · ${describeParticipants(expense, members)}`,
+          PADDING + 8,
+          y + 28,
+        );
+
+        y += expenseRowHeight;
+        ctx.strokeStyle = COLORS.line;
+        ctx.beginPath();
+        ctx.moveTo(PADDING, y - 6);
+        ctx.lineTo(WIDTH - PADDING, y - 6);
+        ctx.stroke();
+      });
     });
 
     y += 12;
