@@ -5,6 +5,7 @@ import { useCopyToClipboard } from "usehooks-ts";
 
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/Icon";
+
 import { TokenField } from "./TokenField";
 
 interface Props {
@@ -27,15 +28,15 @@ export const TotpCard: FC<Props> = ({ totp, token, remaining, percent }) => {
           {uri ? (
             <QRCodeSVG value={uri} size={112} level="M" />
           ) : (
-            <div className="border-muted-foreground/30 text-muted-foreground flex h-28 w-28 items-center justify-center border border-dashed text-xs">
+            <div className="flex h-28 w-28 items-center justify-center border border-dashed border-muted-foreground/30 text-xs text-muted-foreground">
               暂无
             </div>
           )}
         </div>
 
         <div className="flex min-w-0 flex-1 flex-col gap-2">
-          <div className="text-muted-foreground text-xs">otpauth 链接，可用于导入其他验证器</div>
-          <div className="bg-muted/50 max-h-20 overflow-y-auto rounded-md border p-2 font-mono text-xs break-all">
+          <div className="text-xs text-muted-foreground">otpauth 链接，可用于导入其他验证器</div>
+          <div className="max-h-20 overflow-y-auto rounded-md border bg-muted/50 p-2 font-mono text-xs break-all">
             {uri || "填写 Issuer 与 Secret 后自动生成"}
           </div>
           <Button variant="outline" size="sm" className="self-start" disabled={!uri} onClick={() => copy(uri)}>

@@ -31,7 +31,7 @@ const DataPreviewTable = ({ columns, rows, maxHeight = 284 }: Props) => {
 
   if (columns.length === 0) {
     return (
-      <div className="text-muted-foreground flex h-[284px] items-center justify-center rounded-md border border-dashed text-sm">
+      <div className="flex h-[284px] items-center justify-center rounded-md border border-dashed text-sm text-muted-foreground">
         暂无数据
       </div>
     );
@@ -42,7 +42,7 @@ const DataPreviewTable = ({ columns, rows, maxHeight = 284 }: Props) => {
   return (
     <div className="overflow-auto rounded-md border" style={{ maxHeight }}>
       <Table>
-        <TableHeader className="bg-muted sticky top-0 z-10">
+        <TableHeader className="sticky top-0 z-10 bg-muted">
           {table.getHeaderGroups().map((headerGroup) => (
             <TableRow key={headerGroup.id}>
               {headerGroup.headers.map((header) => (
@@ -56,7 +56,7 @@ const DataPreviewTable = ({ columns, rows, maxHeight = 284 }: Props) => {
         <TableBody>
           {tableRows.length === 0 ? (
             <TableRow>
-              <TableCell colSpan={columns.length} className="text-muted-foreground h-24 text-center text-sm">
+              <TableCell colSpan={columns.length} className="h-24 text-center text-sm text-muted-foreground">
                 暂无数据
               </TableCell>
             </TableRow>

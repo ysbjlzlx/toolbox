@@ -4,6 +4,7 @@ import type { Monaco, OnChange, OnMount } from "@monaco-editor/react";
 import { Editor } from "@monaco-editor/react";
 import type { editor } from "monaco-editor";
 import { type FC, useEffect, useRef, useState } from "react";
+
 import { LanguageSelect } from "@/components/monaco-editor/LanguageSelect.tsx";
 import PageContainer from "@/components/PageContainer";
 import useJSONFormatterStore from "@/stores/JSONFormatterStore.ts";
@@ -81,11 +82,11 @@ export const Component: FC = () => {
           onChange={handleEditorChange}
         />
       </div>
-      <div className="text-muted-foreground flex shrink-0 items-center gap-2 text-xs tabular-nums">
+      <div className="flex shrink-0 items-center gap-2 text-xs text-muted-foreground tabular-nums">
         <span>{`Ln ${editorStatus.lineNumber}, Col ${editorStatus.column}`}</span>
-        <span aria-hidden className="bg-border h-3 w-px" />
+        <span aria-hidden className="h-3 w-px bg-border" />
         <span>{`Space ${options.tabSize}`}</span>
-        <span aria-hidden className="bg-border h-3 w-px" />
+        <span aria-hidden className="h-3 w-px bg-border" />
         <span>JSON with Comments</span>
       </div>
     </PageContainer>

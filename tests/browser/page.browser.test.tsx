@@ -1,12 +1,11 @@
-import { render } from "vitest-browser-react";
 import { createRoutesStub } from "react-router";
-import { describe, expect, test } from "vitest";
+import { expect, test } from "vitest";
+import { render } from "vitest-browser-react";
 
 import { Component as JSONEditor } from "../../src/pages/json/json-editor";
 import IndexPageComponent from "../../src/pages/page.tsx";
 
-test("app",async () => {
-
+test("app", async () => {
   const Stub = createRoutesStub([
     {
       path: "/",
@@ -17,6 +16,6 @@ test("app",async () => {
 
   const screen = await render(<Stub initialEntries={["/"]} />);
 
-  const element =await screen.getByRole("button", { name: "text" });
+  const element = await screen.getByRole("button", { name: "text" });
   await expect.element(element).toBeInTheDocument();
 });

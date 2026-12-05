@@ -1,8 +1,10 @@
 import { customAlphabet } from "nanoid";
 import { numbers } from "nanoid-dictionary";
 import { type FC, useEffect, useMemo, useState } from "react";
+
 import { RandomTextResult } from "@/components/RandomTextResult";
 import { Field, FieldContent, FieldLabel } from "@/components/ui/field";
+
 import { SliderField, StrengthHint } from "./shared";
 
 const MIN_LENGTH = 3;

@@ -51,7 +51,7 @@ export const Component = () => {
               placeholder="输入要编码或解码的文本"
               className="min-h-32 font-mono text-sm"
             />
-            <p className="text-muted-foreground text-right text-xs tabular-nums">{plain.length} 字符</p>
+            <p className="text-right text-xs text-muted-foreground tabular-nums">{plain.length} 字符</p>
           </div>
 
           <div className="flex gap-2">

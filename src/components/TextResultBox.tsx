@@ -1,4 +1,5 @@
 import type { FC } from "react";
+
 import CopyTextButton from "@/components/CopyTextButton";
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
@@ -22,9 +23,9 @@ const TextResultBox: FC<Props> = ({ text, title }) => {
           readOnly
           value={text}
           rows={6}
-          className="bg-background max-h-60 min-h-32 resize-y font-mono text-sm"
+          className="max-h-60 min-h-32 resize-y bg-background font-mono text-sm"
         />
-        <p className="text-muted-foreground text-right text-xs tabular-nums">{text.length} 字符</p>
+        <p className="text-right text-xs text-muted-foreground tabular-nums">{text.length} 字符</p>
       </CardContent>
     </Card>
   );

@@ -14,7 +14,7 @@ const NextLayout: FC = () => {
   const scrollRef = useRef<HTMLDivElement>(null);
 
   // 切换路由时回到顶部，避免从长页面跳到短页面时停在中间
-  // biome-ignore lint/correctness/useExhaustiveDependencies: pathname 只作为「路由变化」的触发条件
+  // oxlint-disable-next-line react/exhaustive-effect-dependencies -- pathname 只作为「路由变化」的触发条件
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: 0 });
   }, [pathname]);
@@ -29,8 +29,8 @@ const NextLayout: FC = () => {
 
           {current ? (
             <div className="flex min-w-0 flex-col gap-0.5">
-              <h1 className="font-heading truncate text-sm font-medium">{current.name}</h1>
-              {current.tips ? <p className="text-muted-foreground truncate text-xs">{current.tips}</p> : null}
+              <h1 className="truncate font-heading text-sm font-medium">{current.name}</h1>
+              {current.tips ? <p className="truncate text-xs text-muted-foreground">{current.tips}</p> : null}
             </div>
           ) : null}
         </header>

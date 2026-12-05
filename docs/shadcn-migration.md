@@ -21,27 +21,27 @@
 
 ## 二、组件映射
 
-| antd | 替代方案 |
-| --- | --- |
-| `Card` / `Button` / `Input` / `Checkbox` | shadcn 同名组件（已安装） |
-| `Space` | `flex gap-*` |
-| `Divider` | `Separator` |
-| `Typography` | 原生标签 + `text-muted-foreground` |
-| `Spin` | `Loading` / `Skeleton` |
-| `Segmented` | `Tabs` 或 `ToggleGroup` |
-| `InputNumber` | `Input type="number"` |
+| antd                                       | 替代方案                                                  |
+| ------------------------------------------ | --------------------------------------------------------- |
+| `Card` / `Button` / `Input` / `Checkbox`   | shadcn 同名组件（已安装）                                 |
+| `Space`                                    | `flex gap-*`                                              |
+| `Divider`                                  | `Separator`                                               |
+| `Typography`                               | 原生标签 + `text-muted-foreground`                        |
+| `Spin`                                     | `Loading` / `Skeleton`                                    |
+| `Segmented`                                | `Tabs` 或 `ToggleGroup`                                   |
+| `InputNumber`                              | `Input type="number"`                                     |
 | `Select` / `Tabs` / `Tooltip` / `Dropdown` | `select` / `tabs` / `tooltip` / `dropdown-menu`（已安装） |
-| `Select`（可搜索，如语言选择） | `combobox`（已安装） |
-| `Alert` | `border` + `text-destructive` 的内联提示 |
-| `Form` | 受控 state + `Field` |
-| `QRCode` | `qrcode.react` |
-| `Slider` | 原生 `input[type=range]` + 自绘刻度 |
-| `Table` | TanStack Table |
-| `Upload` | 原生 `input[type=file]` + 拖拽区 |
+| `Select`（可搜索，如语言选择）             | `combobox`（已安装）                                      |
+| `Alert`                                    | `border` + `text-destructive` 的内联提示                  |
+| `Form`                                     | 受控 state + `Field`                                      |
+| `QRCode`                                   | `qrcode.react`                                            |
+| `Slider`                                   | 原生 `input[type=range]` + 自绘刻度                       |
+| `Table`                                    | TanStack Table                                            |
+| `Upload`                                   | 原生 `input[type=file]` + 拖拽区                          |
 
 ## 三、阶段与验收
 
-每阶段独立提交，提交前跑 `pnpm exec biome check --write <改动文件>`、`pnpm exec tsc -b`、`pnpm exec vite build`。
+每阶段独立提交，提交前跑 `pnpm exec oxfmt --write <改动文件>`、`pnpm exec tsc -b`、`pnpm exec vite build`。
 
 ### 阶段 0：地基
 

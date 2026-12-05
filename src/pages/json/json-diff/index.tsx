@@ -1,6 +1,7 @@
 import { DiffEditor, type DiffOnMount, type Monaco } from "@monaco-editor/react";
 import type { editor } from "monaco-editor";
 import { type FC, useRef } from "react";
+
 import { LanguageSelect } from "@/components/monaco-editor/LanguageSelect.tsx";
 import PageContainer from "@/components/PageContainer";
 import useJsonDiffStore from "@/stores/JsonDiffStore.ts";

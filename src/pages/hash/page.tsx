@@ -3,6 +3,7 @@ import { sha256 as SHA256, sha512 as SHA512 } from "@noble/hashes/sha2.js";
 import { bytesToHex } from "@noble/hashes/utils.js";
 import type { FC } from "react";
 import { useEffect, useState } from "react";
+
 import InputCopyable from "@/components/InputCopyable.tsx";
 import PageContainer from "@/components/PageContainer";
 import { Card, CardContent } from "@/components/ui/card";
@@ -42,16 +43,16 @@ export const Component: FC = () => {
           <div className="flex flex-col gap-1.5">
             <Textarea
               value={plainText}
-              className="bg-background min-h-24 font-mono text-sm"
+              className="min-h-24 bg-background font-mono text-sm"
               placeholder="输入原文，实时计算摘要"
               onChange={(event) => {
                 setPlainText(event.target.value);
               }}
             />
-            <p className="text-muted-foreground text-right text-xs tabular-nums">{plainText.length} 字符</p>
+            <p className="text-right text-xs text-muted-foreground tabular-nums">{plainText.length} 字符</p>
           </div>
 
-          <div className="divide-border -mx-3 divide-y">
+          <div className="-mx-3 divide-y divide-border">
             <InputCopyable tag="MD5" value={hashResult.md5} />
             <InputCopyable tag="SHA1" value={hashResult.sha1} />
             <InputCopyable tag="SHA256" value={hashResult.sha256} />

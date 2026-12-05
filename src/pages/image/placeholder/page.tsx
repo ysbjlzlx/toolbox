@@ -13,6 +13,7 @@ import { Field, FieldDescription, FieldLabel } from "@/components/ui/field.tsx";
 import { Input } from "@/components/ui/input.tsx";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select.tsx";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs.tsx";
+
 import { ColorPicker } from "./color-picker.tsx";
 
 const initialConfig = defaultConfig();
@@ -98,7 +99,7 @@ export const Component: FC = () => {
   return (
     <PageContainer size="wide">
       <header className="shrink-0">
-        <p className="text-muted-foreground text-sm">
+        <p className="text-sm text-muted-foreground">
           调好尺寸与配色实时预览。本地生成可直接导出图片，在线服务则复制链接贴到代码里。
         </p>
       </header>

@@ -1,5 +1,5 @@
 packages:
-  - 'packages/*'
+  - "packages/*"
 publicHoistPattern:
   - "style-inject"
   - "*jest*"
@@ -11,4 +11,4 @@ overrides:
   "vite-plugin-pwa>vite": "npm:vite"
   "@milkdown/crepe>prosemirror-model": "npm:prosemirror-model"
 minimumReleaseAge: 1440
-savePrefix: ''
+savePrefix: ""

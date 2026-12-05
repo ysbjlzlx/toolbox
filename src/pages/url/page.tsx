@@ -32,7 +32,7 @@ export const Component: FC = () => {
                 setUri(e.target.value);
               }}
             />
-            <p className="text-muted-foreground text-right text-xs tabular-nums">{uri.length} 字符</p>
+            <p className="text-right text-xs text-muted-foreground tabular-nums">{uri.length} 字符</p>
           </div>
 
           <div className="flex gap-2">

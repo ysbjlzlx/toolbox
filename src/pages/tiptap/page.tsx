@@ -63,7 +63,7 @@ const HeadingLabel = ({ level }: { level: number }) => (
   <span className="text-[11px] font-semibold tracking-tight">{`H${level}`}</span>
 );
 
-const Divider = () => <div className="bg-border mx-1 h-4 w-px shrink-0" />;
+const Divider = () => <div className="mx-1 h-4 w-px shrink-0 bg-border" />;
 
 const MenuBar = ({ editor }: { editor: Editor | null }) => {
   const [, copy] = useCopyToClipboard();
@@ -97,8 +97,8 @@ const MenuBar = ({ editor }: { editor: Editor | null }) => {
     editor.isActive("heading", { level: 6 });
 
   return (
-    <div className="bg-muted/40 flex items-start gap-2 border-b px-2 py-1.5">
-      <div className="flex flex-1 items-center gap-0.5 overflow-x-auto [scrollbar-width:none] sm:flex-wrap sm:overflow-x-visible">
+    <div className="flex items-start gap-2 border-b bg-muted/40 px-2 py-1.5">
+      <div className="flex flex-1 [scrollbar-width:none] items-center gap-0.5 overflow-x-auto sm:flex-wrap sm:overflow-x-visible">
         <ToolButton
           label="正文"
           icon="Pilcrow"

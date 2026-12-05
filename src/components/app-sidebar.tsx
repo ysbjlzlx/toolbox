@@ -1,5 +1,6 @@
 import type * as React from "react";
 import { Link } from "react-router";
+
 import {
   Sidebar,
   SidebarContent,
@@ -10,6 +11,7 @@ import {
   SidebarRail,
 } from "@/components/ui/sidebar";
 import { menuData } from "@/layouts/next-menu-data";
+
 import { NavMain } from "./nav-main";
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
@@ -19,7 +21,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton size="lg">
-              <div className="bg-sidebar-primary text-sidebar-primary-foreground flex aspect-square size-8 items-center justify-center rounded-lg">
+              <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
                 <img src="/logo.png" alt="logo" className="bg-white" />
               </div>
               <div className="grid flex-1 text-left text-sm leading-tight">

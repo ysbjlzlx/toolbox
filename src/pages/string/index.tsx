@@ -14,7 +14,7 @@ export const Component: FC = () => {
               <TabsTrigger value="base-x">Base-X</TabsTrigger>
             </TabsList>
             <TabsContent value="base-x">
-              <p className="text-muted-foreground text-sm">Base-X 系列编码工具还在补充中。</p>
+              <p className="text-sm text-muted-foreground">Base-X 系列编码工具还在补充中。</p>
             </TabsContent>
           </Tabs>
         </CardContent>

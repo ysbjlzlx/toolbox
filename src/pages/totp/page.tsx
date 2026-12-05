@@ -4,6 +4,7 @@ import { type FC, useEffect, useState } from "react";
 
 import PageContainer from "@/components/PageContainer";
 import { Card } from "@/components/ui/card";
+
 import { AccountList } from "./AccountList";
 import { DetailInfo } from "./DetailInfo";
 import type { TotpDraft, TotpI } from "./typings";

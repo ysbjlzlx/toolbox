@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+
 import { PERIOD } from "./totp-utils";
 
 /** 全页共用的秒级时钟：所有验证码随同一个 step 刷新，倒计时进度也保持一致 */

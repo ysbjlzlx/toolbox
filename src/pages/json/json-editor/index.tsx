@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/Icon.tsx";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import useJsonTabStore from "@/stores/JsonTabStore.ts";
+
 import JsonEditor from "./JsonEditor.tsx";
 
 export const Component = () => {
@@ -48,7 +49,7 @@ export const Component = () => {
                   variant="ghost"
                   size="icon-xs"
                   aria-label={`关闭 Tab ${key}`}
-                  className="text-muted-foreground hover:text-foreground absolute right-1"
+                  className="absolute right-1 text-muted-foreground hover:text-foreground"
                   onClick={(event) => {
                     event.stopPropagation();
                     remove(key);

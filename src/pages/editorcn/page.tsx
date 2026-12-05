@@ -7,8 +7,10 @@ import { TextStyle } from "@tiptap/extension-text-style";
 import { useEditor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import type { FC } from "react";
+
 import { Link, RichTextEditor } from "@/components/editor";
 import PageContainer from "@/components/PageContainer";
+
 import "@/components/editor/style.css";
 
 export function MyEditor() {

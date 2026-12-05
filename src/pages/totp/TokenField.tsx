@@ -55,16 +55,16 @@ export const TokenField: FC<Props> = ({ token, remaining, percent }) => {
 
       {token ? (
         <div className="flex items-center gap-2">
-          <div className="bg-muted h-1 flex-1 overflow-hidden rounded-full">
+          <div className="h-1 flex-1 overflow-hidden rounded-full bg-muted">
             <div
-              className="bg-primary h-full rounded-full transition-[width] duration-500 ease-linear"
+              className="h-full rounded-full bg-primary transition-[width] duration-500 ease-linear"
               style={{ width: `${percent}%` }}
             />
           </div>
-          <span className="text-muted-foreground w-10 text-right text-xs tabular-nums">{remaining}s</span>
+          <span className="w-10 text-right text-xs text-muted-foreground tabular-nums">{remaining}s</span>
         </div>
       ) : (
-        <p className="text-muted-foreground text-xs">填写合法的 Issuer 与 Secret 后显示验证码</p>
+        <p className="text-xs text-muted-foreground">填写合法的 Issuer 与 Secret 后显示验证码</p>
       )}
     </div>
   );

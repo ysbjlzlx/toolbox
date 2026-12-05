@@ -1,8 +1,8 @@
-import react from "@vitejs/plugin-react";
-import {defineConfig} from "vite";
-import type {VitePWAOptions} from "vite-plugin-pwa";
-import {VitePWA} from "vite-plugin-pwa";
 import tailwindcss from "@tailwindcss/vite";
+import react from "@vitejs/plugin-react";
+import { defineConfig } from "vite";
+import type { VitePWAOptions } from "vite-plugin-pwa";
+import { VitePWA } from "vite-plugin-pwa";
 
 const pwaOptions: Partial<VitePWAOptions> = {
   injectRegister: "auto",
@@ -59,8 +59,8 @@ const pwaOptions: Partial<VitePWAOptions> = {
     ],
   },
   workbox: {
-    maximumFileSizeToCacheInBytes: 8 * 1024 * 1024
-  }
+    maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
+  },
 };
 export default defineConfig({
   plugins: [tailwindcss(), react(), VitePWA(pwaOptions)],

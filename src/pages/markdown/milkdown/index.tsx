@@ -4,7 +4,6 @@ import { type FC, useEffect, useRef } from "react";
 import PageContainer from "@/components/PageContainer";
 
 import "@milkdown/crepe/theme/common/style.css";
-
 // We have some themes for you to choose
 import "@milkdown/crepe/theme/frame.css";
 

@@ -1,6 +1,7 @@
 import Quill from "quill";
 import type { FC } from "react";
 import { useCallback, useRef, useState } from "react";
+
 import CopyTextButton from "@/components/CopyTextButton";
 import PageContainer from "@/components/PageContainer";
 import { Card, CardContent } from "@/components/ui/card";
@@ -34,7 +35,7 @@ export const Component: FC = () => {
     <PageContainer size="wide" fill>
       <Card className="shrink-0">
         <CardContent className="flex items-center justify-between gap-3">
-          <p className="text-muted-foreground text-sm">在下方编辑，复制的是语义化 HTML</p>
+          <p className="text-sm text-muted-foreground">在下方编辑，复制的是语义化 HTML</p>
           <CopyTextButton text={value} icon={false}>
             复制源码
           </CopyTextButton>

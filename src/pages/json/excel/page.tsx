@@ -4,7 +4,6 @@ import { type ChangeEvent, useCallback, useMemo, useRef, useState } from "react"
 import type { IAceOptions } from "react-ace";
 import AceEditor from "react-ace";
 import * as XLSX from "xlsx";
-
 import "ace-builds/src-noconflict/ext-searchbox";
 import "ace-builds/src-noconflict/mode-json";
 import "ace-builds/src-noconflict/mode-json5";
@@ -15,6 +14,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+
 import DataPreviewTable from "./DataPreviewTable.tsx";
 
 /** 表格预览的最大行数，避免超大文件卡住页面（下载不受影响） */
@@ -149,9 +149,9 @@ const downloadExcel = (rows: Record<string, unknown>[], columns: string[]) => {
 };
 
 const ErrorBox = ({ title, description }: { title: string; description: string }) => (
-  <div className="border-destructive/40 bg-destructive/5 text-destructive rounded-md border px-3 py-2 text-sm">
+  <div className="rounded-md border border-destructive/40 bg-destructive/5 px-3 py-2 text-sm text-destructive">
     <span className="font-medium">{title}</span>
-    <span className="text-destructive/80 ml-2 break-all">{description}</span>
+    <span className="ml-2 break-all text-destructive/80">{description}</span>
   </div>
 );
 
@@ -280,7 +280,7 @@ export const Component = () => {
                 >
                   下载 Excel
                 </Button>
-                <span className="text-muted-foreground text-sm">
+                <span className="text-sm text-muted-foreground">
                   {parsed.rows.length} 行 · {parsed.columns.length} 列
                 </span>
               </div>
@@ -289,7 +289,7 @@ export const Component = () => {
 
               <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                 <div className="min-w-0">
-                  <div className="text-muted-foreground mb-1 text-xs">
+                  <div className="mb-1 text-xs text-muted-foreground">
                     JSON 输入（支持 JSON5：可留尾逗号、省略引号）
                   </div>
                   <AceEditor
@@ -304,7 +304,7 @@ export const Component = () => {
                 </div>
 
                 <div className="min-w-0">
-                  <div className="text-muted-foreground mb-1 text-xs">
+                  <div className="mb-1 text-xs text-muted-foreground">
                     表格预览
                     {parsed.rows.length > PREVIEW_LIMIT ? `（仅显示前 ${PREVIEW_LIMIT} 行，下载含全部）` : ""}
                   </div>
@@ -356,7 +356,7 @@ export const Component = () => {
                   下载 JSON
                 </Button>
 
-                <span className="text-muted-foreground text-sm">
+                <span className="text-sm text-muted-foreground">
                   {workbook ? `${sheetName} · ${excelRows.length} 行` : "尚未选择文件"}
                 </span>
               </div>
@@ -365,7 +365,7 @@ export const Component = () => {
 
               <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                 <div className="min-w-0">
-                  <div className="text-muted-foreground mb-1 text-xs">
+                  <div className="mb-1 text-xs text-muted-foreground">
                     表格预览
                     {excelRows.length > PREVIEW_LIMIT ? `（仅显示前 ${PREVIEW_LIMIT} 行）` : ""}
                   </div>
@@ -373,7 +373,7 @@ export const Component = () => {
                 </div>
 
                 <div className="min-w-0">
-                  <div className="text-muted-foreground mb-1 text-xs">JSON 结果</div>
+                  <div className="mb-1 text-xs text-muted-foreground">JSON 结果</div>
                   <AceEditor
                     height="320px"
                     mode="json"

@@ -24,7 +24,7 @@ interface TimestampVO {
 }
 
 export const Component = () => {
-  const [input, setInput] = useState<string>(formatISO9075(new Date()));
+  const [input, setInput] = useState<string>(() => formatISO9075(new Date()));
   const [timeList, setTimeList] = useState<TimestampVO[]>([]);
 
   const inputOnChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -81,7 +81,7 @@ export const Component = () => {
             </InputGroupAddon>
           </InputGroup>
 
-          <div className="divide-border -mx-3 divide-y">
+          <div className="-mx-3 divide-y divide-border">
             {timeList.map((timestampVO) => (
               <InputCopyable key={timestampVO.tag} {...timestampVO} />
             ))}

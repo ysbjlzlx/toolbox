@@ -1,11 +1,13 @@
 import { sampleSize } from "es-toolkit";
 import { type FC, useEffect, useMemo, useState } from "react";
+
 import { RandomTextResult } from "@/components/RandomTextResult";
 import { Button } from "@/components/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Field, FieldContent, FieldDescription, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+
 import { SliderField, StrengthHint } from "./shared";
 
 const WORDLIST_URL = "/text/orchard-street-medium.txt";
@@ -165,7 +167,7 @@ export const Passphrase: FC = () => {
             render={
               <Button variant="ghost" size="sm" className="w-full justify-between px-0">
                 <span>词表预览</span>
-                <span className="text-muted-foreground text-xs">
+                <span className="text-xs text-muted-foreground">
                   {filteredWords.length.toLocaleString()} / {words.length.toLocaleString()}
                 </span>
               </Button>
@@ -180,7 +182,7 @@ export const Passphrase: FC = () => {
                 ))}
               </div>
               {filteredWords.length > PREVIEW_LIMIT ? (
-                <div className="text-muted-foreground mt-2">仅显示前 {PREVIEW_LIMIT} 个，输入关键字继续筛选</div>
+                <div className="mt-2 text-muted-foreground">仅显示前 {PREVIEW_LIMIT} 个，输入关键字继续筛选</div>
               ) : null}
               {filteredWords.length === 0 ? (
                 <div className="text-muted-foreground">{loading ? "词表加载中……" : "没有匹配的单词"}</div>
