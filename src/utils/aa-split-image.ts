@@ -1,5 +1,5 @@
 import type { AaExpense, AaMember, AaResult } from "@/utils/aa-split.ts";
-import { formatDayDate, formatMoney, getToolUrl, toCents } from "@/utils/aa-split.ts";
+import { formatDayDate, formatMoney, getToolUrl, summarizeCategories, toCents } from "@/utils/aa-split.ts";
 
 const WIDTH = 720;
 const PADDING = 32;
@@ -67,10 +67,15 @@ export const renderResultImage = (
   });
   const sortedDays = [...dayGroups.entries()].toSorted((a, b) => a[0] - b[0]);
 
+  // 消费构成：按项目名称归类统计，没有金额的分类不画
+  const categories = summarizeCategories(validExpenses);
+
   const rowHeight = 46;
   const expenseRowHeight = 42;
   const dayTitleHeight = 26;
   const totalHeight = 64 + 16;
+  const categoryRowHeight = 22;
+  const categoryHeight = categories.length > 0 ? 30 + categories.length * categoryRowHeight + 12 : 0;
   const transferHeight = result.transfers.length > 0 ? 24 + result.transfers.length * 30 + 8 : 0;
   const expenseHeight =
     validExpenses.length > 0
@@ -87,6 +92,7 @@ export const renderResultImage = (
     totalHeight +
     result.balances.length * rowHeight +
     16 +
+    categoryHeight +
     transferHeight +
     26;
 
@@ -226,6 +232,40 @@ export const renderResultImage = (
 
   y += result.balances.length * rowHeight + 16;
   ctx.textAlign = "left";
+
+  // 消费构成：一条横向比例条，右侧是金额和占比
+  if (categories.length > 0) {
+    ctx.fillStyle = COLORS.text;
+    setFont(ctx, 13, 600);
+    ctx.fillText("消费构成", PADDING, y + 10);
+    y += 30;
+
+    const barX = PADDING + 44;
+    const barWidth = 380;
+    categories.forEach((item) => {
+      ctx.textAlign = "left";
+      ctx.fillStyle = COLORS.muted;
+      setFont(ctx, 11);
+      ctx.fillText(item.key, PADDING, y + 11);
+
+      ctx.fillStyle = COLORS.line;
+      ctx.fillRect(barX, y + 3, barWidth, 8);
+      ctx.fillStyle = "#52525b";
+      ctx.fillRect(barX, y + 3, Math.max(item.ratio * barWidth, 6), 8);
+
+      ctx.textAlign = "right";
+      ctx.fillStyle = COLORS.text;
+      setFont(ctx, 11, 500);
+      ctx.fillText(`${formatMoney(item.amount)} 元`, WIDTH - PADDING - 44, y + 11);
+      ctx.fillStyle = COLORS.muted;
+      setFont(ctx, 10);
+      ctx.fillText(`${Math.round(item.ratio * 100)}%`, WIDTH - PADDING, y + 11);
+      y += categoryRowHeight;
+    });
+
+    y += 12;
+    ctx.textAlign = "left";
+  }
 
   if (result.transfers.length > 0) {
     ctx.fillStyle = COLORS.text;

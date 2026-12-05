@@ -75,6 +75,118 @@ export const formatDayDate = (startDate: string, day: number): string => {
   return `${start.getMonth() + 1}/${start.getDate()}`;
 };
 
+/** 消费分类只在统计层用名称推断，不改支出数据结构 */
+export type ExpenseCategory = "交通" | "住宿" | "餐饮" | "门票" | "购物" | "其他";
+
+export interface CategorySummary {
+  key: ExpenseCategory;
+  /** 分 */
+  amount: number;
+  /** 0..1 */
+  ratio: number;
+}
+
+const CATEGORY_ORDER: ExpenseCategory[] = ["交通", "住宿", "餐饮", "门票", "购物", "其他"];
+
+/** 命中顺序即优先级：先排具体场景，再排泛化的「饭」「买」，免得被抢词 */
+const CATEGORY_KEYWORDS: { key: ExpenseCategory; words: string[] }[] = [
+  { key: "门票", words: ["门票", "景区", "公园", "演出", "电影", "缆车", "索道", "温泉", "观光"] },
+  { key: "住宿", words: ["住宿", "酒店", "民宿", "宾馆", "旅馆", "客栈", "青旅", "房费", "床位"] },
+  {
+    key: "交通",
+    words: [
+      "打车",
+      "出租",
+      "网约",
+      "油费",
+      "加油",
+      "充电",
+      "停车",
+      "高速",
+      "过路",
+      "车费",
+      "高铁",
+      "火车",
+      "动车",
+      "地铁",
+      "公交",
+      "机票",
+      "航班",
+      "租车",
+    ],
+  },
+  {
+    key: "餐饮",
+    words: [
+      "早饭",
+      "午饭",
+      "晚饭",
+      "夜宵",
+      "早餐",
+      "午餐",
+      "晚餐",
+      "外卖",
+      "烧烤",
+      "火锅",
+      "小吃",
+      "咖啡",
+      "奶茶",
+      "饮料",
+      "水果",
+      "零食",
+      "饭",
+      "餐",
+      "酒",
+    ],
+  },
+  { key: "购物", words: ["购物", "超市", "特产", "纪念品", "商场", "日用", "药店", "药"] },
+];
+
+/** 从支出名称猜分类，猜不出来就是「其他」 */
+export const guessCategory = (title: string): ExpenseCategory => {
+  const text = title.trim().toLowerCase();
+  if (!text) {
+    return "其他";
+  }
+  for (const group of CATEGORY_KEYWORDS) {
+    // 同一组里长词优先，避免「门票」被「门」之类的短词抢先
+    const hit = group.words
+      .toSorted((a, b) => b.length - a.length)
+      .some((word) => {
+        return text.includes(word);
+      });
+    if (hit) {
+      return group.key;
+    }
+  }
+  return "其他";
+};
+
+/** 按分类汇总金额，只返回有金额的分类，按金额降序 */
+export const summarizeCategories = (expenses: AaExpense[]): CategorySummary[] => {
+  const amounts = new Map<ExpenseCategory, number>(CATEGORY_ORDER.map((key) => [key, 0]));
+  let total = 0;
+  expenses.forEach((expense) => {
+    const cents = toCents(expense.amount);
+    if (cents === 0) {
+      return;
+    }
+    const key = guessCategory(expense.title);
+    amounts.set(key, (amounts.get(key) ?? 0) + cents);
+    total += cents;
+  });
+  return CATEGORY_ORDER.filter((key) => {
+    return (amounts.get(key) ?? 0) > 0;
+  })
+    .map((key) => {
+      const amount = amounts.get(key) ?? 0;
+      return { key, amount, ratio: total > 0 ? amount / total : 0 };
+    })
+    .toSorted((a, b) => {
+      return b.amount - a.amount;
+    });
+};
+
 export const computeResult = (members: AaMember[], expenses: AaExpense[]): AaResult => {
   if (members.length === 0) {
     return { total: 0, perPerson: 0, balances: [], transfers: [] };

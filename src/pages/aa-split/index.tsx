@@ -41,7 +41,7 @@ import useAaSplitStore from "@/stores/AaSplitStore";
 import { downloadResultImage } from "@/utils/aa-split-image.ts";
 import type { AaExpense } from "@/utils/aa-split.ts";
 import type { AaMember } from "@/utils/aa-split.ts";
-import { computeResult, formatDayDate, formatMoney, toCents } from "@/utils/aa-split.ts";
+import { computeResult, formatDayDate, formatMoney, summarizeCategories, toCents } from "@/utils/aa-split.ts";
 
 /** 拖影里显示的那张卡片，整行浮起来比只写名字更容易认 */
 const DragCard: FC<{ expense: AaExpense; payerName: string }> = ({ expense, payerName }) => {
@@ -335,6 +335,10 @@ export const Component: FC = () => {
   const result = useMemo(() => {
     return computeResult(members, expenses);
   }, [members, expenses]);
+
+  const categories = useMemo(() => {
+    return summarizeCategories(expenses);
+  }, [expenses]);
 
   const hasSettlement = result.total > 0 && members.length > 0;
   const currentTrip = trips.find((trip) => trip.id === currentTripId) ?? null;
@@ -964,6 +968,29 @@ export const Component: FC = () => {
                     </div>
                   );
                 })}
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <p className="text-xs font-medium">消费构成</p>
+                <div className="flex flex-col gap-1.5">
+                  {categories.map((item) => {
+                    return (
+                      <div key={item.key} className="flex items-center gap-2 text-[0.625rem]">
+                        <span className="w-8 shrink-0 text-muted-foreground">{item.key}</span>
+                        <div className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-muted">
+                          <div
+                            className="h-full rounded-full bg-primary/70"
+                            style={{ width: `${Math.max(item.ratio * 100, 2)}%` }}
+                          />
+                        </div>
+                        <span className="w-16 shrink-0 text-right tabular-nums">{formatMoney(item.amount)} 元</span>
+                        <span className="w-9 shrink-0 text-right text-muted-foreground tabular-nums">
+                          {(item.ratio * 100).toFixed(0)}%
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
 
               <div className="flex flex-col gap-1.5">
