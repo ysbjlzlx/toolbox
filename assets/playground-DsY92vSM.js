@@ -1,0 +1,1 @@
+import{r as e,t}from"./values-DcFUye3p.js";import{t as n}from"./vendor-F1Mmt3pC.js";var r=n(),{gray:i}=e,a=()=>(0,r.jsx)(`div`,{children:t(i)});export{a as Component};

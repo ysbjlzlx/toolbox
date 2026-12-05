@@ -1,0 +1,1 @@
+import{S as e,_ as t,b as n}from"./useBaseUiId-luFeRSLW.js";function r(r){return r==null?n:r.type.startsWith(`key`)?t:r.type.startsWith(`mouse`)||r.type.startsWith(`pointer`)?e:n}export{r as t};
