@@ -35,15 +35,42 @@ const byteRateFactors: Record<string, number> = {
   "GiB/s": 8 * 1024 * 1024 * 1024,
 };
 
+const pressureUnitOptions = [
+  { label: "bar", value: "bar" },
+  { label: "psi", value: "psi" },
+  { label: "kPa", value: "kPa" },
+  { label: "MPa", value: "MPa" },
+];
+
+/** 各单位对应的帕斯卡值，换算时都先归一到 Pa */
+const pressureFactors: Record<string, number> = {
+  bar: 100_000,
+  kPa: 1000,
+  MPa: 1_000_000,
+  psi: 6894.757_293_168,
+};
+
+/** 气压各单位量级差别大，统一取 6 位有效数字再去掉尾零 */
+const formatPressure = (value: number) => {
+  if (!Number.isFinite(value) || value === 0) {
+    return "0";
+  }
+  return Number(value.toPrecision(6)).toString();
+};
+
 export const Component: FC = () => {
   const [bitRateValue, setBitRateValue] = useState<string>("3000");
   const [bitRateUnit, setBitRateUnit] = useState<string>("Mbps");
   const [byteRateUnit, setByteRateUnit] = useState<string>("MiB/s");
+  const [pressureValue, setPressureValue] = useState<string>("1.01");
+  const [pressureUnit, setPressureUnit] = useState<string>("bar");
 
   const byteRateValue = useMemo(() => {
     const bit = (Number.parseFloat(bitRateValue) || 0) * (bitRateFactors[bitRateUnit] ?? 1);
     return bit / (byteRateFactors[byteRateUnit] ?? 8);
   }, [bitRateValue, bitRateUnit, byteRateUnit]);
+
+  const pressureInPa = (Number.parseFloat(pressureValue) || 0) * (pressureFactors[pressureUnit] ?? 1);
 
   return (
     <PageContainer>
@@ -105,6 +132,57 @@ export const Component: FC = () => {
             </div>
             <FieldDescription>1 字节 = 8 bit，二进制换算</FieldDescription>
           </Field>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardContent className="flex flex-col gap-4">
+          <Field className="md:max-w-md">
+            <FieldLabel htmlFor="pressure">气压</FieldLabel>
+            <div className="flex gap-2">
+              <Input
+                id="pressure"
+                type="number"
+                value={pressureValue}
+                onChange={(event) => setPressureValue(event.target.value)}
+              />
+              <Select
+                items={pressureUnitOptions}
+                value={pressureUnit}
+                onValueChange={(value) => setPressureUnit(value ?? "hPa")}
+              >
+                <SelectTrigger className="w-40 shrink-0" aria-label="气压单位">
+                  <SelectValue placeholder="单位" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectGroup>
+                    {pressureUnitOptions.map((item) => (
+                      <SelectItem key={item.value} value={item.value}>
+                        {item.label}
+                      </SelectItem>
+                    ))}
+                  </SelectGroup>
+                </SelectContent>
+              </Select>
+            </div>
+            <FieldDescription>标准大气压约 1.01 bar，海拔越高读数越低</FieldDescription>
+          </Field>
+
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {pressureUnitOptions
+              .filter((item) => item.value !== pressureUnit)
+              .map((item) => (
+                <Field key={item.value}>
+                  <FieldLabel htmlFor={`pressure-${item.value}`}>{item.label}</FieldLabel>
+                  <Input
+                    id={`pressure-${item.value}`}
+                    readOnly
+                    className="tabular-nums"
+                    value={formatPressure(pressureInPa / pressureFactors[item.value])}
+                  />
+                </Field>
+              ))}
+          </div>
         </CardContent>
       </Card>
     </PageContainer>

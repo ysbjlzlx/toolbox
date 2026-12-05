@@ -129,10 +129,6 @@ export const routes: RouteObject[] = [
         Component: lazyPage(() => import("@/pages/url/page.tsx")),
       },
       {
-        path: "writer",
-        children: [{ index: true, Component: lazyPage(() => import("@/pages/writer/page.tsx")) }],
-      },
-      {
         path: "transform",
         Component: lazyPage(() => import("@/pages/transform")),
       },

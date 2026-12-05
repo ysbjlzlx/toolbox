@@ -47,18 +47,11 @@ export const menuData: MenuNode[] = [
   },
   {
     name: "文本编辑器",
+    tips: "富文本与 Markdown 编辑器，可对比渲染与交互差异",
     icon: <Icon name="FilePen" />,
     children: [
-      { name: "富文本编辑器", tips: "Quill 编辑器，带完整工具栏", path: "/writer", icon: <Icon name="FilePen" /> },
       { name: "Tiptap", tips: "代码块高亮、上下标与文本标记", path: "/tiptap" },
       { name: "editorcn", tips: "对齐、字体颜色、高亮与字数统计", path: "/editorcn" },
-    ],
-  },
-  {
-    name: "Markdown",
-    tips: "两种 Markdown 编辑器，可对比渲染与交互差异",
-    icon: <Icon name="Pen" />,
-    children: [
       { name: "mdx-editor", tips: "所见即所得，支持表格与代码块", path: "/markdown/mdx-editor" },
       { name: "Milkdown", tips: "所见即所得 Markdown，输入即时渲染", path: "/markdown/milkdown" },
     ],
@@ -71,7 +64,7 @@ export const menuData: MenuNode[] = [
   },
   {
     name: "换算（Transform）",
-    tips: "网络速率单位换算，bps 与 B/s 双向转换",
+    tips: "网络速率与气压单位换算，支持 bps、B/s、bar、psi、kPa、MPa",
     path: "/transform",
     icon: <Icon name="Repeat" />,
   },

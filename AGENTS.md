@@ -63,7 +63,6 @@ React 19 + Vite 8（rolldown） + Tailwind 4（`@tailwindcss/vite`） + shadcn�
 | -------------------------------- | ---------------------------------------------------------------------------------------------- |
 | Monaco（`@monaco-editor/react`） | `code/formatter`、`code/conversion`、`code/diff`、`json/excel`，统一走 `CodeEditor` 封装       |
 | `vanilla-jsoneditor`             | `json/json-editor`                                                                             |
-| Quill（`quill`）                 | `writer`                                                                                       |
 | CodeMirror                       | 仅作为 `vanilla-jsoneditor`、`@mdxeditor/editor`、`@milkdown/crepe` 的内部依赖，项目不直接引用 |
 
 改编辑器相关代码前先确认页面归属，不要把某一套编辑器的用法套到另一页上。
