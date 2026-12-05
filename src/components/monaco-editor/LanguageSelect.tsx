@@ -1,3 +1,4 @@
+import { languages } from "monaco-editor";
 import type { FC } from "react";
 
 import {
@@ -9,50 +10,44 @@ import {
   ComboboxList,
 } from "@/components/ui/combobox";
 
-const languageOptions = [
-  { value: "typescript", label: "TypeScript" },
-  { value: "javascript", label: "JavaScript" },
-  { value: "css", label: "CSS" },
-  { value: "less", label: "LESS" },
-  { value: "scss", label: "SCSS" },
-  { value: "json", label: "JSON" },
-  { value: "html", label: "HTML" },
-  { value: "xml", label: "XML" },
-  { value: "php", label: "PHP" },
-  { value: "csharp", label: "C#" },
-  { value: "cpp", label: "C++" },
-  { value: "razor", label: "Razor" },
-  { value: "markdown", label: "Markdown" },
-  { value: "diff", label: "Diff" },
-  { value: "java", label: "Java" },
-  { value: "vb", label: "VB" },
-  { value: "coffee", label: "CoffeeScript" },
-  { value: "handlebars", label: "Handlebars" },
-  { value: "bat", label: "Batch" },
-  { value: "pug", label: "Pug" },
-  { value: "fsharp", label: "F#" },
-  { value: "lua", label: "Lua" },
-  { value: "powershell", label: "Powershell" },
-  { value: "python", label: "Python" },
-  { value: "ruby", label: "Ruby" },
-  { value: "sass", label: "SASS" },
-  { value: "r", label: "R" },
-  { value: "objective-c", label: "Objective-C" },
-];
+interface LanguageOption {
+  value: string;
+  label: string;
+}
 
-type LanguageOption = (typeof languageOptions)[number];
+/**
+ * 直接取 monaco 已注册的语言，避免手写列表随 monaco 版本漂移。
+ * 展示名优先用别名里带大写字母的那个（TypeScript / C# / Objective-C），
+ * 没有合适别名时退回语言 id。
+ */
+const languageOptions: LanguageOption[] = languages
+  .getLanguages()
+  .map(({ id, aliases }) => {
+    return { value: id, label: aliases?.find((alias) => /[A-Z]/.test(alias)) ?? id };
+  })
+  .toSorted((a, b) => {
+    return a.label.localeCompare(b.label, "en");
+  });
+
+/** 取语言的展示名，找不到时退回原始 id */
+export const getLanguageLabel = (id: string): string => {
+  return languageOptions.find((item) => item.value === id)?.label ?? id;
+};
 
 interface Props {
   value?: string;
   onChange?: (value: string) => void;
+  /** 追加到列表首位的额外选项，例如「自动识别」 */
+  extraOption?: LanguageOption;
 }
 
-export const LanguageSelect: FC<Props> = ({ value, onChange }) => {
-  const selected = languageOptions.find((item) => item.value === value) ?? null;
+export const LanguageSelect: FC<Props> = ({ value, onChange, extraOption }) => {
+  const items = extraOption ? [extraOption, ...languageOptions] : languageOptions;
+  const selected = items.find((item) => item.value === value) ?? null;
 
   return (
     <Combobox<LanguageOption>
-      items={languageOptions}
+      items={items}
       value={selected}
       onValueChange={(next) => {
         if (next) {
@@ -61,6 +56,10 @@ export const LanguageSelect: FC<Props> = ({ value, onChange }) => {
       }}
       itemToStringLabel={(item) => item.label}
       itemToStringValue={(item) => item.value}
+      filter={(item, query) => {
+        const keyword = query.trim().toLowerCase();
+        return item.label.toLowerCase().includes(keyword) || item.value.toLowerCase().includes(keyword);
+      }}
     >
       <ComboboxInput placeholder="选择语言" className="w-40" showClear />
       <ComboboxContent>
