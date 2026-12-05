@@ -50,8 +50,8 @@ export const Component: FC = () => {
     );
   };
 
-  const handleEditorChange: OnChange = (value, _event) => {
-    setValue(value || "");
+  const handleEditorChange: OnChange = (nextValue, _event) => {
+    setValue(nextValue || "");
     // editorRef.current?.getAction("editor.action.formatDocument")?.run();
   };
 
