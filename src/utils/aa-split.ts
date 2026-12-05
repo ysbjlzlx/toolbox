@@ -1,0 +1,178 @@
+/** AA 分摊：一行人出门，各自垫了几笔，最后按人头均摊结算 */
+
+export interface AaMember {
+  id: string;
+  name: string;
+}
+
+export interface AaExpense {
+  id: string;
+  title: string;
+  /** 保持输入原文，计算时再转成分 */
+  amount: string;
+  payerId: string;
+  /** 这笔钱由谁分摊，空数组等同于全员 */
+  participantIds: string[];
+}
+
+/** 一位成员的结算明细，金额单位都是分 */
+export interface MemberBalance {
+  id: string;
+  name: string;
+  paid: number;
+  share: number;
+  /** 正数表示该收，负数表示该付 */
+  balance: number;
+}
+
+export interface Transfer {
+  fromId: string;
+  fromName: string;
+  toId: string;
+  toName: string;
+  amount: number;
+}
+
+export interface AaResult {
+  total: number;
+  perPerson: number;
+  balances: MemberBalance[];
+  transfers: Transfer[];
+}
+
+export const toCents = (raw: string): number => {
+  const cleaned = raw.replace(/[^\d.-]/g, "");
+  if (!cleaned) {
+    return 0;
+  }
+  const value = Number(cleaned);
+  return Number.isFinite(value) ? Math.round(value * 100) : 0;
+};
+
+/** 分转回带两位小数的字符串，避免浮点误差 */
+export const formatMoney = (cents: number): string => {
+  const sign = cents < 0 ? "-" : "";
+  const abs = Math.abs(cents);
+  const yuan = Math.floor(abs / 100);
+  const rest = String(abs % 100).padStart(2, "0");
+  return `${sign}${yuan}.${rest}`;
+};
+
+export const computeResult = (members: AaMember[], expenses: AaExpense[]): AaResult => {
+  if (members.length === 0) {
+    return { total: 0, perPerson: 0, balances: [], transfers: [] };
+  }
+
+  const paidById = new Map(members.map((member) => [member.id, 0]));
+  // 单位是分，先按精确值累加，最后再统一处理取整留下的零头
+  const sharedById = new Map(members.map((member) => [member.id, 0]));
+  let total = 0;
+
+  expenses.forEach((expense) => {
+    const cents = toCents(expense.amount);
+    if (cents === 0) {
+      return;
+    }
+    total += cents;
+    // 付款人可能还没选，这时只计入总额，不算到任何人头上
+    if (paidById.has(expense.payerId)) {
+      paidById.set(expense.payerId, (paidById.get(expense.payerId) ?? 0) + cents);
+    }
+
+    const picked = expense.participantIds.filter((id) => {
+      return sharedById.has(id);
+    });
+    const participants = picked.length > 0 ? members.filter((member) => picked.includes(member.id)) : members;
+    if (participants.length === 0) {
+      return;
+    }
+    const part = cents / participants.length;
+    participants.forEach((member) => {
+      sharedById.set(member.id, (sharedById.get(member.id) ?? 0) + part);
+    });
+  });
+
+  // 除不尽的零头不给排在前面的倒霉蛋，统一记在垫付最多的人头上
+  const shares = members.map((member) => {
+    return { id: member.id, cents: Math.floor(sharedById.get(member.id) ?? 0) };
+  });
+  let rest =
+    total -
+    shares.reduce((sum, item) => {
+      return sum + item.cents;
+    }, 0);
+  const order = members
+    .map((member, index) => {
+      return { index, paid: paidById.get(member.id) ?? 0, exact: sharedById.get(member.id) ?? 0 };
+    })
+    .toSorted((a, b) => {
+      return b.paid - a.paid || b.exact - a.exact || a.index - b.index;
+    });
+  for (let cursor = 0; rest > 0; cursor += 1) {
+    shares[order[cursor % order.length].index].cents += 1;
+    rest -= 1;
+  }
+  const finalSharedById = new Map(shares.map((item) => [item.id, item.cents]));
+
+  const balances: MemberBalance[] = members.map((member) => {
+    const paid = paidById.get(member.id) ?? 0;
+    const share = finalSharedById.get(member.id) ?? 0;
+    return { id: member.id, name: member.name, paid, share, balance: paid - share };
+  });
+
+  return {
+    total,
+    perPerson: Math.round(total / members.length),
+    balances,
+    transfers: settleUp(balances),
+  };
+};
+
+/** 贪心配对：欠钱的直接转给该收的，笔数通常就是最少的那一组 */
+const settleUp = (balances: MemberBalance[]): Transfer[] => {
+  // 复制一份再排序，顺便把待结清的余额放到 left 上
+  const debtors = balances
+    .filter((item) => item.balance < 0)
+    .map((item) => {
+      return Object.assign({}, item, { left: -item.balance });
+    })
+    .toSorted((a, b) => {
+      return b.left - a.left;
+    });
+
+  const creditors = balances
+    .filter((item) => item.balance > 0)
+    .map((item) => {
+      return Object.assign({}, item, { left: item.balance });
+    })
+    .toSorted((a, b) => {
+      return b.left - a.left;
+    });
+
+  const transfers: Transfer[] = [];
+  let i = 0;
+  let j = 0;
+
+  while (i < debtors.length && j < creditors.length) {
+    const amount = Math.min(debtors[i].left, creditors[j].left);
+    if (amount > 0) {
+      transfers.push({
+        fromId: debtors[i].id,
+        fromName: debtors[i].name,
+        toId: creditors[j].id,
+        toName: creditors[j].name,
+        amount,
+      });
+    }
+    debtors[i].left -= amount;
+    creditors[j].left -= amount;
+    if (debtors[i].left === 0) {
+      i += 1;
+    }
+    if (creditors[j].left === 0) {
+      j += 1;
+    }
+  }
+
+  return transfers;
+};

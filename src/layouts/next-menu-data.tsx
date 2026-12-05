@@ -75,6 +75,12 @@ export const menuData: MenuNode[] = [
     icon: <Icon name="ArrowLeftRight" />,
   },
   {
+    name: "AA 分摊（Split Bill）",
+    tips: "一行人的花费按人头均摊，算出谁该收谁该付",
+    path: "/aa-split",
+    icon: <Icon name="Shuffle" />,
+  },
+  {
     name: "安全",
     tips: "随机 ID，随机用户名，随机密码",
     icon: <Icon name="ShieldCheck" />,

@@ -136,6 +136,10 @@ export const routes: RouteObject[] = [
         path: "price-compare",
         Component: lazyPage(() => import("@/pages/price-compare")),
       },
+      {
+        path: "aa-split",
+        Component: lazyPage(() => import("@/pages/aa-split")),
+      },
     ],
   },
   {
