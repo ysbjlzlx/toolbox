@@ -6,8 +6,10 @@
   "scripts": {
     "build": "tsc -b && vite build",
     "dev": "vite",
-    "lint": "oxlint && oxfmt --check",
-    "lint:fix": "oxlint --fix && oxfmt --write",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check",
     "preview": "vite preview",
     "test": "vitest",
     "prepare": "lefthook install",
@@ -130,12 +132,12 @@
     "workbox-build": "7.4.1",
     "workbox-window": "7.4.1"
   },
-  "packageManager": "pnpm@12.25.1",
   "devEngines": {
     "runtime": {
       "name": "node",
       "version": "26",
       "onFail": "download"
     }
-  }
+  },
+  "packageManager": "pnpm@12.25.1"
 }

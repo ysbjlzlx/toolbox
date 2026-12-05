@@ -8,7 +8,8 @@
 | ------ | ------------------------------------------------------------------------ |
 | 开发   | `pnpm dev`（5173，通常由用户自己常驻）                                   |
 | 构建   | `pnpm build`（= `tsc -b && vite build`，类型检查走 TypeScript 7 / tsgo） |
-| 检查   | `pnpm lint`（= `oxlint && oxfmt --check`）；自动修复 `pnpm lint:fix`     |
+| 检查   | `pnpm lint`（oxlint）；自动修复 `pnpm lint:fix`                          |
+| 格式   | `pnpm fmt`（写入）；只校验不写 `pnpm fmt:check`                          |
 | 测试   | `pnpm test`（unit 走 jsdom，browser 走 playwright）                      |
 | 死代码 | `pnpm knip`                                                              |
 
@@ -45,7 +46,7 @@ React 19 + Vite 8（rolldown） + Tailwind 4（`@tailwindcss/vite`） + shadcn�
 工具链是 `oxlint`（诊断）+ `oxfmt`（格式化），配置在 `.oxlintrc.json` / `.oxfmtrc.json`，两者都忽略 `src/components/ui/**` 与 `src/components/editor/**`。
 
 - `oxfmt` 语义等同 Prettier（`semi: true`、`trailingComma: "all"`、`printWidth: 120`），并开启了 `sortImports` 与 `sortTailwindcss`（`stylesheet: src/globals.css`，函数名单 `cn` / `clsx` / `cva`）。**类名顺序由 oxfmt 负责，不要手动重排，也不要新增同类排序规则。**
-- `sortPackageJson` 显式关闭，`package.json` 的键顺序保持人工维护。
+- `sortPackageJson` 开启，`package.json` 的键顺序由 oxfmt 维护；**不要手动调整键顺序**，改动后跑 `pnpm exec oxfmt --write package.json`。
 - 写法上遇到的 `eslint` 规则名在 oxlint 里带插件前缀（如 `eslint/no-shadow`），但无需手写禁用——优先修代码。
 - 原来 CSS 由 stylelint 校验，现已移除：`src/globals.css` 只被格式化，规则正确性靠人工把关。
 
@@ -69,7 +70,7 @@ React 19 + Vite 8（rolldown） + Tailwind 4（`@tailwindcss/vite`） + shadcn�
 
 ## 验证与交付
 
-- 改完必须 `pnpm build` 与 `pnpm lint` 干净；涉及 UI 的改动在 `pnpm preview`（或用户已开的 dev server）里真实点一遍。
+- 改完必须 `pnpm build`、`pnpm lint`、`pnpm fmt:check` 干净；涉及 UI 的改动在 `pnpm preview`（或用户已开的 dev server）里真实点一遍。
 - **不要重启或杀掉用户的 dev server 进程**（5173），需要验证就另起 `vite preview`。
 - 提交由用户明确要求后再执行；**不要自动 `git push`**。
 - 改动范围严格限定在用户要求的范围内，不要顺带"优化"无关文件。

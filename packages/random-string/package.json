@@ -2,15 +2,15 @@
   "name": "@repo/random-string",
   "version": "1.0.0",
   "description": "",
+  "keywords": [],
+  "license": "ISC",
+  "author": "",
   "exports": {
     ".": "./src/index.ts"
   },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "dependencies": {
     "es-toolkit": "1.53.2",
     "zod": "4.6.7"

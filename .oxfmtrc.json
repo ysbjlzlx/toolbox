@@ -16,6 +16,6 @@
     "stylesheet": "src/globals.css",
     "functions": ["cn", "clsx", "cva"]
   },
-  "sortPackageJson": false,
+  "sortPackageJson": true,
   "ignorePatterns": [".zed", "src/components/ui", "src/components/editor", "public", "dist", "vendor"]
 }
