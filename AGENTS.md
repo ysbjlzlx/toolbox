@@ -75,4 +75,5 @@ Monaco 由 `src/lib/monaco.ts` 统一注册：本地打包、worker 走 `new Wor
 - 改完必须 `pnpm build`、`pnpm lint`、`pnpm fmt:check` 干净；涉及 UI 的改动在 `pnpm preview`（或用户已开的 dev server）里真实点一遍。
 - **不要重启或杀掉用户的 dev server 进程**（5173），需要验证就另起 `vite preview`。
 - 提交由用户明确要求后再执行；**不要自动 `git push`**。
+- AI 参与的提交在 commit message 末尾追加 trailer：`Assisted-by: Doubao <noreply@doubao.com>`。author / committer 保持仓库配置的真实作者，不要改写。
 - 改动范围严格限定在用户要求的范围内，不要顺带"优化"无关文件。
