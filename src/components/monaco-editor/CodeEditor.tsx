@@ -19,7 +19,7 @@ interface Props {
 }
 
 /**
- * 全站统一的代码编辑面板：深色主题、关闭 minimap 与粘性滚动，只暴露页面实际用到的开关，
+ * 全站统一的代码编辑面板：浅色主题、关闭 minimap 与粘性滚动，只暴露页面实际用到的开关，
  * Monaco 实例与 worker 由 `@/lib/monaco` 统一注册。
  */
 export const CodeEditor: FC<Props> = ({
@@ -49,7 +49,7 @@ export const CodeEditor: FC<Props> = ({
       <Editor
         height={height}
         language={language}
-        theme="vs-dark"
+        theme="light"
         value={value}
         onChange={handleChange}
         onMount={handleMount}

@@ -89,10 +89,6 @@ export const routes: RouteObject[] = [
             Component: lazyPage(() => import("@/pages/json/json-editor")),
           },
           {
-            path: "formatter",
-            Component: lazyPage(() => import("@/pages/json/json-formatter")),
-          },
-          {
             path: "json-editor",
             Component: lazyPage(() => import("@/pages/json/json-editor")),
           },

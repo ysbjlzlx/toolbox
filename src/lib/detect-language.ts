@@ -12,6 +12,7 @@ import elixir from "highlight.js/lib/languages/elixir";
 import fsharp from "highlight.js/lib/languages/fsharp";
 import go from "highlight.js/lib/languages/go";
 import graphql from "highlight.js/lib/languages/graphql";
+import groovy from "highlight.js/lib/languages/groovy";
 import handlebars from "highlight.js/lib/languages/handlebars";
 import ini from "highlight.js/lib/languages/ini";
 import java from "highlight.js/lib/languages/java";
@@ -64,6 +65,7 @@ hljs.registerLanguage("elixir", elixir);
 hljs.registerLanguage("fsharp", fsharp);
 hljs.registerLanguage("go", go);
 hljs.registerLanguage("graphql", graphql);
+hljs.registerLanguage("groovy", groovy);
 hljs.registerLanguage("handlebars", handlebars);
 hljs.registerLanguage("ini", ini);
 hljs.registerLanguage("java", java);
@@ -185,6 +187,84 @@ export const detectLanguage = (raw: string): DetectedLanguage | null => {
   const fallback = hljs.highlightAuto(sample);
   if (fallback.language && fallback.relevance >= FALLBACK_RELEVANCE) {
     return normalize(fallback, text);
+  }
+
+  return null;
+};
+
+/** 格式化页真正支持的语言，识别范围收窄到这些，避免「识别出来却格式化不了」 */
+export type FormatLanguage = "json" | "json5" | "yaml" | "xml" | "css" | "html" | "markdown" | "groovy";
+
+/** hljs 语言 id 到格式化解析器的映射，scss / less 统一按 css 处理 */
+const FORMATTER_LANGUAGE_MAP: Record<string, FormatLanguage> = {
+  css: "css",
+  groovy: "groovy",
+  json: "json",
+  less: "css",
+  markdown: "markdown",
+  scss: "css",
+  xml: "xml",
+  yaml: "yaml",
+};
+
+/** 参与打分的 hljs 语言，集合小，门槛可以比全量识别低一些 */
+const FORMATTABLE_LANGUAGES = Object.keys(FORMATTER_LANGUAGE_MAP);
+
+const FORMATTER_RELEVANCE = 5;
+
+/**
+ * 面向格式化页的语言判定：结果一定落在支持格式化的语言里，
+ * 判不出来返回 null，由调用方保持当前选择。
+ */
+export const detectFormatLanguage = (raw: string): FormatLanguage | null => {
+  const text = raw.trim();
+  if (text.length < 8) {
+    return null;
+  }
+
+  if (text.startsWith("{") || text.startsWith("[")) {
+    try {
+      JSON.parse(text);
+      return "json";
+    } catch {
+      // 结构像 JSON 但带注释或单引号，按 JSON5 处理
+      if (/[}\]]$/.test(text)) {
+        return "json5";
+      }
+    }
+  }
+
+  const sample = text.slice(0, MAX_SAMPLE);
+  const result = hljs.highlightAuto(sample, FORMATTABLE_LANGUAGES);
+  if (result.language && result.relevance >= FORMATTER_RELEVANCE) {
+    if (result.language === "xml" && HTML_HINT.test(text.slice(0, 2000))) {
+      return "html";
+    }
+
+    // hljs 会因为零散的方括号、逗号把普通代码判成 json，这里要求 json 必须有对象或数组结构
+    if (result.language === "json" && /^[[{]/.test(text)) {
+      return "json";
+    }
+
+    // css 同理：没有花括号的代码不可能是样式表，Python 这类缩进代码很容易被误判过来
+    if (result.language === "css" && /[{}]/.test(text)) {
+      return "css";
+    }
+
+    if (result.language !== "json" && result.language !== "css") {
+      return FORMATTER_LANGUAGE_MAP[result.language] ?? null;
+    }
+  }
+
+  // groovy 的关键字密度低，多语言打分里常被 json、yaml 抢走，单独复核一次
+  const groovyScore = hljs.highlight(sample, { ignoreIllegals: true, language: "groovy" }).relevance;
+  if (groovyScore >= FORMATTER_RELEVANCE) {
+    return "groovy";
+  }
+
+  // 兜底看 groovy 的 `def x = ...` 写法；不能用闭包箭头，JS 箭头函数也长这样
+  if (/\bdef\s+\w+\s*=/.test(sample)) {
+    return "groovy";
   }
 
   return null;

@@ -7,7 +7,6 @@ export const menuData: MenuNode[] = [
     icon: <Icon name="FileBraces" />,
     children: [
       { name: "JSON 编辑器", tips: "多标签编辑，实时语法校验", path: "/json/json-editor" },
-      { name: "JSON Formatter", tips: "格式化、压缩并校验 JSON", path: "/json/formatter" },
       { name: "JSON ⇄ Excel", tips: "JSON 与 Excel 表格双向转换", path: "/json/excel" },
     ],
   },
@@ -16,7 +15,11 @@ export const menuData: MenuNode[] = [
     icon: <Icon name="Code" />,
     children: [
       { name: "格式转换", tips: "JSON / YAML / XML 互转", path: "/code/conversion" },
-      { name: "Formatter", tips: "格式化 JSON / YAML / XML / Groovy", path: "/code/formatter" },
+      {
+        name: "Formatter",
+        tips: "格式化 JSON / YAML / XML / CSS / HTML / Markdown，可自动识别",
+        path: "/code/formatter",
+      },
       { name: "Diff", tips: "左右对比两段代码，可自动识别语言", path: "/code/diff" },
     ],
   },

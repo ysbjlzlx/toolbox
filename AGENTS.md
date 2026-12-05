@@ -59,16 +59,16 @@ React 19 + Vite 8（rolldown） + Tailwind 4（`@tailwindcss/vite`） + shadcn�
 
 ## 编辑器归属（并存，各有各的页面）
 
-| 库                               | 使用页面                                                                                                   |
-| -------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| Monaco（`@monaco-editor/react`） | `code/formatter`、`code/conversion`、`code/diff`、`json/excel`、`json/formatter`，统一走 `CodeEditor` 封装 |
-| `vanilla-jsoneditor`             | `json/json-editor`                                                                                         |
-| Quill（`quill`）                 | `writer`                                                                                                   |
-| CodeMirror                       | 仅作为 `vanilla-jsoneditor`、`@mdxeditor/editor`、`@milkdown/crepe` 的内部依赖，项目不直接引用             |
+| 库                               | 使用页面                                                                                       |
+| -------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Monaco（`@monaco-editor/react`） | `code/formatter`、`code/conversion`、`code/diff`、`json/excel`，统一走 `CodeEditor` 封装       |
+| `vanilla-jsoneditor`             | `json/json-editor`                                                                             |
+| Quill（`quill`）                 | `writer`                                                                                       |
+| CodeMirror                       | 仅作为 `vanilla-jsoneditor`、`@mdxeditor/editor`、`@milkdown/crepe` 的内部依赖，项目不直接引用 |
 
 改编辑器相关代码前先确认页面归属，不要把某一套编辑器的用法套到另一页上。
 
-Monaco 由 `src/lib/monaco.ts` 统一注册：本地打包、worker 走 `new Worker(new URL(...), import.meta.url)`，页面只用加一行 `import "@/lib/monaco";`。代码面板统一用 `src/components/monaco-editor/CodeEditor.tsx`（深色主题、关 minimap），不要再直接 new `Editor`。monaco 0.58 的语言服务挂在顶层命名空间（`monaco.json.jsonDefaults`、`monaco.html.registerHTMLLanguageService`），`monaco.languages.json` 这类 0.55 老写法已不存在。Groovy 没有 Monaco 语法定义，`code/formatter` 里退化为纯文本高亮，格式化仍走 groovy-beautify。
+Monaco 由 `src/lib/monaco.ts` 统一注册：本地打包、worker 走 `new Worker(new URL(...), import.meta.url)`，页面只用加一行 `import "@/lib/monaco";`。代码面板统一用 `src/components/monaco-editor/CodeEditor.tsx`（浅色主题、关 minimap），不要再直接 new `Editor`。monaco 0.58 的语言服务挂在顶层命名空间（`monaco.json.jsonDefaults`、`monaco.html.registerHTMLLanguageService`），`monaco.languages.json` 这类 0.55 老写法已不存在。Groovy 没有 Monaco 语法定义，`code/formatter` 里退化为纯文本高亮，格式化仍走 groovy-beautify。
 
 ## 验证与交付
 
