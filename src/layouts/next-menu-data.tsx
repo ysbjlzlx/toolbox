@@ -69,6 +69,12 @@ export const menuData: MenuNode[] = [
     icon: <Icon name="Repeat" />,
   },
   {
+    name: "比价（Price Compare）",
+    tips: "同品不同规格按单位价排名，支持重量、体积、件数三类",
+    path: "/price-compare",
+    icon: <Icon name="ArrowLeftRight" />,
+  },
+  {
     name: "安全",
     tips: "随机 ID，随机用户名，随机密码",
     icon: <Icon name="ShieldCheck" />,
