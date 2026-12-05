@@ -1,5 +1,6 @@
 import type { RouteObject } from "react-router";
 
+import { lazyPage } from "@/components/LazyPage";
 import Loading from "@/components/Loading";
 import NotFound from "@/components/NotFound";
 import NextLayout from "@/layouts/next-layout";
@@ -16,7 +17,7 @@ export const routes: RouteObject[] = [
       },
       {
         path: "playground",
-        lazy: () => import("@/pages/playground/index.tsx"),
+        Component: lazyPage(() => import("@/pages/playground/index.tsx")),
       },
     ],
   },
@@ -27,77 +28,77 @@ export const routes: RouteObject[] = [
     children: [
       {
         path: "base64",
-        lazy: () => import("@/pages/base64/page.tsx"),
+        Component: lazyPage(() => import("@/pages/base64/page.tsx")),
       },
       {
         path: "code",
         children: [
           {
             path: "conversion",
-            lazy: () => import("@/pages/code/conversion"),
+            Component: lazyPage(() => import("@/pages/code/conversion")),
           },
           {
             path: "formatter",
-            lazy: () => import("@/pages/code/formatter"),
+            Component: lazyPage(() => import("@/pages/code/formatter")),
           },
         ],
       },
       {
         path: "editorcn",
-        lazy: () => import("@/pages/editorcn/page.tsx"),
+        Component: lazyPage(() => import("@/pages/editorcn/page.tsx")),
       },
       {
         path: "image",
         children: [
           {
             path: "placeholder",
-            lazy: () => import("@/pages/image/placeholder/page.tsx"),
+            Component: lazyPage(() => import("@/pages/image/placeholder/page.tsx")),
           },
           {
             path: "qrcode",
-            lazy: () => import("@/pages/image/qrcode/page.tsx"),
+            Component: lazyPage(() => import("@/pages/image/qrcode/page.tsx")),
           },
         ],
       },
       {
         path: "string",
-        children: [{ index: true, lazy: () => import("@/pages/string/index.tsx") }],
+        children: [{ index: true, Component: lazyPage(() => import("@/pages/string/index.tsx")) }],
       },
       {
         path: "generator",
         children: [
           {
             path: "id",
-            lazy: () => import("@/pages/generator/id/page.tsx"),
+            Component: lazyPage(() => import("@/pages/generator/id/page.tsx")),
           },
         ],
       },
       {
         path: "hash",
-        lazy: () => import("@/pages/hash/page.tsx"),
+        Component: lazyPage(() => import("@/pages/hash/page.tsx")),
       },
       {
         path: "json",
         children: [
           {
             index: true,
-            lazy: () => import("@/pages/json/json-editor"),
+            Component: lazyPage(() => import("@/pages/json/json-editor")),
           },
           {
             path: "formatter",
-            lazy: () => import("@/pages/json/json-formatter"),
+            Component: lazyPage(() => import("@/pages/json/json-formatter")),
           },
           {
             path: "json-editor",
-            lazy: () => import("@/pages/json/json-editor"),
+            Component: lazyPage(() => import("@/pages/json/json-editor")),
           },
           {
             path: "json-diff",
-            lazy: () => import("@/pages/json/json-diff/index.tsx"),
+            Component: lazyPage(() => import("@/pages/json/json-diff/index.tsx")),
           },
           {
             path: "excel",
-            lazy: () => import("@/pages/json/excel/page.tsx"),
+            Component: lazyPage(() => import("@/pages/json/excel/page.tsx")),
           },
         ],
       },
@@ -106,38 +107,38 @@ export const routes: RouteObject[] = [
         children: [
           {
             path: "mdx-editor",
-            lazy: () => import("@/pages/markdown/mdx-editor"),
+            Component: lazyPage(() => import("@/pages/markdown/mdx-editor")),
           },
-          { path: "milkdown", lazy: () => import("@/pages/markdown/milkdown") },
+          { path: "milkdown", Component: lazyPage(() => import("@/pages/markdown/milkdown")) },
         ],
       },
       {
         path: "password",
-        lazy: () => import("@/pages/password"),
+        Component: lazyPage(() => import("@/pages/password")),
       },
       {
         path: "timestamp",
-        lazy: () => import("@/pages/timestamp/page.tsx"),
+        Component: lazyPage(() => import("@/pages/timestamp/page.tsx")),
       },
       {
         path: "tiptap",
-        lazy: () => import("@/pages/tiptap/page.tsx"),
+        Component: lazyPage(() => import("@/pages/tiptap/page.tsx")),
       },
       {
         path: "totp",
-        lazy: () => import("@/pages/totp/page.tsx"),
+        Component: lazyPage(() => import("@/pages/totp/page.tsx")),
       },
       {
         path: "url",
-        lazy: () => import("@/pages/url/page.tsx"),
+        Component: lazyPage(() => import("@/pages/url/page.tsx")),
       },
       {
         path: "writer",
-        children: [{ index: true, lazy: () => import("@/pages/writer/page.tsx") }],
+        children: [{ index: true, Component: lazyPage(() => import("@/pages/writer/page.tsx")) }],
       },
       {
         path: "transform",
-        lazy: () => import("@/pages/transform"),
+        Component: lazyPage(() => import("@/pages/transform")),
       },
     ],
   },

@@ -2,15 +2,19 @@
 
 import type { Monaco, OnChange, OnMount } from "@monaco-editor/react";
 import { Editor } from "@monaco-editor/react";
+import { cn } from "cn";
 import type { editor } from "monaco-editor";
 import { type FC, useEffect, useRef, useState } from "react";
 
+import { EditorLoading } from "@/components/monaco-editor/EditorLoading";
 import { LanguageSelect } from "@/components/monaco-editor/LanguageSelect.tsx";
 import PageContainer from "@/components/PageContainer";
+import { useEditorReady } from "@/hooks/use-editor-ready";
 import "@/lib/monaco";
 import useJSONFormatterStore from "@/stores/JSONFormatterStore.ts";
 
 export const Component: FC = () => {
+  const { ready, markReady } = useEditorReady();
   const [editorStatus, setEditorStatus] = useState({
     lineNumber: 0,
     column: 0,
@@ -50,6 +54,8 @@ export const Component: FC = () => {
         documentFormattingEdits: true,
       },
     );
+
+    markReady();
   };
 
   const handleEditorChange: OnChange = (nextValue, _event) => {
@@ -63,26 +69,31 @@ export const Component: FC = () => {
         <LanguageSelect value={language} onChange={setLanguage} />
       </div>
       <div className="min-h-0 flex-1 overflow-hidden rounded-lg border">
-        <Editor
-          height="100%"
-          language={language}
-          options={{
-            automaticLayout: true,
-            tabSize: options.tabSize,
-            //  formatOnPaste: true,
-            formatOnType: true,
-            stickyTabStops: true,
-            stickyScroll: {
-              enabled: true,
-              maxLineCount: 10,
-              defaultModel: "foldingProviderModel",
-            },
-          }}
-          theme="light"
-          defaultValue={value}
-          onMount={handleEditorDidMount}
-          onChange={handleEditorChange}
-        />
+        <div
+          className={cn("h-full w-full bg-muted transition-opacity duration-200", ready ? "opacity-100" : "opacity-0")}
+        >
+          <Editor
+            height="100%"
+            language={language}
+            options={{
+              automaticLayout: true,
+              tabSize: options.tabSize,
+              //  formatOnPaste: true,
+              formatOnType: true,
+              stickyTabStops: true,
+              stickyScroll: {
+                enabled: true,
+                maxLineCount: 10,
+                defaultModel: "foldingProviderModel",
+              },
+            }}
+            theme="light"
+            loading={<EditorLoading variant="light" />}
+            defaultValue={value}
+            onMount={handleEditorDidMount}
+            onChange={handleEditorChange}
+          />
+        </div>
       </div>
       <div className="flex shrink-0 items-center gap-2 text-xs text-muted-foreground tabular-nums">
         <span>{`Ln ${editorStatus.lineNumber}, Col ${editorStatus.column}`}</span>

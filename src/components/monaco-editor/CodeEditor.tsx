@@ -1,5 +1,10 @@
 import { Editor, type OnChange, type OnMount } from "@monaco-editor/react";
+import { cn } from "cn";
 import type { FC } from "react";
+
+import { useEditorReady } from "@/hooks/use-editor-ready";
+
+import { EditorLoading } from "./EditorLoading";
 
 interface Props {
   value: string;
@@ -28,37 +33,43 @@ export const CodeEditor: FC<Props> = ({
   fontSize = 14,
   onMount,
 }) => {
+  const { ready, markReady } = useEditorReady();
+
   const handleChange: OnChange = (nextValue) => {
     onChange?.(nextValue ?? "");
   };
 
   const handleMount: OnMount = (editor, monaco) => {
     onMount?.(editor, monaco);
+    markReady();
   };
 
   return (
-    <Editor
-      height={height}
-      language={language}
-      theme="vs-dark"
-      value={value}
-      onChange={handleChange}
-      onMount={handleMount}
-      options={{
-        readOnly,
-        readOnlyMessage: { value: "只读" },
-        lineNumbers: lineNumbers ? "on" : "off",
-        wordWrap: wordWrap ? "on" : "off",
-        fontSize,
-        tabSize: 2,
-        automaticLayout: true,
-        minimap: { enabled: false },
-        scrollBeyondLastLine: false,
-        stickyScroll: { enabled: false },
-        renderLineHighlight: "line",
-        padding: { top: 8, bottom: 8 },
-        scrollbar: { verticalScrollbarSize: 10, horizontalScrollbarSize: 10 },
-      }}
-    />
+    <div className={cn("h-full w-full bg-muted transition-opacity duration-200", ready ? "opacity-100" : "opacity-0")}>
+      <Editor
+        height={height}
+        language={language}
+        theme="vs-dark"
+        value={value}
+        onChange={handleChange}
+        onMount={handleMount}
+        loading={<EditorLoading />}
+        options={{
+          readOnly,
+          readOnlyMessage: { value: "只读" },
+          lineNumbers: lineNumbers ? "on" : "off",
+          wordWrap: wordWrap ? "on" : "off",
+          fontSize,
+          tabSize: 2,
+          automaticLayout: true,
+          minimap: { enabled: false },
+          scrollBeyondLastLine: false,
+          stickyScroll: { enabled: false },
+          renderLineHighlight: "line",
+          padding: { top: 8, bottom: 8 },
+          scrollbar: { verticalScrollbarSize: 10, horizontalScrollbarSize: 10 },
+        }}
+      />
+    </div>
   );
 };

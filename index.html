@@ -5,9 +5,62 @@
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Toolbox</title>
+    <!-- 首屏占位：JS 入口下载并执行前显示，React 挂载时随容器一起被替换 -->
+    <style>
+      html {
+        background: #fff;
+      }
+
+      .boot {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif;
+      }
+
+      .boot-bar {
+        width: 160px;
+        height: 8px;
+        border-radius: 999px;
+        background: #e5e5e5;
+        animation: boot-pulse 1.6s ease-in-out infinite;
+      }
+
+      .boot-text {
+        margin: 0;
+        font-size: 14px;
+        color: #737373;
+      }
+
+      @keyframes boot-pulse {
+        0%,
+        100% {
+          opacity: 0.5;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .boot-bar {
+          animation: none;
+        }
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="boot">
+        <div class="boot-bar"></div>
+        <p class="boot-text">加载中…</p>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
