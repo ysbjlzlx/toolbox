@@ -41,6 +41,10 @@ export const routes: RouteObject[] = [
             path: "formatter",
             Component: lazyPage(() => import("@/pages/code/formatter")),
           },
+          {
+            path: "diff",
+            Component: lazyPage(() => import("@/pages/code/diff")),
+          },
         ],
       },
       {
@@ -91,10 +95,6 @@ export const routes: RouteObject[] = [
           {
             path: "json-editor",
             Component: lazyPage(() => import("@/pages/json/json-editor")),
-          },
-          {
-            path: "json-diff",
-            Component: lazyPage(() => import("@/pages/json/json-diff/index.tsx")),
           },
           {
             path: "excel",
