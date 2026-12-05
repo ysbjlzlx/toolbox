@@ -1,87 +1,112 @@
-import { Card, InputNumber, Select, type SelectProps, Space } from "antd";
 import type { FC } from "react";
-import { useEffect, useState } from "react";
-import PageContainer from "@/components/ui/PageContainer.tsx";
+import { useMemo, useState } from "react";
 
-const bitRateUnitOptions: SelectProps["options"] = [
+import PageContainer from "@/components/PageContainer";
+import { Card, CardContent } from "@/components/ui/card";
+import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+
+const bitRateUnitOptions = [
   { label: "bps (bit/s)", value: "bps" },
   { label: "Kbps (Kilo bit/s)", value: "Kbps" },
   { label: "Mbps (Mega bit/s)", value: "Mbps" },
   { label: "Gbps (Giga bit/s)", value: "Gbps" },
 ];
 
-const byteRateUnitOptions: SelectProps["options"] = [
+const byteRateUnitOptions = [
   { label: "B/s", value: "B/s" },
   { label: "KiB/s", value: "KiB/s" },
   { label: "MiB/s", value: "MiB/s" },
   { label: "GiB/s", value: "GiB/s" },
 ];
-export const Component: FC = () => {
-  const [bitRateValue, setBitRateValue] = useState<number>(3000);
-  const [bitRateUnit, setBitRateUnit] = useState<string>("Mbps");
 
-  const [byteRateValue, setbyteRateValue] = useState<number>(0);
+const bitRateFactors: Record<string, number> = {
+  bps: 1,
+  Kbps: 1000,
+  Mbps: 1000 * 1000,
+  Gbps: 1000 * 1000 * 1000,
+};
+
+const byteRateFactors: Record<string, number> = {
+  "B/s": 8,
+  "KiB/s": 8 * 1024,
+  "MiB/s": 8 * 1024 * 1024,
+  "GiB/s": 8 * 1024 * 1024 * 1024,
+};
+
+export const Component: FC = () => {
+  const [bitRateValue, setBitRateValue] = useState<string>("3000");
+  const [bitRateUnit, setBitRateUnit] = useState<string>("Mbps");
   const [byteRateUnit, setByteRateUnit] = useState<string>("MiB/s");
 
-  useEffect(() => {
-    let bit = 0;
-    switch (bitRateUnit) {
-      case "bps":
-        bit = bitRateValue;
-        break;
-      case "Kbps":
-        bit = bitRateValue * 1000;
-        break;
-      case "Mbps":
-        bit = bitRateValue * 1000 * 1000;
-        break;
-      case "Gbps":
-        bit = bitRateValue * 1000 * 1000 * 1000;
-        break;
-    }
-    switch (byteRateUnit) {
-      case "B/s":
-        setbyteRateValue(bit / 8);
-        break;
-      case "KiB/s":
-        setbyteRateValue(bit / 8 / 1024);
-        break;
-      case "MiB/s":
-        setbyteRateValue(bit / 8 / 1024 / 1024);
-        break;
-      case "GiB/s":
-        setbyteRateValue(bit / 8 / 1024 / 1024 / 1024);
-        break;
-    }
+  const byteRateValue = useMemo(() => {
+    const bit = (Number.parseFloat(bitRateValue) || 0) * (bitRateFactors[bitRateUnit] ?? 1);
+    return bit / (byteRateFactors[byteRateUnit] ?? 8);
   }, [bitRateValue, bitRateUnit, byteRateUnit]);
 
   return (
     <PageContainer>
-      <div className="h-full">
-        <Card title="下载速度换算">
-          <div className="grid max-w-5xl grid-cols-1 gap-4 md:grid-cols-2">
-            <Space.Compact className="w-full">
-              <Space.Addon>宽带大小</Space.Addon>
-              <InputNumber
+      <Card>
+        <CardContent className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <Field>
+            <FieldLabel htmlFor="bit-rate">宽带大小</FieldLabel>
+            <div className="flex gap-2">
+              <Input
+                id="bit-rate"
                 type="number"
                 value={bitRateValue}
-                onChange={(val) => {
-                  if (val) {
-                    setBitRateValue(val);
-                  }
-                }}
-                className="w-full"
+                onChange={(event) => setBitRateValue(event.target.value)}
               />
-              <Select value={bitRateUnit} options={bitRateUnitOptions} onChange={setBitRateUnit} />
-            </Space.Compact>
-            <Space.Compact className="w-full">
-              <Space.Addon>下载速度</Space.Addon>
-              <InputNumber type="number" value={byteRateValue} readOnly className="w-full" />
-              <Select value={byteRateUnit} options={byteRateUnitOptions} onChange={setByteRateUnit} />
-            </Space.Compact>
-          </div>
-        </Card>
-      </div>
+              <Select
+                items={bitRateUnitOptions}
+                value={bitRateUnit}
+                onValueChange={(value) => setBitRateUnit(value ?? "Mbps")}
+              >
+                <SelectTrigger className="w-44 shrink-0">
+                  <SelectValue placeholder="单位" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectGroup>
+                    {bitRateUnitOptions.map((item) => (
+                      <SelectItem key={item.value} value={item.value}>
+                        {item.label}
+                      </SelectItem>
+                    ))}
+                  </SelectGroup>
+                </SelectContent>
+              </Select>
+            </div>
+            <FieldDescription>运营商标称的带宽，十进制换算</FieldDescription>
+          </Field>
+
+          <Field>
+            <FieldLabel htmlFor="byte-rate">下载速度</FieldLabel>
+            <div className="flex gap-2">
+              <Input id="byte-rate" readOnly value={byteRateValue.toFixed(2)} className="tabular-nums" />
+              <Select
+                items={byteRateUnitOptions}
+                value={byteRateUnit}
+                onValueChange={(value) => setByteRateUnit(value ?? "MiB/s")}
+              >
+                <SelectTrigger className="w-32 shrink-0">
+                  <SelectValue placeholder="单位" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectGroup>
+                    {byteRateUnitOptions.map((item) => (
+                      <SelectItem key={item.value} value={item.value}>
+                        {item.label}
+                      </SelectItem>
+                    ))}
+                  </SelectGroup>
+                </SelectContent>
+              </Select>
+            </div>
+            <FieldDescription>1 字节 = 8 bit，二进制换算</FieldDescription>
+          </Field>
+        </CardContent>
+      </Card>
     </PageContainer>
   );
 };

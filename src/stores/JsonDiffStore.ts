@@ -14,8 +14,8 @@ interface JsonDiffStore {
 const useJsonDiffStore = create<JsonDiffStore>()(
   persist(
     (set) => ({
-      original: "one\n" + "twod\n" + "three\n" + "four\n" + "five",
-      modified: "one\n" + "Twod\n" + "Three\n" + "four\n" + "fiveSix",
+      original: ["one", "twod", "three", "four", "five"].join("\n"),
+      modified: ["one", "Twod", "Three", "four", "fiveSix"].join("\n"),
       language: "json",
       setOriginal: (value) =>
         set(() => {

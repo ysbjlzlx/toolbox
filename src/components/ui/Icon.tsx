@@ -1,24 +1,92 @@
-import { icons } from "lucide-react";
-import { memo } from "react";
+import {
+  ArrowLeftRight,
+  Check,
+  ChevronDown,
+  Code,
+  CodeXml,
+  Copy,
+  Download,
+  FileBraces,
+  FilePen,
+  Highlighter,
+  Image,
+  Italic,
+  LetterB,
+  Link,
+  List,
+  ListOrdered,
+  Pen,
+  Pilcrow,
+  Plus,
+  Quote,
+  RefreshCcw,
+  Repeat,
+  ShieldCheck,
+  Shuffle,
+  Strikethrough,
+  Subscript,
+  Superscript,
+  Timer,
+  Trash2,
+  Underline,
+  Upload,
+  WholeWord,
+  X,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 
-export interface IconProps {
-  name: keyof typeof icons;
+/** 只注册实际用到的图标，避免 `import { icons }` 把全部图标打进产物 */
+const ICON_MAP = {
+  Pilcrow,
+  ChevronDown,
+  LetterB,
+  Italic,
+  Code,
+  Superscript,
+  Subscript,
+  Strikethrough,
+  Highlighter,
+  Underline,
+  Link,
+  List,
+  ListOrdered,
+  Quote,
+  CodeXml,
+  Copy,
+  Check,
+  Download,
+  Image,
+  Pen,
+  RefreshCcw,
+  ShieldCheck,
+  Shuffle,
+  Timer,
+  Upload,
+  WholeWord,
+  X,
+  // 菜单：JSON / 文本编辑器 / 换算 / 交换
+  FileBraces,
+  FilePen,
+  Repeat,
+  ArrowLeftRight,
+  // 页面：TOTP
+  Plus,
+  Trash2,
+} as const;
+
+export type IconName = keyof typeof ICON_MAP;
+
+export type IconProps = {
+  name: IconName;
   className?: string;
   strokeWidth?: number;
   onClick?: () => void;
-}
+};
 
-export const Icon = memo(({ name, className, strokeWidth, onClick }: IconProps) => {
-  const IconComponent = icons[name];
+ const Icon = ({ name, className, strokeWidth = 2, onClick }: IconProps) => {
+  const IconComponent = ICON_MAP[name];
 
-  if (!IconComponent) {
-    return null;
-  }
+  return <IconComponent className={cn("h-4 w-4", className)} strokeWidth={strokeWidth} onClick={onClick} />;
+};
 
-  return (
-    <span className="anticon">
-      <IconComponent className={cn("h-4 w-4", className)} strokeWidth={strokeWidth || 2.5} onClick={onClick} />
-    </span>
-  );
-});
+ export {Icon};

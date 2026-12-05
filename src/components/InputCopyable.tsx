@@ -1,19 +1,28 @@
-import { Input, Space } from "antd";
 import CopyTextButton from "@/components/CopyTextButton";
+import { cn } from "@/lib/utils";
 
 export interface Props {
   value?: string;
   tag?: string | null;
+  className?: string;
 }
 
-const InputCopyable = (props: Props) => {
+/** 只读结果行：左侧标签、中间等宽值、右侧复制按钮；窄屏时标签换到值上方 */
+const InputCopyable = ({ value, tag, className }: Props) => {
   return (
-    <div className="my-4">
-      <Space.Compact block>
-        <Space.Addon>{props.tag}</Space.Addon>
-        <Input value={props.value || ""} showCount />
-        <CopyTextButton text={props.value} />
-      </Space.Compact>
+    <div
+      className={cn(
+        "flex flex-col gap-1 rounded-lg px-3 py-2.5 transition-colors hover:bg-muted/60 sm:flex-row sm:items-start sm:gap-3",
+        className,
+      )}
+    >
+      {tag ? <span className="shrink-0 text-xs leading-5 text-muted-foreground sm:w-24 sm:pt-0.5">{tag}</span> : null}
+      <div className="flex min-w-0 flex-1 items-start gap-2">
+        <span className="min-w-0 flex-1 font-mono text-sm leading-5 break-all select-all">
+          {value || <span className="text-muted-foreground">—</span>}
+        </span>
+        <CopyTextButton text={value} variant="ghost" size="icon-sm" className="shrink-0 text-muted-foreground" />
+      </div>
     </div>
   );
 };

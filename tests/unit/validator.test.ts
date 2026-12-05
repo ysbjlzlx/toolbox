@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { isMillisecond, isUnixSecond } from "../../src/utils/validator.ts";
 
 describe("isUnixSecond", () => {

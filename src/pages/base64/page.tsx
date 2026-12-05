@@ -1,65 +1,68 @@
-import type { SegmentedProps } from "antd";
-import { Button, Card, Input, Segmented, Space } from "antd";
 import { useCallback, useState } from "react";
+
+import PageContainer from "@/components/PageContainer";
 import TextResultBox from "@/components/TextResultBox.tsx";
-import PageContainer from "@/components/ui/PageContainer.tsx";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Textarea } from "@/components/ui/textarea";
 import type { BaseType } from "@/lib/BaseEncoder.ts";
 import { decode as baseDecode, encode as baseEncode } from "@/lib/BaseEncoder.ts";
+
+const typeOptions: { label: string; value: BaseType }[] = [
+  { label: "Base16", value: "base-16" },
+  { label: "Base32", value: "base-32" },
+  { label: "Base36", value: "base-36" },
+  { label: "Base58", value: "base-58" },
+  { label: "Base64", value: "base-64" },
+];
 
 export const Component = () => {
   const [type, setType] = useState<BaseType>("base-64");
   const [plain, setPlain] = useState<string>("");
   const [target, setTarget] = useState<string>("");
 
-  const segmentedOptions: SegmentedProps["options"] = [
-    { label: "Base16", value: "base-16" },
-    { label: "Base32", value: "base-32", disabled: false },
-    { label: "Base36", value: "base-36", disabled: false },
-    { label: "Base58", value: "base-58", disabled: false },
-    { label: "Base64", value: "base-64" },
-  ];
-
   const encode = useCallback(() => {
-    const result = baseEncode(type, plain);
-    setTarget(result);
+    setTarget(baseEncode(type, plain));
   }, [type, plain]);
 
   const decode = useCallback(() => {
-    const result = baseDecode(type, plain);
-    setTarget(result);
+    setTarget(baseDecode(type, plain));
   }, [type, plain]);
 
   return (
-    <PageContainer className="mx-auto max-w-screen-md pt-4">
+    <PageContainer size="narrow">
       <Card>
-        <Segmented
-          block={true}
-          value={type}
-          options={segmentedOptions}
-          onChange={(value) => {
-            setType(value as BaseType);
-          }}
-        />
-        <div className="mt-4">
-          <Input.TextArea
-            value={plain}
-            onChange={(event) => {
-              setPlain(event.target.value);
-            }}
-            placeholder="文本"
-            autoSize={{ minRows: 5, maxRows: 10 }}
-            showCount
-          />
-        </div>
-        <div className="mt-4">
-          <Space.Compact>
+        <CardContent className="flex flex-col gap-4">
+          <Tabs value={type} onValueChange={(value) => setType(value as BaseType)}>
+            <TabsList className="w-full">
+              {typeOptions.map((item) => (
+                <TabsTrigger key={item.value} value={item.value} className="flex-1">
+                  {item.label}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          </Tabs>
+
+          <div className="flex flex-col gap-1.5">
+            <Textarea
+              value={plain}
+              onChange={(event) => setPlain(event.target.value)}
+              placeholder="输入要编码或解码的文本"
+              className="min-h-32 font-mono text-sm"
+            />
+            <p className="text-right text-xs text-muted-foreground tabular-nums">{plain.length} 字符</p>
+          </div>
+
+          <div className="flex gap-2">
             <Button onClick={encode}>编码</Button>
-            <Button onClick={decode}>解码</Button>
-          </Space.Compact>
-        </div>
-        <div className="mt-4">
+            <Button variant="outline" onClick={decode}>
+              解码
+            </Button>
+          </div>
+
           <TextResultBox title="结果" text={target} />
-        </div>
+        </CardContent>
       </Card>
     </PageContainer>
   );

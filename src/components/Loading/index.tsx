@@ -1,9 +1,10 @@
-import { Spin } from "antd";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export default function Loading() {
   return (
-    <Spin description="加载中...">
-      <div className="h-[100vh] w-full" />
-    </Spin>
+    <div className="flex h-screen w-full flex-col items-center justify-center gap-3">
+      <Skeleton className="h-2 w-40" />
+      <span className="text-sm text-muted-foreground">加载中…</span>
+    </div>
   );
 }

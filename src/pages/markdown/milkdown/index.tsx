@@ -1,8 +1,9 @@
 import { Crepe } from "@milkdown/crepe";
 import { type FC, useEffect, useRef } from "react";
 
-import "@milkdown/crepe/theme/common/style.css";
+import PageContainer from "@/components/PageContainer";
 
+import "@milkdown/crepe/theme/common/style.css";
 // We have some themes for you to choose
 import "@milkdown/crepe/theme/frame.css";
 
@@ -28,5 +29,11 @@ export const Component: FC = () => {
     };
   }, []);
 
-  return <div ref={editorRef} className="h-dvh w-full" />;
+  return (
+    <PageContainer size="wide" fill>
+      <div className="min-h-0 flex-1 overflow-auto rounded-lg border">
+        <div ref={editorRef} className="min-h-full" />
+      </div>
+    </PageContainer>
+  );
 };

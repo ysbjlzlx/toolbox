@@ -1,11 +1,13 @@
-import { Typography } from "antd";
-import PageContainer from "@/components/ui/PageContainer.tsx";
+import { Link } from "react-router";
 
 const NotFound = () => {
   return (
-    <PageContainer>
-      <Typography>Page Not Found.</Typography>
-    </PageContainer>
+    <div className="flex h-screen flex-col items-center justify-center gap-2">
+      <h1 className="text-lg font-medium">404 · Page Not Found</h1>
+      <Link to="/" className="text-sm text-muted-foreground underline-offset-4 hover:underline">
+        返回首页
+      </Link>
+    </div>
   );
 };
 

@@ -1,65 +1,75 @@
-import { PageContainer } from "@ant-design/pro-components";
 import { createId } from "@paralleldrive/cuid2";
 import { TwitterSnowflake } from "@sapphire/snowflake";
-import type { SegmentedProps } from "antd";
-import { Button, Card, Segmented } from "antd";
 import ObjectID from "bson-objectid";
 import { nanoid } from "nanoid";
 import type { FC } from "react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { v4 as uuidv4 } from "uuid";
 
+import PageContainer from "@/components/PageContainer";
 import TextResultBox from "@/components/TextResultBox.tsx";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+
+type IdType = "cuid" | "objectid" | "nanoid" | "uuid" | "snowflakeid";
+
+const options: { label: string; value: IdType }[] = [
+  { label: "Cuid2", value: "cuid" },
+  { label: "BSON ObjectID", value: "objectid" },
+  { label: "Nano ID", value: "nanoid" },
+  { label: "UUID", value: "uuid" },
+  { label: "Snowflake ID", value: "snowflakeid" },
+];
+
+const generate = (type: IdType): string => {
+  switch (type) {
+    case "cuid":
+      return createId();
+    case "objectid":
+      return ObjectID().toHexString();
+    case "nanoid":
+      return nanoid();
+    case "uuid":
+      return uuidv4();
+    case "snowflakeid":
+      return TwitterSnowflake.generate().toString();
+    default:
+      return "";
+  }
+};
 
 export const Component: FC = () => {
-  const [type, setType] = useState<SegmentedProps["value"]>("cuid");
-  const [result, setResult] = useState<string>("");
+  const [type, setType] = useState<IdType>("cuid");
+  const [result, setResult] = useState<string>(() => generate("cuid"));
 
-  const options: SegmentedProps["options"] = [
-    { label: "Cuid2", value: "cuid" },
-    { label: "BSON ObjectID", value: "objectid" },
-    { label: "Nano ID", value: "nanoid" },
-    { label: "UUID", value: "uuid" },
-    { label: "Snowflake ID", value: "snowflakeid" },
-  ];
-
-  const generate = () => {
-    if (type === "cuid") {
-      setResult(createId);
-    } else if (type === "objectid") {
-      setResult(ObjectID().toHexString());
-    } else if (type === "nanoid") {
-      setResult(nanoid());
-    } else if (type === "uuid") {
-      setResult(uuidv4());
-    } else if (type === "snowflakeid") {
-      setResult(TwitterSnowflake.generate().toString());
-    }
-  };
-
-  useEffect(() => {
-    if (type === "cuid") {
-      setResult(createId);
-    } else if (type === "objectid") {
-      setResult(ObjectID().toHexString());
-    } else if (type === "nanoid") {
-      setResult(nanoid());
-    } else if (type === "uuid") {
-      setResult(uuidv4());
-    } else if (type === "snowflakeid") {
-      setResult(TwitterSnowflake.generate().toString());
-    }
-  }, [type]);
   return (
-    <PageContainer title={false} className="mx-auto max-w-screen-lg p-4">
+    <PageContainer size="narrow">
       <Card>
-        <Segmented block={true} options={options} value={type} onChange={(value) => setType(value)} />
-        <div className="mt-4">
-          <Button onClick={() => generate()}>刷新</Button>
-        </div>
-        <div className="mt-4">
+        <CardContent className="flex flex-col gap-4">
+          <Tabs
+            value={type}
+            onValueChange={(value) => {
+              const next = value as IdType;
+              setType(next);
+              setResult(generate(next));
+            }}
+          >
+            <TabsList className="w-full">
+              {options.map((item) => (
+                <TabsTrigger key={item.value} value={item.value} className="flex-1">
+                  {item.label}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          </Tabs>
+
+          <div>
+            <Button onClick={() => setResult(generate(type))}>刷新</Button>
+          </div>
+
           <TextResultBox title="结果" text={result} />
-        </div>
+        </CardContent>
       </Card>
     </PageContainer>
   );

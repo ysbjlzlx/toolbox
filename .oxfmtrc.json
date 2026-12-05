@@ -1,0 +1,21 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "useTabs": false,
+  "tabWidth": 2,
+  "printWidth": 120,
+  "singleQuote": false,
+  "jsxSingleQuote": false,
+  "quoteProps": "as-needed",
+  "trailingComma": "all",
+  "semi": true,
+  "arrowParens": "always",
+  "bracketSameLine": false,
+  "bracketSpacing": true,
+  "sortImports": true,
+  "sortTailwindcss": {
+    "stylesheet": "src/globals.css",
+    "functions": ["cn", "clsx", "cva"]
+  },
+  "sortPackageJson": true,
+  "ignorePatterns": ["src/components/ui", "src/components/editor", "public", "dist", "vendor"]
+}

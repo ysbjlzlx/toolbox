@@ -1,7 +1,15 @@
-import { Select, type SelectProps } from "antd";
 import type { FC } from "react";
 
-const languageSelectOptions: SelectProps["options"] = [
+import {
+  Combobox,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
+} from "@/components/ui/combobox";
+
+const languageOptions = [
   { value: "typescript", label: "TypeScript" },
   { value: "javascript", label: "JavaScript" },
   { value: "css", label: "CSS" },
@@ -32,26 +40,39 @@ const languageSelectOptions: SelectProps["options"] = [
   { value: "objective-c", label: "Objective-C" },
 ];
 
-const onSearch: SelectProps["onSearch"] = (value) => {
-  console.log("search:", value);
-};
+type LanguageOption = (typeof languageOptions)[number];
 
 interface Props {
-  value?: SelectProps["value"];
-  onChange?: SelectProps["onChange"];
+  value?: string;
+  onChange?: (value: string) => void;
 }
 
 export const LanguageSelect: FC<Props> = ({ value, onChange }) => {
+  const selected = languageOptions.find((item) => item.value === value) ?? null;
+
   return (
-    <Select
-      value={value}
-      onSearch={onSearch}
-      onChange={onChange}
-      options={languageSelectOptions}
-      optionFilterProp="label"
-      placeholder="请选择语言"
-      showSearch
-      className="w-32"
-    />
+    <Combobox<LanguageOption>
+      items={languageOptions}
+      value={selected}
+      onValueChange={(next) => {
+        if (next) {
+          onChange?.(next.value);
+        }
+      }}
+      itemToStringLabel={(item) => item.label}
+      itemToStringValue={(item) => item.value}
+    >
+      <ComboboxInput placeholder="选择语言" className="w-40" showClear />
+      <ComboboxContent>
+        <ComboboxEmpty>没有匹配的语言</ComboboxEmpty>
+        <ComboboxList>
+          {(item: LanguageOption) => (
+            <ComboboxItem key={item.value} value={item}>
+              {item.label}
+            </ComboboxItem>
+          )}
+        </ComboboxList>
+      </ComboboxContent>
+    </Combobox>
   );
 };

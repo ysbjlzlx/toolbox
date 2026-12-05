@@ -1,13 +1,12 @@
 "use client";
 
-import type { Monaco, OnChange, OnMount, OnValidate } from "@monaco-editor/react";
+import type { Monaco, OnChange, OnMount } from "@monaco-editor/react";
 import { Editor } from "@monaco-editor/react";
-import { Divider } from "antd";
 import type { editor } from "monaco-editor";
 import { type FC, useEffect, useRef, useState } from "react";
-import { FullContainer } from "@/components/FullContainer.tsx";
+
 import { LanguageSelect } from "@/components/monaco-editor/LanguageSelect.tsx";
-import { cn } from "@/lib/utils.ts";
+import PageContainer from "@/components/PageContainer";
 import useJSONFormatterStore from "@/stores/JSONFormatterStore.ts";
 
 export const Component: FC = () => {
@@ -51,48 +50,45 @@ export const Component: FC = () => {
     );
   };
 
-  const handleEditorChange: OnChange = (value, _event) => {
-    setValue(value || "");
+  const handleEditorChange: OnChange = (nextValue, _event) => {
+    setValue(nextValue || "");
     // editorRef.current?.getAction("editor.action.formatDocument")?.run();
   };
 
-  const handleEditorValidate: OnValidate = (markers) => {
-    console.log(markers);
-  };
-
   return (
-    <FullContainer>
-      <div className="h-[48px] p-2">
+    <PageContainer size="wide" fill className="gap-3">
+      <div className="shrink-0">
         <LanguageSelect value={language} onChange={setLanguage} />
       </div>
-      <Editor
-        height="calc(100% - 70px)"
-        language={language}
-        options={{
-          automaticLayout: true,
-          tabSize: options.tabSize,
-          //  formatOnPaste: true,
-          formatOnType: true,
-          stickyTabStops: true,
-          stickyScroll: {
-            enabled: true,
-            maxLineCount: 10,
-            defaultModel: "foldingProviderModel",
-          },
-        }}
-        theme="light"
-        defaultValue={value}
-        onMount={handleEditorDidMount}
-        onChange={handleEditorChange}
-        onValidate={handleEditorValidate}
-      />
-      <div className={cn("h-[22px] px-4 text-sm tabular-nums")}>
+      <div className="min-h-0 flex-1 overflow-hidden rounded-lg border">
+        <Editor
+          height="100%"
+          language={language}
+          options={{
+            automaticLayout: true,
+            tabSize: options.tabSize,
+            //  formatOnPaste: true,
+            formatOnType: true,
+            stickyTabStops: true,
+            stickyScroll: {
+              enabled: true,
+              maxLineCount: 10,
+              defaultModel: "foldingProviderModel",
+            },
+          }}
+          theme="light"
+          defaultValue={value}
+          onMount={handleEditorDidMount}
+          onChange={handleEditorChange}
+        />
+      </div>
+      <div className="flex shrink-0 items-center gap-2 text-xs text-muted-foreground tabular-nums">
         <span>{`Ln ${editorStatus.lineNumber}, Col ${editorStatus.column}`}</span>
-        <Divider orientation={"vertical"} />
+        <span aria-hidden className="h-3 w-px bg-border" />
         <span>{`Space ${options.tabSize}`}</span>
-        <Divider orientation={"vertical"} />
+        <span aria-hidden className="h-3 w-px bg-border" />
         <span>JSON with Comments</span>
       </div>
-    </FullContainer>
+    </PageContainer>
   );
 };

@@ -1,121 +1,76 @@
-import { PageContainer } from "@ant-design/pro-components";
-import type { MenuProps, TabsProps } from "antd";
-import { Button, Dropdown, Space, Tabs } from "antd";
-import { indexOf, last } from "lodash-es";
-import type React from "react";
-import { useEffect, useState } from "react";
+import { last } from "es-toolkit";
+import { useState } from "react";
 
-import Iconify from "@/components/Iconify";
+import PageContainer from "@/components/PageContainer";
+import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/Icon.tsx";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import useJsonTabStore from "@/stores/JsonTabStore.ts";
+
 import JsonEditor from "./JsonEditor.tsx";
 
-type TargetKey = React.MouseEvent | React.KeyboardEvent | string;
 export const Component = () => {
   const { jsonTabs, activeKey, addJsonTab, removeJsonTab, setActiveKey } = useJsonTabStore();
-  const [items, setItems] = useState<TabsProps["items"]>([]);
-
-  useEffect(() => {
-    const item: TabsProps["items"] = jsonTabs.map((idx) => {
-      return {
-        key: idx,
-        label: `Tab ${idx}`,
-        closable: true,
-        children: <JsonEditor idx={idx} />,
-        className: "h-[calc(100dvh-104px)] md:h-[calc(100dvh-48px)]",
-      };
-    });
-    if (indexOf(jsonTabs, activeKey) === -1) {
-      const lastItem = last(item);
-      setActiveKey(lastItem?.key || "0");
-    }
-
-    setItems(item);
-  }, [jsonTabs, activeKey, setActiveKey]);
-
-  const onChange = (activeKey: string) => {
-    setActiveKey(activeKey);
-  };
-  const onEdit = (targetKey: React.MouseEvent | React.KeyboardEvent | string, action: "add" | "remove") => {
-    if (action === "add") {
-      add();
-    } else {
-      remove(targetKey);
-    }
-  };
+  // 用于强制刷新：删除当前激活的标签后需要重置选中项
+  const [, setTick] = useState<number>(0);
 
   const add = () => {
-    let newActiveKey = "0";
-    if (jsonTabs && jsonTabs.length > 0) {
-      const keys = jsonTabs.map((i) => {
-        return Number(i);
-      });
-      const maxKey = Math.max(...keys);
-
-      newActiveKey = `${maxKey + 1}`;
-    }
-    addJsonTab(newActiveKey);
-    setActiveKey(newActiveKey);
+    const maxKey = jsonTabs.length > 0 ? Math.max(...jsonTabs.map(Number)) : 0;
+    const newKey = `${maxKey + 1}`;
+    addJsonTab(newKey);
+    setActiveKey(newKey);
   };
 
-  const remove = (targetKey: TargetKey) => {
-    removeJsonTab(String(targetKey));
+  const remove = (targetKey: string) => {
+    const remaining = jsonTabs.filter((key) => key !== targetKey);
+    removeJsonTab(targetKey);
     localStorage.removeItem(`json-${targetKey}`);
-    if (jsonTabs && jsonTabs.length <= 1) {
+
+    if (remaining.length === 0) {
       addJsonTab("0");
+      setActiveKey("0");
+    } else if (targetKey === activeKey) {
+      setActiveKey(last(remaining) ?? "0");
     }
-  };
-
-  const uploadMenu: MenuProps = {
-    items: [
-      {
-        key: 1,
-        label: <div>上传 JSON 文件</div>,
-      },
-      {
-        key: 2,
-        label: <div>上传 Excel 文件</div>,
-      },
-    ],
-  };
-
-  const downloadMenu: MenuProps = {
-    items: [
-      {
-        key: 1,
-        label: <div>下载为 JSON 文件</div>,
-      },
-      {
-        key: 2,
-        label: <div>下载为 Excel 文件</div>,
-      },
-    ],
-  };
-  const tabBarExtraContent: TabsProps["tabBarExtraContent"] = {
-    left: (
-      <div className="mx-4 hidden">
-        <Space.Compact>
-          <Dropdown menu={uploadMenu}>
-            <Button icon={<Iconify icon="lucide:upload" />}>上传</Button>
-          </Dropdown>
-          <Dropdown menu={downloadMenu}>
-            <Button icon={<Iconify icon="lucide:download" />}>下载</Button>
-          </Dropdown>
-        </Space.Compact>
-      </div>
-    ),
+    setTick((value) => value + 1);
   };
 
   return (
-    <PageContainer title={false} className="w-full">
-      <Tabs
-        type="editable-card"
-        size="small"
-        onChange={onChange}
-        activeKey={activeKey}
-        onEdit={onEdit}
-        items={items}
-        tabBarExtraContent={tabBarExtraContent}
-      />
+    <PageContainer size="wide" fill>
+      <Tabs value={activeKey} onValueChange={setActiveKey} className="flex min-h-0 flex-1 flex-col gap-3">
+        <div className="flex shrink-0 items-center gap-2">
+          <TabsList className="h-9 flex-wrap justify-start">
+            {jsonTabs.map((key) => (
+              <div key={key} className="relative flex items-center">
+                <TabsTrigger value={key} className="pr-7 pl-3">
+                  {`Tab ${key}`}
+                </TabsTrigger>
+                <Button
+                  variant="ghost"
+                  size="icon-xs"
+                  aria-label={`关闭 Tab ${key}`}
+                  className="absolute right-1 text-muted-foreground hover:text-foreground"
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    remove(key);
+                  }}
+                >
+                  <Icon name="X" className="h-3 w-3" />
+                </Button>
+              </div>
+            ))}
+          </TabsList>
+          <Button variant="ghost" size="icon-sm" aria-label="新建标签页" onClick={add}>
+            <Icon name="Plus" />
+          </Button>
+        </div>
+
+        {jsonTabs.map((key) => (
+          <TabsContent key={key} value={key} className="min-h-0 flex-1 overflow-hidden rounded-lg border p-2">
+            <JsonEditor idx={key} />
+          </TabsContent>
+        ))}
+      </Tabs>
     </PageContainer>
   );
 };

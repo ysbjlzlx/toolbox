@@ -2,23 +2,22 @@
   "name": "@repo/random-string",
   "version": "1.0.0",
   "description": "",
+  "keywords": [],
+  "license": "ISC",
+  "author": "",
   "exports": {
     ".": "./src/index.ts"
   },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "dependencies": {
+    "es-toolkit": "1.53.2",
+    "zod": "4.6.7"
+  },
   "devDependencies": {
-    "@types/lodash-es": "4.17.12",
-    "nanoid": "6.0.1",
+    "nanoid": "6.0.2",
     "nanoid-dictionary": "5.0.0",
     "typescript": "7.0.2"
-  },
-  "dependencies": {
-    "lodash-es": "4.18.1",
-    "zod": "4.6.4"
   }
 }

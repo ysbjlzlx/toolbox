@@ -1,4 +1,5 @@
 import { z } from "zod";
+
 import { generator as customGenerator } from "./generator/custom.ts";
 import { generator as nicknameGenerator } from "./generator/nickname.ts";
 import { generator as passwordGenerator } from "./generator/password.ts";
@@ -41,8 +42,8 @@ export const generate = ({ type, length, custom }: GenerateProps): string => {
       result = passwordGenerator(length);
       break;
     case "custom":
-      // biome-ignore format: <explanation>
-      result = customGenerator(length || 12, custom || { numbers: true, lowercase: true, uppercase: true, specialCharacters: false, noLookLikes:true, containsAllTypes: true });
+      // prettier-ignore
+      result = customGenerator(length || 12, custom || { numbers: true, lowercase: true, uppercase: true, specialCharacters: false, noLookLikes: true, containsAllTypes: true });
       break;
   }
   return result;

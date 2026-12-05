@@ -2,21 +2,21 @@
   "name": "@repo/colors",
   "version": "1.0.0",
   "description": "",
+  "keywords": [],
+  "license": "ISC",
+  "author": "",
   "exports": {
     "./tailwindcss": "./src/tailwindcss/index.ts"
   },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "dependencies": {
+    "culori": "4.0.2",
+    "tailwindcss": "4.3.5"
+  },
   "devDependencies": {
     "@types/culori": "4.0.1",
     "typescript": "7.0.2"
-  },
-  "dependencies": {
-    "culori": "4.0.2",
-    "tailwindcss": "4.3.3"
   }
 }

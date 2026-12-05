@@ -1,7 +1,8 @@
+import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
-import {defineConfig} from "vite";
-import type {VitePWAOptions} from "vite-plugin-pwa";
-import {VitePWA} from "vite-plugin-pwa";
+import { defineConfig } from "vite";
+import type { VitePWAOptions } from "vite-plugin-pwa";
+import { VitePWA } from "vite-plugin-pwa";
 
 const pwaOptions: Partial<VitePWAOptions> = {
   injectRegister: "auto",
@@ -58,11 +59,11 @@ const pwaOptions: Partial<VitePWAOptions> = {
     ],
   },
   workbox: {
-    maximumFileSizeToCacheInBytes: 8 * 1024 * 1024
-  }
+    maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
+  },
 };
 export default defineConfig({
-  plugins: [react(), VitePWA(pwaOptions)],
+  plugins: [tailwindcss(), react(), VitePWA(pwaOptions)],
   legacy: {
     inconsistentCjsInterop: true,
   },
@@ -74,20 +75,13 @@ export default defineConfig({
         codeSplitting: {
           groups: [
             {
-              test: /node_modules\/antd/,
-              name: "antd",
+              // 显式固定框架层，避免被下面的编辑器组吞并后反向拽进入口
+              test: /node_modules\/(react|react-dom|scheduler|react-router|react-router-dom)\//,
+              name: "vendor",
             },
             {
-              test: /node_modules\/vanilla-jsoneditor/,
-              name: "json-editor",
-            },
-            {
-              test: /node_modules\/ace-builds|node_modules\/react-ace/,
+              test: /node_modules\/(ace-builds|react-ace)/,
               name: "ace",
-            },
-            {
-              test: /node_modules\/@ant-design\/pro-components/,
-              name: "pro-components",
             },
           ],
         },

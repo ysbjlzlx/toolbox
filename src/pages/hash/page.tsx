@@ -1,11 +1,13 @@
 import { md5 as MD5, sha1 as SHA1 } from "@noble/hashes/legacy.js";
 import { sha256 as SHA256, sha512 as SHA512 } from "@noble/hashes/sha2.js";
 import { bytesToHex } from "@noble/hashes/utils.js";
-import { Card, Input } from "antd";
 import type { FC } from "react";
-import { useEffect, useState } from "react";
+import { useMemo, useState } from "react";
+
 import InputCopyable from "@/components/InputCopyable.tsx";
-import { PageContainer } from "@/components/ui";
+import PageContainer from "@/components/PageContainer";
+import { Card, CardContent } from "@/components/ui/card";
+import { Textarea } from "@/components/ui/textarea";
 
 interface HashResult {
   md5?: string;
@@ -14,48 +16,47 @@ interface HashResult {
   sha512?: string;
 }
 
+const emptyResult: HashResult = { md5: "", sha1: "", sha256: "", sha512: "" };
+
 export const Component: FC = () => {
-  const defaultHashResult: HashResult = {
-    md5: "",
-    sha1: "",
-    sha256: "",
-    sha512: "",
-  };
-
   const [plainText, setPlainText] = useState<string>("");
-  const [hashResult, setHashResult] = useState<HashResult | null>(defaultHashResult);
-  useEffect(() => {
-    if (!plainText || plainText === "") {
-      setHashResult((defaultHashResult) => defaultHashResult);
-      return;
-    }
-    const md5 = bytesToHex(MD5(new TextEncoder().encode(plainText)));
-    const sha1 = bytesToHex(SHA1(new TextEncoder().encode(plainText)));
-    const sha256 = bytesToHex(SHA256(new TextEncoder().encode(plainText)));
-    const sha512 = bytesToHex(SHA512(new TextEncoder().encode(plainText)));
-    setHashResult((hashResult) => {
-      return { ...hashResult, md5, sha1, sha256, sha512 };
-    });
-  }, [plainText]);
-  return (
-    <PageContainer>
-      <Card className="mx-auto max-w-screen-md">
-        <div className="mb-8">
-          <Input.TextArea
-            value={plainText}
-            rows={2}
-            placeholder="原文"
-            onChange={(event) => {
-              setPlainText(event.target.value);
-            }}
-            showCount
-          />
-        </div>
 
-        <InputCopyable tag="MD5" value={hashResult?.md5} />
-        <InputCopyable tag="SHA1" value={hashResult?.sha1} />
-        <InputCopyable tag="SHA256" value={hashResult?.sha256} />
-        <InputCopyable tag="SHA512" value={hashResult?.sha512} />
+  const hashResult = useMemo<HashResult>(() => {
+    if (!plainText) {
+      return emptyResult;
+    }
+    const bytes = new TextEncoder().encode(plainText);
+    return {
+      md5: bytesToHex(MD5(bytes)),
+      sha1: bytesToHex(SHA1(bytes)),
+      sha256: bytesToHex(SHA256(bytes)),
+      sha512: bytesToHex(SHA512(bytes)),
+    };
+  }, [plainText]);
+
+  return (
+    <PageContainer size="narrow">
+      <Card>
+        <CardContent className="flex flex-col gap-4">
+          <div className="flex flex-col gap-1.5">
+            <Textarea
+              value={plainText}
+              className="min-h-24 bg-background font-mono text-sm"
+              placeholder="输入原文，实时计算摘要"
+              onChange={(event) => {
+                setPlainText(event.target.value);
+              }}
+            />
+            <p className="text-right text-xs text-muted-foreground tabular-nums">{plainText.length} 字符</p>
+          </div>
+
+          <div className="-mx-3 divide-y divide-border">
+            <InputCopyable tag="MD5" value={hashResult.md5} />
+            <InputCopyable tag="SHA1" value={hashResult.sha1} />
+            <InputCopyable tag="SHA256" value={hashResult.sha256} />
+            <InputCopyable tag="SHA512" value={hashResult.sha512} />
+          </div>
+        </CardContent>
       </Card>
     </PageContainer>
   );

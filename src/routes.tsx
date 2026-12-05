@@ -2,7 +2,7 @@ import type { RouteObject } from "react-router";
 
 import Loading from "@/components/Loading";
 import NotFound from "@/components/NotFound";
-import BaseLayout from "@/layouts/BaseLayout";
+import NextLayout from "@/layouts/next-layout";
 import IndexPage from "@/pages/page.tsx";
 
 export const routes: RouteObject[] = [
@@ -22,7 +22,7 @@ export const routes: RouteObject[] = [
   },
   {
     path: "/",
-    element: <BaseLayout />,
+    element: <NextLayout />,
     HydrateFallback: Loading,
     children: [
       {
@@ -43,6 +43,10 @@ export const routes: RouteObject[] = [
         ],
       },
       {
+        path: "editorcn",
+        lazy: () => import("@/pages/editorcn/page.tsx"),
+      },
+      {
         path: "image",
         children: [
           {
@@ -58,14 +62,6 @@ export const routes: RouteObject[] = [
       {
         path: "string",
         children: [{ index: true, lazy: () => import("@/pages/string/index.tsx") }],
-      },
-      {
-        path: "template",
-        children: [{ index: true, lazy: () => import("@/pages/template/index.tsx") }],
-      },
-      {
-        path: "excel",
-        lazy: () => import("@/pages/excel/page.tsx"),
       },
       {
         path: "generator",
@@ -96,12 +92,12 @@ export const routes: RouteObject[] = [
             lazy: () => import("@/pages/json/json-editor"),
           },
           {
-            path: "json-to-excel",
-            lazy: () => import("@/pages/json/json-to-excel/page.tsx"),
-          },
-          {
             path: "json-diff",
             lazy: () => import("@/pages/json/json-diff/index.tsx"),
+          },
+          {
+            path: "excel",
+            lazy: () => import("@/pages/json/excel/page.tsx"),
           },
         ],
       },
@@ -113,8 +109,6 @@ export const routes: RouteObject[] = [
             lazy: () => import("@/pages/markdown/mdx-editor"),
           },
           { path: "milkdown", lazy: () => import("@/pages/markdown/milkdown") },
-          { path: "vditor", lazy: () => import("@/pages/markdown/vditor") },
-          { path: "xnote", lazy: () => import("@/pages/markdown/xnote") },
         ],
       },
       {
@@ -136,14 +130,6 @@ export const routes: RouteObject[] = [
       {
         path: "url",
         lazy: () => import("@/pages/url/page.tsx"),
-      },
-      {
-        path: "user-pass",
-        lazy: () => import("@/pages/user-pass/index.tsx"),
-      },
-      {
-        path: "username",
-        lazy: () => import("@/pages/username/index.tsx"),
       },
       {
         path: "writer",

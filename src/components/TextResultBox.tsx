@@ -1,6 +1,8 @@
-import { Card, Input } from "antd";
 import type { FC } from "react";
+
 import CopyTextButton from "@/components/CopyTextButton";
+import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Textarea } from "@/components/ui/textarea";
 
 interface Props {
   title: string;
@@ -8,15 +10,23 @@ interface Props {
 }
 
 const TextResultBox: FC<Props> = ({ text, title }) => {
-  const { TextArea } = Input;
   return (
-    <Card
-      title={title}
-      extra={<CopyTextButton text={text} />}
-      styles={{ body: { padding: "10px", paddingBottom: "20px" } }}
-      hoverable={false}
-    >
-      <TextArea variant="outlined" autoSize={{ minRows: 5, maxRows: 10 }} value={text} showCount />
+    <Card>
+      <CardHeader>
+        <CardTitle className="text-sm">{title}</CardTitle>
+        <CardAction>
+          <CopyTextButton text={text} />
+        </CardAction>
+      </CardHeader>
+      <CardContent className="flex flex-col gap-2">
+        <Textarea
+          readOnly
+          value={text}
+          rows={6}
+          className="max-h-60 min-h-32 resize-y bg-background font-mono text-sm"
+        />
+        <p className="text-right text-xs text-muted-foreground tabular-nums">{text.length} 字符</p>
+      </CardContent>
     </Card>
   );
 };

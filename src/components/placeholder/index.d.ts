@@ -1,8 +1,10 @@
+export type PlaceholderSuffix = ".jpg" | ".png" | ".svg";
+
 export interface PlaceholderConfig {
   width: number;
   height: number;
-  suffix: string;
-  bgColor: null | string;
-  textColor: null | string;
-  text: null | string;
+  suffix: PlaceholderSuffix;
+  bgColor: string;
+  textColor: string;
+  text: string;
 }

@@ -8,16 +8,17 @@ on:
 
 jobs:
   check:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     concurrency:
       group: ${{ github.workflow }}-${{ github.ref }}
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0 # Fetch all history for .GitInfo and .Lastmod
-      - uses: pnpm/setup@v2
+      - uses: pnpm/setup@v3
         with:
           cache: false
           install: true
       - run: pnpm run lint
+      - run: pnpm run fmt:check
       - run: pnpm run build

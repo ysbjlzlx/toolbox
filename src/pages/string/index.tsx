@@ -1,13 +1,23 @@
-import { PageContainer } from "@ant-design/pro-components";
-import { Card, Segmented, type SegmentedProps } from "antd";
 import type { FC } from "react";
 
-const segmentedOptions: SegmentedProps["options"] = [{ label: "Base-X", value: "base-x" }];
+import PageContainer from "@/components/PageContainer";
+import { Card, CardContent } from "@/components/ui/card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+
 export const Component: FC = () => {
   return (
-    <PageContainer title={false} className="p-4">
+    <PageContainer>
       <Card>
-        <Segmented options={segmentedOptions} />
+        <CardContent>
+          <Tabs defaultValue="base-x">
+            <TabsList>
+              <TabsTrigger value="base-x">Base-X</TabsTrigger>
+            </TabsList>
+            <TabsContent value="base-x">
+              <p className="text-sm text-muted-foreground">Base-X 系列编码工具还在补充中。</p>
+            </TabsContent>
+          </Tabs>
+        </CardContent>
       </Card>
     </PageContainer>
   );
