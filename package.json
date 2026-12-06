@@ -97,7 +97,7 @@
   "devDependencies": {
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
-    "@swc/core": "1.16.22",
+    "@swc/core": "1.16.30",
     "@tailwindcss/typography": "0.5.20",
     "@tailwindcss/vite": "^4.3.3",
     "@types/file-saver": "2.0.7",
