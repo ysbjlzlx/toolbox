@@ -226,8 +226,8 @@ importers:
         specifier: workspace:@repo/colors@*
         version: link:packages/colors
       '@sapphire/snowflake':
-        specifier: 4.0.0
-        version: 4.0.0
+        specifier: 4.0.1
+        version: 4.0.1
       '@scure/base':
         specifier: 2.4.0
         version: 2.4.0
@@ -3254,8 +3254,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@sapphire/snowflake@4.0.0':
-    resolution: {integrity: sha512-R/oVZIaTYqv3a2Y2GTHOKDLXSZuWyLKSFUQ+WGGIpTNv4Yz45iPOz6fSUtgFMKwVC3uK3NRBtCS4K5cmyVTMnA==}
+  '@sapphire/snowflake@4.0.1':
+    resolution: {integrity: sha512-RQE0yT2c8AhnuJO+Cq4AWu91zu4150TxazTYkyoIEqaXiSkxirjThsU7MvnHL38zhbQL16/cUjATTAFJpXovFw==}
     engines: {node: '>=v24.0.0', npm: '>=11.0.0'}
 
   '@scure/base@2.4.0':
@@ -10250,7 +10250,7 @@ snapshots:
   '@rollup/rollup-win32-x64-msvc@4.64.7':
     optional: true
 
-  '@sapphire/snowflake@4.0.0': {}
+  '@sapphire/snowflake@4.0.1': {}
 
   '@scure/base@2.4.0': {}
 
