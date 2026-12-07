@@ -5,10 +5,12 @@ import type { VitePWAOptions } from "vite-plugin-pwa";
 import { VitePWA } from "vite-plugin-pwa";
 
 const pwaOptions: Partial<VitePWAOptions> = {
-  // 注册交给页面里的 useRegisterSW，避免插件再注入一份注册脚本
-  injectRegister: null,
-  // 有新版本时交给页面弹提示，用户点了才刷新；autoUpdate 会直接接管并让旧页面拉不到 chunk
-  registerType: "prompt",
+  // 由插件注入注册脚本，发现新版本即自动接管并刷新
+  injectRegister: "auto",
+  // 自动更新：新 SW 安装后立即 skipWaiting + clientsClaim 接管页面。
+  // 曾试过 prompt 弹窗确认，但旧页面在新部署后拉不到旧 chunk 会触发整页重载兜底，
+  // 弹窗来不及点就被刷掉，无法稳定实现「点了才刷新」，故回到自动更新。
+  registerType: "autoUpdate",
   includeAssets: ["logo.png", "logo.svg", "favicon.ico"],
   manifest: {
     name: "Toolbox",
@@ -66,10 +68,7 @@ const pwaOptions: Partial<VitePWAOptions> = {
     ],
   },
   workbox: {
-    // prompt 模式下必须自己声明：新 SW 激活后接管页面，才会触发 controllerchange，
-    // 页面的 useRegisterSW 也据此重载；不写的话点「立即更新」会没有任何反应
-    skipWaiting: false,
-    clientsClaim: true,
+    // autoUpdate 模式下插件会自动注入 skipWaiting + clientsClaim，这里不再手动声明
     // 预缓存里最大的单个文件不到 1 MB，卡在 3 MB 能及早发现意外混进来的大包
     maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
     // Monaco 主包与各语言 worker 体积很大且只在两个编辑器页面用到，不进预缓存，

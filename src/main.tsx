@@ -3,7 +3,6 @@ import { createRoot } from "react-dom/client";
 import { createBrowserRouter } from "react-router";
 import { RouterProvider } from "react-router/dom";
 
-import PwaUpdatePrompt from "@/components/PwaUpdatePrompt.tsx";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { routes } from "@/routes.tsx";
 import "@/i18n";
@@ -29,7 +28,6 @@ createRoot(document.getElementById("root") as HTMLElement).render(
   <StrictMode>
     <TooltipProvider>
       <RouterProvider router={router} />
-      <PwaUpdatePrompt />
     </TooltipProvider>
   </StrictMode>,
 );
