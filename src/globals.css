@@ -125,3 +125,51 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* multica 风格语义 token（见 docs/design-style.md）。
+   只新增角色，不覆盖上面的 shadcn 变量；页面按角色引用（bg-site-sunken 等），
+   全站推广时再把 shadcn 变量映射到这些值。 */
+@theme inline {
+  --color-site-canvas: var(--site-canvas);
+  --color-site-surface: var(--site-surface);
+  --color-site-sunken: var(--site-sunken);
+  --color-site-ink: var(--site-ink);
+  --color-site-ink-secondary: var(--site-ink-secondary);
+  --color-site-muted: var(--site-muted);
+  --color-site-faint: var(--site-faint);
+  --color-site-line: var(--site-line);
+  --color-site-line-strong: var(--site-line-strong);
+  --color-site-rule: var(--site-rule);
+  --shadow-site-float: var(--site-shadow-float);
+  --shadow-site-menu: var(--site-shadow-menu);
+}
+
+:root {
+  --site-canvas: oklch(0.988 0 0);
+  --site-surface: oklch(1 0 0);
+  --site-sunken: oklch(0.964 0.0013 286.4);
+  --site-ink: oklch(0.141 0.005 285.823);
+  --site-ink-secondary: oklch(0.37 0.013 285.805);
+  --site-muted: oklch(0.505 0.016 285.938);
+  --site-faint: oklch(0.606 0.016 285.938);
+  --site-line: oklch(0.925 0.004 286.32);
+  --site-line-strong: oklch(0.871 0.006 286.286);
+  --site-rule: oklch(0.953 0.003 286.32);
+  --site-shadow-float: 0 1px 2px rgb(15 23 42 / 0.04), 0 6px 16px -6px rgb(15 23 42 / 0.08);
+  --site-shadow-menu: 0 2px 6px -2px rgb(15 23 42 / 0.06), 0 16px 40px -12px rgb(15 23 42 / 0.16);
+}
+
+.dark {
+  --site-canvas: oklch(0.145 0 0);
+  --site-surface: oklch(0.205 0 0);
+  --site-sunken: oklch(0.18 0 0);
+  --site-ink: oklch(0.985 0 0);
+  --site-ink-secondary: oklch(0.87 0 0);
+  --site-muted: oklch(0.708 0 0);
+  --site-faint: oklch(0.556 0 0);
+  --site-line: oklch(1 0 0 / 10%);
+  --site-line-strong: oklch(1 0 0 / 16%);
+  --site-rule: oklch(1 0 0 / 6%);
+  --site-shadow-float: 0 1px 2px rgb(0 0 0 / 0.2), 0 6px 16px -6px rgb(0 0 0 / 0.3);
+  --site-shadow-menu: 0 2px 6px -2px rgb(0 0 0 / 0.25), 0 16px 40px -12px rgb(0 0 0 / 0.45);
+}
