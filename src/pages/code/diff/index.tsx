@@ -61,8 +61,11 @@ export const Component: FC = () => {
     };
   }, [original, modified, languageLocked, setLanguage]);
 
-  const editorOptions = useMemo(() => {
-    return { originalEditable: true, readOnly: false };
+  // legacy 算法在大文档（上万行、重复结构）下比 advanced 快一个数量级：
+  // advanced 的字符级精修会让「全量改动」的临时态停留数秒，表现为整屏红绿闪烁；
+  // legacy 约 300ms 即给出正确 diff，代价是不检测块移动，对本工具足够。
+  const editorOptions = useMemo<editor.IDiffEditorOptions>(() => {
+    return { originalEditable: true, readOnly: false, diffAlgorithm: "legacy" };
   }, []);
 
   const handleLanguageChange = (value: string) => {
