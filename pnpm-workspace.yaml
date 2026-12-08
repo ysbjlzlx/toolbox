@@ -7,6 +7,7 @@ allowBuilds:
   "@swc/core": true
   esbuild: true
   lefthook: true
+  workerd: true
 overrides:
   "vite-plugin-pwa>vite": "npm:vite"
   "@milkdown/crepe>prosemirror-model": "npm:prosemirror-model"

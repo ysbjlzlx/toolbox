@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "toolbox",
+  "compatibility_date": "2026-12-08",
+  // 纯 SPA：只托管静态资产，不需要 Worker 脚本
+  "assets": {
+    "directory": "./dist",
+    // 未命中的路径回退到 index.html（200），等价 Pages 的 SPA 回退，深链接才能直接访问
+    "not_found_handling": "single-page-application",
+  },
+  "observability": {
+    "enabled": true,
+  },
+}

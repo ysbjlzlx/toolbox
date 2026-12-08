@@ -11,6 +11,7 @@
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check",
     "preview": "vite preview",
+    "deploy": "pnpm build && wrangler deploy",
     "test": "vitest",
     "prepare": "lefthook install",
     "knip": "knip"
@@ -121,7 +122,8 @@
     "vitest": "5.1.2",
     "vitest-browser-react": "^2.3.0",
     "workbox-build": "7.4.1",
-    "workbox-window": "7.4.1"
+    "workbox-window": "7.4.1",
+    "wrangler": "4.171.1"
   },
   "devEngines": {
     "runtime": {
