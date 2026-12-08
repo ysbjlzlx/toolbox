@@ -11,4 +11,7 @@
   "observability": {
     "enabled": true,
   },
+  // 分支预览（wrangler preview / Workers Builds 非生产分支）要求显式声明，空块即可；
+  // assets、compatibility 等沿用顶层配置
+  "previews": {},
 }
