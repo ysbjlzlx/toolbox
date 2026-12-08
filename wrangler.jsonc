@@ -7,6 +7,9 @@
     "directory": "./dist",
     // 未命中的路径回退到 index.html（200），等价 Pages 的 SPA 回退，深链接才能直接访问
     "not_found_handling": "single-page-application",
+    // 默认 auto-trailing-slash 会把 /index.html 307 到 /，workbox 预缓存拒收重定向响应，
+    // SW 会永远卡在 installing；关掉 HTML 重定向让 /index.html 直接 200
+    "html_handling": "none",
   },
   "observability": {
     "enabled": true,
