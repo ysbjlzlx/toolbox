@@ -1,7 +1,8 @@
 import type { Editor } from "@tiptap/react";
+import { Baseline } from "lucide-react";
 import { useState } from "react";
 
-import { RteButton, RteColorSwatch, RteDropdown, RteDropdownDivider, RteIcon, RteOverlay } from "../ui";
+import { RteButton, RteColorSwatch, RteDropdown, RteDropdownDivider, RteOverlay } from "../ui";
 import { useEditorState, shallowEqual } from "./utils";
 
 type SwatchType = "text" | "highlight";
@@ -132,22 +133,7 @@ export const ColorSelector = ({ editor }: { editor: Editor }) => {
         onClick={() => setOpen(!open)}
         title="Text color"
       >
-        <RteIcon>
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={2}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="rte-editor-icon"
-          >
-            <path d="M4 20h16" />
-            <path d="m6 16 6-12 6 12" />
-            <path d="M8 12h8" />
-          </svg>
-        </RteIcon>
+        <Baseline className="rte-editor-icon" />
       </RteButton>
       {open && (
         <>

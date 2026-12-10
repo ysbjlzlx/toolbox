@@ -1,8 +1,8 @@
 import { EditorContent } from "@tiptap/react";
+import { cn } from "@workspace/ui/lib/utils";
 
 import { useRichTextEditorContext } from "./rte-context";
 import type { RichTextEditorContentProps } from "./types";
-import { cn } from "./ui/utils";
 
 export const Content = ({ children, className }: RichTextEditorContentProps) => {
   const { editor } = useRichTextEditorContext();

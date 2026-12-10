@@ -22,8 +22,7 @@
     "@tiptap/pm": "3.35.2",
     "@tiptap/react": "3.35.2",
     "@tiptap/starter-kit": "3.35.2",
-    "class-variance-authority": "^0.7.1",
-    "cn": "^0.5.0",
+    "@workspace/ui": "workspace:*",
     "lowlight": "3.3.0",
     "lucide-react": "1.78.0"
   },

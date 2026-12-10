@@ -1,3 +1,5 @@
+import { TooltipProvider } from "@workspace/ui/components/tooltip";
+import { cn } from "@workspace/ui/lib/utils";
 import { useEffect, useMemo, useState } from "react";
 
 import { BubbleMenu } from "./bubble-menu/index";
@@ -14,9 +16,7 @@ import { ControlsGroup } from "./rte-controls-group";
 import { Footer } from "./rte-footer";
 import { Toolbar } from "./rte-toolbar";
 import type { RichTextEditorProps } from "./types";
-import { TooltipProvider } from "./ui/tooltip";
 import { createTooltipHandle, TooltipHost } from "./ui/tooltip-handle";
-import { cn } from "./ui/utils";
 
 const RichTextEditorRoot = ({
   editor,

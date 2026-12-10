@@ -1,13 +1,13 @@
 import { useEditorState } from "@tiptap/react";
+import { Button } from "@workspace/ui/components/button";
+import { Input } from "@workspace/ui/components/input";
+import { Popover, PopoverContent, PopoverTrigger } from "@workspace/ui/components/popover";
+import { Toggle } from "@workspace/ui/components/toggle";
+import { TooltipTrigger } from "@workspace/ui/components/tooltip";
 import * as React from "react";
 import { useCallback, useState } from "react";
 
 import { useRichTextEditorContext } from "../rte-context";
-import { Button } from "../ui/button";
-import { Input } from "../ui/input";
-import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
-import { Toggle } from "../ui/toggle";
-import { TooltipTrigger } from "../ui/tooltip";
 
 export const LinkControl = () => {
   const { editor, icons, labels, tooltip } = useRichTextEditorContext();

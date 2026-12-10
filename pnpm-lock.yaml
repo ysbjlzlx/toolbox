@@ -519,12 +519,9 @@ importers:
       '@tiptap/starter-kit':
         specifier: 3.35.2
         version: 3.35.2
-      class-variance-authority:
-        specifier: ^0.7.1
-        version: 0.7.1
-      cn:
-        specifier: ^0.5.0
-        version: 0.5.2
+      '@workspace/ui':
+        specifier: workspace:*
+        version: link:../ui
       lowlight:
         specifier: 3.3.0
         version: 3.3.0

@@ -1,14 +1,14 @@
 import type { ChainedCommands, Editor } from "@tiptap/core";
 import { useEditorState } from "@tiptap/react";
+import { Toggle } from "@workspace/ui/components/toggle";
+import { TooltipTrigger } from "@workspace/ui/components/tooltip";
+import { cn } from "@workspace/ui/lib/utils";
 import React, { useContext } from "react";
 
 import type { RichTextEditorIcons } from "../icon-types";
 import type { RichTextEditorLabels } from "../labels";
 import { RichTextEditorContext, useRichTextEditorContext } from "../rte-context";
 import type { RichTextEditorControlProps } from "../types";
-import { Toggle } from "../ui/toggle";
-import { TooltipTrigger } from "../ui/tooltip";
-import { cn } from "../ui/utils";
 
 type IsActiveConfig =
   | { name: string; attributes?: Record<string, unknown> | string }

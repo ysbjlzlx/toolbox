@@ -1,6 +1,7 @@
+import { cn } from "@workspace/ui/lib/utils";
+
 import { useRichTextEditorContext } from "./rte-context";
 import type { RichTextEditorToolbarProps } from "./types";
-import { cn } from "./ui/utils";
 
 export const Toolbar = ({ children, className, sticky, stickyOffset = 0 }: RichTextEditorToolbarProps) => {
   const { variant, editable } = useRichTextEditorContext();
