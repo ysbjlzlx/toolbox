@@ -1,6 +1,3 @@
-import type * as React from "react";
-import { Link } from "react-router";
-
 import {
   Sidebar,
   SidebarContent,
@@ -9,7 +6,10 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarRail,
-} from "@/components/ui/sidebar";
+} from "@workspace/ui/components/sidebar";
+import type * as React from "react";
+import { Link } from "react-router";
+
 import { menuData } from "@/layouts/next-menu-data";
 
 import { NavMain } from "./nav-main";

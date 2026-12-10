@@ -1,9 +1,9 @@
+import { TooltipProvider } from "@workspace/ui/components/tooltip";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { createBrowserRouter } from "react-router";
 import { RouterProvider } from "react-router/dom";
 
-import { TooltipProvider } from "@/components/ui/tooltip";
 import { routes } from "@/routes.tsx";
 import "@/i18n";
 

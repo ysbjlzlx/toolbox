@@ -1,8 +1,7 @@
 import type { ColumnDef } from "@tanstack/react-table";
 import { tableFeatures, useTable } from "@tanstack/react-table";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@workspace/ui/components/table";
 import { useMemo } from "react";
-
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
 type Row = Record<string, unknown>;
 

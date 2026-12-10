@@ -1,8 +1,8 @@
+import { Button } from "@workspace/ui/components/button";
 import type { ComponentProps, FC, ReactNode } from "react";
 import { useEffect, useState } from "react";
 import { useCopyToClipboard } from "usehooks-ts";
 
-import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/Icon";
 
 interface Props extends Omit<ComponentProps<typeof Button>, "children"> {

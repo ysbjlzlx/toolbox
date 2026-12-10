@@ -1,7 +1,7 @@
+import { Button } from "@workspace/ui/components/button";
 import type { FC } from "react";
 import { useCallback, useMemo, useState } from "react";
 
-import { Button } from "@/components/ui/button.tsx";
 import { Icon } from "@/components/ui/Icon.tsx";
 
 import type { PlaceholderConfig, PlaceholderSuffix } from "./index";

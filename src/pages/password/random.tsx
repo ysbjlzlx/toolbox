@@ -1,8 +1,8 @@
+import { Checkbox } from "@workspace/ui/components/checkbox";
+import { Field, FieldContent, FieldDescription, FieldGroup, FieldLabel } from "@workspace/ui/components/field";
 import { type FC, useMemo, useState } from "react";
 
 import { RandomTextResult } from "@/components/RandomTextResult";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Field, FieldContent, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { type GeneratePasswordOptions, generatePassword, getPasswordCharsetSize } from "@/lib/random-string-utils.ts";
 
 import { SliderField, StrengthHint } from "./shared";

@@ -1,7 +1,7 @@
+import { Button } from "@workspace/ui/components/button";
 import { type FC, useEffect, useState } from "react";
 import { useCopyToClipboard } from "usehooks-ts";
 
-import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/Icon";
 import { cn } from "@/lib/utils";
 

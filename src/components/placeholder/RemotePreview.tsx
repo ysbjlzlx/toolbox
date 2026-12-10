@@ -1,10 +1,10 @@
+import { Button } from "@workspace/ui/components/button";
+import { Input } from "@workspace/ui/components/input";
 import copy from "copy-to-clipboard";
 import type { FC } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { Button } from "@/components/ui/button.tsx";
 import { Icon } from "@/components/ui/Icon.tsx";
-import { Input } from "@/components/ui/input.tsx";
 
 import PreviewStage from "./PreviewStage.tsx";
 

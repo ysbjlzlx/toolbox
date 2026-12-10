@@ -1,6 +1,3 @@
-import { languages } from "monaco-editor";
-import type { FC } from "react";
-
 import {
   Combobox,
   ComboboxContent,
@@ -8,7 +5,9 @@ import {
   ComboboxInput,
   ComboboxItem,
   ComboboxList,
-} from "@/components/ui/combobox";
+} from "@workspace/ui/components/combobox";
+import { languages } from "monaco-editor";
+import type { FC } from "react";
 
 interface LanguageOption {
   value: string;

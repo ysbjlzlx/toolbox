@@ -1,9 +1,4 @@
-import copy from "copy-to-clipboard";
-import type { FC } from "react";
-import { useEffect, useMemo, useRef, useState } from "react";
-
-import PageContainer from "@/components/PageContainer";
-import { Button } from "@/components/ui/button";
+import { Button } from "@workspace/ui/components/button";
 import {
   Dialog,
   DialogContent,
@@ -11,10 +6,9 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog";
-import { Icon } from "@/components/ui/Icon";
-import { Input } from "@/components/ui/input";
-import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
+} from "@workspace/ui/components/dialog";
+import { Input } from "@workspace/ui/components/input";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@workspace/ui/components/input-group";
 import {
   Select,
   SelectContent,
@@ -23,7 +17,13 @@ import {
   SelectLabel,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
+} from "@workspace/ui/components/select";
+import copy from "copy-to-clipboard";
+import type { FC } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+
+import PageContainer from "@/components/PageContainer";
+import { Icon } from "@/components/ui/Icon";
 import usePriceCompareStore from "@/stores/PriceCompareStore";
 import type { NormalizedPrice, PriceDimension, PriceItem, PriceUnit } from "@/utils/price-compare.ts";
 import {

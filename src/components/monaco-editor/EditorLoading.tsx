@@ -1,6 +1,5 @@
+import { Skeleton } from "@workspace/ui/components/skeleton";
 import type { FC } from "react";
-
-import { Skeleton } from "@/components/ui/skeleton";
 
 interface Props {
   /** 与即将挂载的编辑器主题保持一致，避免出现亮底闪黑 */

@@ -1,9 +1,8 @@
 "use client";
 
+import { Button } from "@workspace/ui/components/button";
 import type { FC } from "react";
 import { useBoolean, useCopyToClipboard } from "usehooks-ts";
-
-import { Button } from "@/components/ui/button";
 
 interface Props {
   text: string | undefined;

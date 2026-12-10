@@ -1,11 +1,18 @@
+import { Card, CardContent } from "@workspace/ui/components/card";
+import { Field, FieldDescription, FieldLabel } from "@workspace/ui/components/field";
+import { Input } from "@workspace/ui/components/input";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@workspace/ui/components/select";
 import type { FC } from "react";
 import { useMemo, useState } from "react";
 
 import PageContainer from "@/components/PageContainer";
-import { Card, CardContent } from "@/components/ui/card";
-import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 const bitRateUnitOptions = [
   { label: "bps (bit/s)", value: "bps" },

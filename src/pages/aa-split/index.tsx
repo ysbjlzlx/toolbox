@@ -17,14 +17,9 @@ import {
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import copy from "copy-to-clipboard";
-import type { ChangeEvent, FC, ReactNode } from "react";
-import { useMemo, useRef, useState } from "react";
-
-import PageContainer from "@/components/PageContainer";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Checkbox } from "@/components/ui/checkbox";
+import { Button } from "@workspace/ui/components/button";
+import { Card, CardContent } from "@workspace/ui/components/card";
+import { Checkbox } from "@workspace/ui/components/checkbox";
 import {
   Dialog,
   DialogContent,
@@ -32,11 +27,16 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog";
+} from "@workspace/ui/components/dialog";
+import { Input } from "@workspace/ui/components/input";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@workspace/ui/components/input-group";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@workspace/ui/components/select";
+import copy from "copy-to-clipboard";
+import type { ChangeEvent, FC, ReactNode } from "react";
+import { useMemo, useRef, useState } from "react";
+
+import PageContainer from "@/components/PageContainer";
 import { Icon } from "@/components/ui/Icon";
-import { Input } from "@/components/ui/input";
-import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import useAaSplitStore from "@/stores/AaSplitStore";
 import { downloadResultImage } from "@/utils/aa-split-image.ts";
 import type { AaExpense } from "@/utils/aa-split.ts";

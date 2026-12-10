@@ -1,8 +1,8 @@
+import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@workspace/ui/components/card";
+import { Textarea } from "@workspace/ui/components/textarea";
 import type { FC } from "react";
 
 import CopyTextButton from "@/components/CopyTextButton";
-import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Textarea } from "@/components/ui/textarea";
 
 interface Props {
   title: string;

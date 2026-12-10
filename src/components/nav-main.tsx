@@ -1,8 +1,4 @@
-import { ChevronRight } from "lucide-react";
-import { useState } from "react";
-import { Link, useLocation } from "react-router";
-
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@workspace/ui/components/collapsible";
 import {
   SidebarGroup,
   SidebarMenu,
@@ -11,8 +7,12 @@ import {
   SidebarMenuSub,
   SidebarMenuSubButton,
   SidebarMenuSubItem,
-} from "@/components/ui/sidebar";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+} from "@workspace/ui/components/sidebar";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@workspace/ui/components/tooltip";
+import { ChevronRight } from "lucide-react";
+import { useState } from "react";
+import { Link, useLocation } from "react-router";
+
 import { isActive, isMenuGroup } from "@/lib/utils";
 import type { MenuGroup, MenuItem, MenuNode } from "@/typing";
 

@@ -1,5 +1,8 @@
 import { createId } from "@paralleldrive/cuid2";
 import { TwitterSnowflake } from "@sapphire/snowflake";
+import { Button } from "@workspace/ui/components/button";
+import { Card, CardContent } from "@workspace/ui/components/card";
+import { Tabs, TabsList, TabsTrigger } from "@workspace/ui/components/tabs";
 import ObjectID from "bson-objectid";
 import { nanoid } from "nanoid";
 import type { FC } from "react";
@@ -8,9 +11,6 @@ import { v4 as uuidv4 } from "uuid";
 
 import PageContainer from "@/components/PageContainer";
 import TextResultBox from "@/components/TextResultBox.tsx";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 type IdType = "cuid" | "objectid" | "nanoid" | "uuid" | "snowflakeid";
 

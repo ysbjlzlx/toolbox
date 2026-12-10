@@ -1,10 +1,10 @@
+import { Button } from "@workspace/ui/components/button";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@workspace/ui/components/tabs";
 import { last } from "es-toolkit";
 import { useState } from "react";
 
 import PageContainer from "@/components/PageContainer";
-import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/Icon.tsx";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import useJsonTabStore from "@/stores/JsonTabStore.ts";
 
 import JsonEditor from "./JsonEditor.tsx";

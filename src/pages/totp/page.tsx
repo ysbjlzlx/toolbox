@@ -1,9 +1,9 @@
+import { Card } from "@workspace/ui/components/card";
 import { useLocalStorageState } from "ahooks";
 import { nanoid } from "nanoid";
 import { type FC, useEffect, useState } from "react";
 
 import PageContainer from "@/components/PageContainer";
-import { Card } from "@/components/ui/card";
 
 import { AccountList } from "./AccountList";
 import { DetailInfo } from "./DetailInfo";

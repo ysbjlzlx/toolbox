@@ -1,9 +1,9 @@
+import { Button } from "@workspace/ui/components/button";
 import type { TOTP } from "otpauth";
 import { QRCodeSVG } from "qrcode.react";
 import type { FC } from "react";
 import { useCopyToClipboard } from "usehooks-ts";
 
-import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/Icon";
 
 import { TokenField } from "./TokenField";

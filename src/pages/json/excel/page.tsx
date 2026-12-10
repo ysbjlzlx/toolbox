@@ -1,3 +1,14 @@
+import { Button } from "@workspace/ui/components/button";
+import { Card, CardContent } from "@workspace/ui/components/card";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@workspace/ui/components/select";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@workspace/ui/components/tabs";
 import FileSaver from "file-saver";
 import JSON5 from "json5";
 import { type ChangeEvent, useCallback, useMemo, useRef, useState } from "react";
@@ -5,10 +16,6 @@ import * as XLSX from "xlsx";
 
 import { CodeEditor } from "@/components/monaco-editor/CodeEditor.tsx";
 import PageContainer from "@/components/PageContainer";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 import DataPreviewTable from "./DataPreviewTable.tsx";
 

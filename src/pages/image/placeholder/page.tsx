@@ -1,3 +1,16 @@
+import { Button } from "@workspace/ui/components/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@workspace/ui/components/card";
+import { Field, FieldDescription, FieldLabel } from "@workspace/ui/components/field";
+import { Input } from "@workspace/ui/components/input";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@workspace/ui/components/select";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@workspace/ui/components/tabs";
 import type { FC } from "react";
 import { useMemo, useState } from "react";
 
@@ -7,12 +20,6 @@ import LocalImage from "@/components/placeholder/LocalImage.tsx";
 import RemotePreview from "@/components/placeholder/RemotePreview.tsx";
 import { imageServices } from "@/components/placeholder/services.ts";
 import { clampSize, defaultConfig, isValidSize, MAX_SIZE, normalizeSuffix } from "@/components/placeholder/util.ts";
-import { Button } from "@/components/ui/button.tsx";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card.tsx";
-import { Field, FieldDescription, FieldLabel } from "@/components/ui/field.tsx";
-import { Input } from "@/components/ui/input.tsx";
-import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select.tsx";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs.tsx";
 
 import { ColorPicker } from "./color-picker.tsx";
 

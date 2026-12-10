@@ -1,11 +1,11 @@
+import { Button } from "@workspace/ui/components/button";
+import { Card, CardContent } from "@workspace/ui/components/card";
+import { Tabs, TabsList, TabsTrigger } from "@workspace/ui/components/tabs";
+import { Textarea } from "@workspace/ui/components/textarea";
 import { useCallback, useState } from "react";
 
 import PageContainer from "@/components/PageContainer";
 import TextResultBox from "@/components/TextResultBox.tsx";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Textarea } from "@/components/ui/textarea";
 import type { BaseType } from "@/lib/BaseEncoder.ts";
 import { decode as baseDecode, encode as baseEncode } from "@/lib/BaseEncoder.ts";
 

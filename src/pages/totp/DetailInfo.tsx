@@ -1,10 +1,10 @@
+import { Button } from "@workspace/ui/components/button";
+import { Field, FieldDescription, FieldGroup, FieldLabel } from "@workspace/ui/components/field";
+import { Input } from "@workspace/ui/components/input";
+import { Separator } from "@workspace/ui/components/separator";
 import { type FC, useMemo, useState } from "react";
 
-import { Button } from "@/components/ui/button";
-import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Icon } from "@/components/ui/Icon";
-import { Input } from "@/components/ui/input";
-import { Separator } from "@/components/ui/separator";
 
 import { createTotp, generateSecret, isSecretValid, normalizeSecret, PERIOD, parseOtpauthUri } from "./totp-utils";
 import { TotpCard } from "./TotpCard";

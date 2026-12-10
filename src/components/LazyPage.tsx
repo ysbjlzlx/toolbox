@@ -1,6 +1,5 @@
+import { Skeleton } from "@workspace/ui/components/skeleton";
 import { Suspense, lazy, type FC } from "react";
-
-import { Skeleton } from "@/components/ui/skeleton";
 
 type PageModule = { Component?: FC; default?: FC };
 

@@ -1,8 +1,7 @@
+import { Field, FieldContent, FieldDescription, FieldLabel } from "@workspace/ui/components/field";
+import { Input } from "@workspace/ui/components/input";
+import { Slider } from "@workspace/ui/components/slider";
 import { type FC, useState } from "react";
-
-import { Field, FieldContent, FieldDescription, FieldLabel } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
-import { Slider } from "@/components/ui/slider";
 
 interface SliderFieldProps {
   id: string;

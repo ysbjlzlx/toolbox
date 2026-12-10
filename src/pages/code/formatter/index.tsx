@@ -1,12 +1,19 @@
 import type { OnMount } from "@monaco-editor/react";
+import { Button } from "@workspace/ui/components/button";
+import { Checkbox } from "@workspace/ui/components/checkbox";
+import { FieldLabel } from "@workspace/ui/components/field";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@workspace/ui/components/select";
 import { type FC, useEffect, useRef, useState } from "react";
 
 import { CodeEditor } from "@/components/monaco-editor/CodeEditor.tsx";
 import PageContainer from "@/components/PageContainer";
-import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
-import { FieldLabel } from "@/components/ui/field";
-import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import "@/lib/monaco";
 import useCodeFormatterStore, { type FormatterLanguage, FORMATTER_LANGUAGES } from "@/stores/CodeFormatterStore.ts";
 import { format } from "@/utils/formatter.ts";

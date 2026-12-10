@@ -1,11 +1,11 @@
+import { Button } from "@workspace/ui/components/button";
+import { Card, CardContent } from "@workspace/ui/components/card";
+import { Textarea } from "@workspace/ui/components/textarea";
 import type { FC } from "react";
 import { useState } from "react";
 
 import PageContainer from "@/components/PageContainer";
 import TextResultBox from "@/components/TextResultBox.tsx";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Textarea } from "@/components/ui/textarea";
 
 export const Component: FC = () => {
   const [uri, setUri] = useState<string>("");

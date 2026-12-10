@@ -1,8 +1,8 @@
+import { Card, CardContent } from "@workspace/ui/components/card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@workspace/ui/components/tabs";
 import type { FC } from "react";
 
 import PageContainer from "@/components/PageContainer";
-import { Card, CardContent } from "@/components/ui/card";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 export const Component: FC = () => {
   return (

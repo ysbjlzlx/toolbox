@@ -1,10 +1,9 @@
 import { colors, culori } from "@repo/colors/tailwindcss";
+import { Field, FieldLabel } from "@workspace/ui/components/field";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@workspace/ui/components/input-group";
 import { values } from "es-toolkit/compat";
 import type { FC } from "react";
 import { useState } from "react";
-
-import { Field, FieldLabel } from "@/components/ui/field.tsx";
-import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group.tsx";
 
 type Props = {
   label: string;

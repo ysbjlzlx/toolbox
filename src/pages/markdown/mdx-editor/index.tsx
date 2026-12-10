@@ -31,12 +31,12 @@ import {
   toolbarPlugin,
   UndoRedo,
 } from "@mdxeditor/editor";
+import { Button } from "@workspace/ui/components/button";
+import { Card, CardHeader } from "@workspace/ui/components/card";
 import { type FC, useRef } from "react";
 import { useCopyToClipboard } from "usehooks-ts";
 
 import PageContainer from "@/components/PageContainer";
-import { Button } from "@/components/ui/button";
-import { Card, CardHeader } from "@/components/ui/card";
 
 import "@mdxeditor/editor/style.css";
 

@@ -1,13 +1,13 @@
 import { md5 as MD5, sha1 as SHA1 } from "@noble/hashes/legacy.js";
 import { sha256 as SHA256, sha512 as SHA512 } from "@noble/hashes/sha2.js";
 import { bytesToHex } from "@noble/hashes/utils.js";
+import { Card, CardContent } from "@workspace/ui/components/card";
+import { Textarea } from "@workspace/ui/components/textarea";
 import type { FC } from "react";
 import { useMemo, useState } from "react";
 
 import InputCopyable from "@/components/InputCopyable.tsx";
 import PageContainer from "@/components/PageContainer";
-import { Card, CardContent } from "@/components/ui/card";
-import { Textarea } from "@/components/ui/textarea";
 
 interface HashResult {
   md5?: string;

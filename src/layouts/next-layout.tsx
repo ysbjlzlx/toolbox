@@ -1,10 +1,10 @@
+import { Separator } from "@workspace/ui/components/separator";
+import { SidebarInset, SidebarProvider, SidebarTrigger } from "@workspace/ui/components/sidebar";
 import type { FC } from "react";
 import { useEffect, useRef } from "react";
 import { Outlet, useLocation } from "react-router";
 
 import { AppSidebar } from "@/components/app-sidebar";
-import { Separator } from "@/components/ui/separator";
-import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { menuData } from "@/layouts/next-menu-data";
 import { findMenuItem } from "@/lib/utils";
 
