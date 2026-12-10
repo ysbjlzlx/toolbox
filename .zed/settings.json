@@ -1,0 +1,56 @@
+{
+  // Folder-specific settings
+  //
+  // For a full list of overridable settings, and general information on folder-specific settings,
+  // see https://zed.dev/docs/configuring-zed#settings-files
+  "disable_ai": true,
+
+  // Oxc 扩展注册两个 LSP：oxlint（诊断，仅 JS/TS 系）与 oxfmt（格式化，多语言）
+  "lsp": {
+    "oxlint": {
+      // pnpm workspace 下扩展常找不到二进制，显式指到项目内
+      "binary": {
+        "path": "node_modules/.bin/oxlint",
+        "arguments": ["--lsp"]
+      }
+    },
+    "oxfmt": {
+      "binary": {
+        "path": "node_modules/.bin/oxfmt",
+        "arguments": ["--lsp"]
+      }
+    }
+  },
+
+  // 按语言逐一启用，避免全局 formatter 影响不支持的格式
+  "languages": {
+    "JavaScript": {
+      "language_servers": ["oxlint", "oxfmt", "!biome", "..."],
+      "formatter": { "language_server": { "name": "oxfmt" } },
+      "format_on_save": "on",
+      "code_actions_on_format": { "source.fixAll.oxc": true }
+    },
+    "TypeScript": {
+      "language_servers": ["oxlint", "oxfmt", "!biome", "..."],
+      "formatter": { "language_server": { "name": "oxfmt" } },
+      "format_on_save": "on",
+      "code_actions_on_format": { "source.fixAll.oxc": true }
+    },
+    "TSX": {
+      "language_servers": ["oxlint", "oxfmt", "!biome", "..."],
+      "formatter": { "language_server": { "name": "oxfmt" } },
+      "format_on_save": "on",
+      "code_actions_on_format": { "source.fixAll.oxc": true }
+    },
+    "JSON": {
+      "language_servers": ["oxfmt", "!biome", "..."],
+      "formatter": { "language_server": { "name": "oxfmt" } },
+      "format_on_save": "on"
+    },
+    "JSONC": {
+      "language_servers": ["oxfmt", "!biome", "..."],
+      "formatter": { "language_server": { "name": "oxfmt" } },
+      "format_on_save": "on"
+    }
+  }
+}
