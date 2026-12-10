@@ -7,7 +7,6 @@ import { RouterProvider } from "react-router/dom";
 import { routes } from "@/routes.tsx";
 import "@/i18n";
 
-import "@workspace/ui/globals.css";
 import "./globals.css";
 
 // 部署后旧页面会去拉已经下线的 chunk，整页重载一次就能换成新版本；
