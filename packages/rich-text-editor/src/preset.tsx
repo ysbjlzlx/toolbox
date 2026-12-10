@@ -10,8 +10,8 @@ import { useEditor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import type { FC } from "react";
 
-import { Link } from "./extensions";
-import { RichTextEditor } from "./rte-text-editor";
+import { RichTextEditor } from "./components/editor";
+import { Link } from "./components/editor/extensions";
 
 export interface RichTextEditorPresetOptions extends Omit<UseEditorOptions, "content" | "extensions"> {
   /** 初始内容，默认空文档 */
@@ -57,6 +57,8 @@ export interface RichTextEditorPresetProps extends RichTextEditorPresetOptions {
   className?: string;
   /** 是否显示底部字数统计，默认显示 */
   showWordCount?: boolean;
+  /** 排版预设，默认 document */
+  preset?: "document" | "block" | (string & Record<never, never>);
 }
 
 /**
@@ -66,12 +68,13 @@ export interface RichTextEditorPresetProps extends RichTextEditorPresetOptions {
 export const RichTextEditorPreset: FC<RichTextEditorPresetProps> = ({
   className,
   showWordCount = true,
+  preset = "document",
   ...options
 }) => {
   const editor = useRichTextEditorPreset(options);
 
   return (
-    <RichTextEditor editor={editor} variant="default" className={className}>
+    <RichTextEditor editor={editor} variant="default" preset={preset} className={className}>
       <RichTextEditor.Toolbar sticky>
         <RichTextEditor.ControlsGroup>
           <RichTextEditor.H1 />
@@ -114,6 +117,7 @@ export const RichTextEditorPreset: FC<RichTextEditorPresetProps> = ({
       </RichTextEditor.Toolbar>
 
       <RichTextEditor.Content />
+      <RichTextEditor.BubbleMenu editor={editor} />
       <RichTextEditor.Footer showWordCount={showWordCount} />
     </RichTextEditor>
   );

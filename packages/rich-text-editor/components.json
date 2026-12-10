@@ -13,12 +13,15 @@
   "iconLibrary": "lucide",
   "rtl": false,
   "aliases": {
-    "components": "@/ui",
+    "components": "@/components",
     "utils": "@/lib/utils",
     "ui": "@/ui",
     "lib": "@/lib",
     "hooks": "@/hooks"
   },
   "menuColor": "default",
-  "menuAccent": "subtle"
+  "menuAccent": "subtle",
+  "registries": {
+    "@editorcn": "https://www.rtecn.space/r/{name}.json"
+  }
 }

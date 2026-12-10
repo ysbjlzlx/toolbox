@@ -12,19 +12,22 @@
     "@base-ui/react": "^1.9.0",
     "@tiptap/core": "3.35.2",
     "@tiptap/extension-character-count": "3.35.2",
-    "@tiptap/extension-code-block-lowlight": "3.35.2",
     "@tiptap/extension-color": "3.35.2",
     "@tiptap/extension-highlight": "3.35.2",
     "@tiptap/extension-link": "3.35.2",
     "@tiptap/extension-placeholder": "3.35.2",
+    "@tiptap/extension-subscript": "3.35.2",
+    "@tiptap/extension-superscript": "3.35.2",
     "@tiptap/extension-text-align": "3.35.2",
     "@tiptap/extension-text-style": "3.35.2",
+    "@tiptap/extension-underline": "3.35.2",
     "@tiptap/pm": "3.35.2",
     "@tiptap/react": "3.35.2",
     "@tiptap/starter-kit": "3.35.2",
-    "@workspace/ui": "workspace:*",
-    "lowlight": "3.3.0",
-    "lucide-react": "1.78.0"
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "1.78.0",
+    "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
     "typescript": "7.0.2"
