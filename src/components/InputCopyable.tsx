@@ -13,16 +13,16 @@ const InputCopyable = ({ value, tag, className }: Props) => {
   return (
     <div
       className={cn(
-        "hover:bg-muted/60 flex flex-col gap-1 rounded-lg px-3 py-2.5 transition-colors sm:flex-row sm:items-start sm:gap-3",
+        "flex flex-col gap-1 rounded-lg px-3 py-2.5 transition-colors hover:bg-muted/60 sm:flex-row sm:items-start sm:gap-3",
         className,
       )}
     >
-      {tag ? <span className="text-muted-foreground shrink-0 text-xs leading-5 sm:w-24 sm:pt-0.5">{tag}</span> : null}
+      {tag ? <span className="shrink-0 text-xs leading-5 text-muted-foreground sm:w-24 sm:pt-0.5">{tag}</span> : null}
       <div className="flex min-w-0 flex-1 items-start gap-2">
         <span className="min-w-0 flex-1 font-mono text-sm leading-5 break-all select-all">
           {value || <span className="text-muted-foreground">—</span>}
         </span>
-        <CopyTextButton text={value} variant="ghost" size="icon-sm" className="text-muted-foreground shrink-0" />
+        <CopyTextButton text={value} variant="ghost" size="icon-sm" className="shrink-0 text-muted-foreground" />
       </div>
     </div>
   );

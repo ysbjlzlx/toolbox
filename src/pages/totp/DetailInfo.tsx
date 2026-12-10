@@ -80,7 +80,7 @@ export const DetailInfo: FC<Props> = ({ account, step, remaining, percent, onSav
       <div className="flex items-start justify-between gap-3">
         <div>
           <h2 className="text-sm font-medium">{account ? "编辑账号" : "新增账号"}</h2>
-          <p className="text-muted-foreground mt-1 text-xs">密钥只保存在浏览器 localStorage，请勿在公用设备使用</p>
+          <p className="mt-1 text-xs text-muted-foreground">密钥只保存在浏览器 localStorage，请勿在公用设备使用</p>
         </div>
         {account ? (
           <Button variant="ghost" size="sm" className="text-destructive" onClick={() => onRemove(account.id)}>
@@ -166,7 +166,7 @@ export const DetailInfo: FC<Props> = ({ account, step, remaining, percent, onSav
         </Field>
       </FieldGroup>
 
-      {error ? <p className="text-destructive text-xs">{error}</p> : null}
+      {error ? <p className="text-xs text-destructive">{error}</p> : null}
 
       <div className="flex gap-2">
         <Button onClick={handleSave}>{account ? "保存修改" : "保存账号"}</Button>

@@ -128,7 +128,7 @@ const ItemRow: FC<{
             元
           </InputGroupAddon>
         </InputGroup>
-        <span className="text-muted-foreground hidden w-28 shrink-0 text-right text-xs tabular-nums md:block">
+        <span className="hidden w-28 shrink-0 text-right text-xs text-muted-foreground tabular-nums md:block">
           {normalized ? `${formatUnitPrice(normalized.unitPrice)} 元/${unitLabel.unitLabel}` : "—"}
         </span>
         <div className="ml-auto flex shrink-0 items-center gap-1 md:ml-0">

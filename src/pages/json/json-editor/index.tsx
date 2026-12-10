@@ -49,7 +49,7 @@ export const Component = () => {
                   variant="ghost"
                   size="icon-xs"
                   aria-label={`关闭 Tab ${key}`}
-                  className="text-muted-foreground hover:text-foreground absolute right-1"
+                  className="absolute right-1 text-muted-foreground hover:text-foreground"
                   onClick={(event) => {
                     event.stopPropagation();
                     remove(key);

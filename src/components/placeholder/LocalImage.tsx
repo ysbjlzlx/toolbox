@@ -113,13 +113,13 @@ const LocalImage: FC<PlaceholderConfig> = ({ width, height, suffix, bgColor, tex
       </PreviewStage>
 
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-muted-foreground text-xs">
+        <span className="text-xs text-muted-foreground">
           导出 {format} · {width} × {height}
         </span>
 
         <div className="flex items-center gap-2">
           {status ? (
-            <span className={status.tone === "ok" ? "text-xs text-emerald-600" : "text-destructive text-xs"}>
+            <span className={status.tone === "ok" ? "text-xs text-emerald-600" : "text-xs text-destructive"}>
               {status.text}
             </span>
           ) : null}

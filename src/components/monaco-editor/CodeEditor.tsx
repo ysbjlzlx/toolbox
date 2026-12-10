@@ -45,7 +45,7 @@ export const CodeEditor: FC<Props> = ({
   };
 
   return (
-    <div className={cn("bg-muted h-full w-full transition-opacity duration-200", ready ? "opacity-100" : "opacity-0")}>
+    <div className={cn("h-full w-full bg-muted transition-opacity duration-200", ready ? "opacity-100" : "opacity-0")}>
       <Editor
         height={height}
         language={language}

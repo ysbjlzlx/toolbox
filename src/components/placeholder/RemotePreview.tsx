@@ -48,7 +48,7 @@ const RemotePreview: FC<Props> = ({ url, width, height, text, note }) => {
     <div className="flex flex-col gap-3">
       <PreviewStage>
         {failed ? (
-          <span className="text-destructive text-xs">图片加载失败，该服务可能暂时不可用</span>
+          <span className="text-xs text-destructive">图片加载失败，该服务可能暂时不可用</span>
         ) : (
           <img
             src={url}
@@ -85,7 +85,7 @@ const RemotePreview: FC<Props> = ({ url, width, height, text, note }) => {
         </div>
       </div>
 
-      <div className="text-muted-foreground flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
         <span>
           {width} × {height}
         </span>
