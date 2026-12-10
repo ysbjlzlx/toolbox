@@ -1,4 +1,4 @@
-import { cn } from "cn";
+import { cn } from "@workspace/ui/lib/utils";
 import * as React from "react";
 
 function Table({ className, ...props }: React.ComponentProps<"table">) {

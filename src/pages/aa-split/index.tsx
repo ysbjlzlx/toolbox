@@ -35,8 +35,8 @@ import copy from "copy-to-clipboard";
 import type { ChangeEvent, FC, ReactNode } from "react";
 import { useMemo, useRef, useState } from "react";
 
+import { Icon } from "@/components/Icon";
 import PageContainer from "@/components/PageContainer";
-import { Icon } from "@/components/ui/Icon";
 import useAaSplitStore from "@/stores/AaSplitStore";
 import { downloadResultImage } from "@/utils/aa-split-image.ts";
 import type { AaExpense } from "@/utils/aa-split.ts";
@@ -46,15 +46,15 @@ import { computeResult, formatDayDate, formatMoney, summarizeCategories, toCents
 /** 拖影里显示的那张卡片，整行浮起来比只写名字更容易认 */
 const DragCard: FC<{ expense: AaExpense; payerName: string }> = ({ expense, payerName }) => {
   return (
-    <div className="inline-flex w-fit scale-[1.03] -rotate-1 cursor-grabbing items-center gap-2 rounded-lg border border-border bg-background px-3 py-2 text-xs text-foreground shadow-xl">
+    <div className="border-border bg-background text-foreground inline-flex w-fit scale-[1.03] -rotate-1 cursor-grabbing items-center gap-2 rounded-lg border px-3 py-2 text-xs shadow-xl">
       <span className="grid grid-cols-2 gap-[3px]">
         {Array.from({ length: 6 }, (_, index) => {
-          return <span key={index} className="size-[3px] rounded-full bg-muted-foreground/60" />;
+          return <span key={index} className="bg-muted-foreground/60 size-[3px] rounded-full" />;
         })}
       </span>
       <span className="max-w-40 truncate font-medium">{expense.title.trim() || "未命名支出"}</span>
-      <span className="shrink-0 text-muted-foreground tabular-nums">{formatMoney(toCents(expense.amount))} 元</span>
-      <span className="shrink-0 text-muted-foreground">· {payerName}</span>
+      <span className="text-muted-foreground shrink-0 tabular-nums">{formatMoney(toCents(expense.amount))} 元</span>
+      <span className="text-muted-foreground shrink-0">· {payerName}</span>
     </div>
   );
 };
@@ -71,7 +71,7 @@ const DayZone: FC<{ dayKey: string; day: number; isEmpty: boolean; children: Rea
     <div ref={setNodeRef} className={`flex flex-col gap-2 rounded-lg transition-colors ${isOver ? "bg-muted/50" : ""}`}>
       {children}
       {isEmpty ? (
-        <p className="rounded-lg border border-dashed border-border px-3 py-2 text-[0.625rem] text-muted-foreground">
+        <p className="border-border text-muted-foreground rounded-lg border border-dashed px-3 py-2 text-[0.625rem]">
           还没有支出，可以点上方「添加」，也可以把别的天拖到这里
         </p>
       ) : null}
@@ -135,7 +135,7 @@ const ExpenseRow: FC<{
       >
         <span className="grid grid-cols-2 gap-[3px]">
           {Array.from({ length: 6 }, (_, index) => {
-            return <span key={index} className="size-[3px] rounded-full bg-muted-foreground/60" />;
+            return <span key={index} className="bg-muted-foreground/60 size-[3px] rounded-full" />;
           })}
         </span>
       </div>
@@ -196,7 +196,7 @@ const ExpenseRow: FC<{
             variant="ghost"
             size="icon-xs"
             aria-label="删除该支出"
-            className="shrink-0 text-muted-foreground"
+            className="text-muted-foreground shrink-0"
             onClick={() => onRemove(expense.id)}
           >
             <Icon name="Trash2" />
@@ -512,7 +512,7 @@ export const Component: FC = () => {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-col gap-0.5">
               <p className="text-sm font-medium">行程</p>
-              <p className="text-xs text-muted-foreground">每趟出行存一条，切换后成员和支出整体换掉；改动会自动保存</p>
+              <p className="text-muted-foreground text-xs">每趟出行存一条，切换后成员和支出整体换掉；改动会自动保存</p>
             </div>
             <div className="flex items-center gap-1.5">
               <Button variant="outline" size="sm" onClick={() => fileRef.current?.click()}>
@@ -601,7 +601,7 @@ export const Component: FC = () => {
             onChange={handleImportFile}
           />
 
-          <p className="text-[0.625rem] text-muted-foreground">
+          <p className="text-muted-foreground text-[0.625rem]">
             {currentTrip
               ? `当前：${currentTrip.name} · ${currentTrip.date} · 已保存 ${trips.length} 条行程`
               : `当前是未保存的草稿（${tripDate}），点「另存为」存成一条行程`}
@@ -615,7 +615,7 @@ export const Component: FC = () => {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-col gap-0.5">
               <p className="text-sm font-medium">同行成员</p>
-              <p className="text-xs text-muted-foreground">所有费用按人头均摊，垫了多少最后统一结算</p>
+              <p className="text-muted-foreground text-xs">所有费用按人头均摊，垫了多少最后统一结算</p>
             </div>
             <Button variant="outline" onClick={reset}>
               清空重来
@@ -643,20 +643,20 @@ export const Component: FC = () => {
           </div>
 
           {members.length === 0 ? (
-            <p className="text-xs text-muted-foreground">还没有成员，先加一个人才能算账</p>
+            <p className="text-muted-foreground text-xs">还没有成员，先加一个人才能算账</p>
           ) : (
             <div className="flex flex-wrap gap-1.5">
               {members.map((member) => {
                 return (
                   <div
                     key={member.id}
-                    className="flex items-center gap-1 rounded-lg border border-border py-0.5 pr-0.5 pl-2"
+                    className="border-border flex items-center gap-1 rounded-lg border py-0.5 pr-0.5 pl-2"
                   >
                     <input
                       aria-label={`成员姓名 ${member.name}`}
                       value={member.name}
                       onChange={(event) => renameMember(member.id, event.target.value)}
-                      className="w-24 bg-transparent text-xs text-foreground outline-none"
+                      className="text-foreground w-24 bg-transparent text-xs outline-none"
                     />
                     <Button
                       variant="ghost"
@@ -680,7 +680,7 @@ export const Component: FC = () => {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-col gap-0.5">
               <p className="text-sm font-medium">支出明细</p>
-              <p className="text-xs text-muted-foreground">
+              <p className="text-muted-foreground text-xs">
                 按天分开记，谁掏的钱就挂在谁名下；按住行首小圆点可以排序，拖到别的天就是换个天
               </p>
             </div>
@@ -709,7 +709,7 @@ export const Component: FC = () => {
                       <div className="flex items-center justify-between">
                         <p className="text-xs font-medium">
                           Day {key}
-                          <span className="ml-1.5 font-normal text-muted-foreground">
+                          <span className="text-muted-foreground ml-1.5 font-normal">
                             · {formatDayDate(tripDate, Number(key))}
                           </span>
                         </p>
@@ -795,7 +795,7 @@ export const Component: FC = () => {
               return (
                 <label
                   key={member.id}
-                  className="flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-xs hover:bg-muted/60"
+                  className="hover:bg-muted/60 flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-xs"
                 >
                   <Checkbox checked={checked} onCheckedChange={() => toggleParticipant(member.id)} />
                   <span className="min-w-0 flex-1 truncate">{member.name || "未命名"}</span>
@@ -911,7 +911,7 @@ export const Component: FC = () => {
       <Card>
         <CardContent className="flex flex-col gap-4">
           {!hasSettlement ? (
-            <p className="py-6 text-center text-xs text-muted-foreground">
+            <p className="text-muted-foreground py-6 text-center text-xs">
               填好成员和支出金额后，这里会给出每人的应收应付和转账方案
             </p>
           ) : (
@@ -926,17 +926,17 @@ export const Component: FC = () => {
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 gap-2 rounded-lg bg-muted/50 px-3 py-2">
+              <div className="bg-muted/50 grid grid-cols-3 gap-2 rounded-lg px-3 py-2">
                 <div className="flex flex-col gap-0.5">
-                  <span className="text-[0.625rem] text-muted-foreground">总花费</span>
+                  <span className="text-muted-foreground text-[0.625rem]">总花费</span>
                   <span className="text-xs font-medium tabular-nums">{formatMoney(result.total)} 元</span>
                 </div>
                 <div className="flex flex-col gap-0.5">
-                  <span className="text-[0.625rem] text-muted-foreground">人数</span>
+                  <span className="text-muted-foreground text-[0.625rem]">人数</span>
                   <span className="text-xs font-medium tabular-nums">{members.length} 人</span>
                 </div>
                 <div className="flex flex-col gap-0.5">
-                  <span className="text-[0.625rem] text-muted-foreground">人均</span>
+                  <span className="text-muted-foreground text-[0.625rem]">人均</span>
                   <span className="text-xs font-medium tabular-nums">{formatMoney(result.perPerson)} 元</span>
                 </div>
               </div>
@@ -953,7 +953,7 @@ export const Component: FC = () => {
                       }`}
                     >
                       <span className="min-w-0 flex-1 truncate font-medium">{item.name || "未命名"}</span>
-                      <span className="shrink-0 text-[0.625rem] text-muted-foreground tabular-nums">
+                      <span className="text-muted-foreground shrink-0 text-[0.625rem] tabular-nums">
                         垫付 {formatMoney(item.paid)} · 应摊 {formatMoney(item.share)}
                       </span>
                       <span
@@ -976,15 +976,15 @@ export const Component: FC = () => {
                   {categories.map((item) => {
                     return (
                       <div key={item.key} className="flex items-center gap-2 text-[0.625rem]">
-                        <span className="w-8 shrink-0 text-muted-foreground">{item.key}</span>
-                        <div className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-muted">
+                        <span className="text-muted-foreground w-8 shrink-0">{item.key}</span>
+                        <div className="bg-muted h-1.5 min-w-0 flex-1 overflow-hidden rounded-full">
                           <div
-                            className="h-full rounded-full bg-primary/70"
+                            className="bg-primary/70 h-full rounded-full"
                             style={{ width: `${Math.max(item.ratio * 100, 2)}%` }}
                           />
                         </div>
                         <span className="w-16 shrink-0 text-right tabular-nums">{formatMoney(item.amount)} 元</span>
-                        <span className="w-9 shrink-0 text-right text-muted-foreground tabular-nums">
+                        <span className="text-muted-foreground w-9 shrink-0 text-right tabular-nums">
                           {(item.ratio * 100).toFixed(0)}%
                         </span>
                       </div>
@@ -996,17 +996,17 @@ export const Component: FC = () => {
               <div className="flex flex-col gap-1.5">
                 <p className="text-xs font-medium">转账方案</p>
                 {result.transfers.length === 0 ? (
-                  <p className="text-[0.625rem] text-muted-foreground">所有人刚好付清，不用转账</p>
+                  <p className="text-muted-foreground text-[0.625rem]">所有人刚好付清，不用转账</p>
                 ) : (
                   <div className="flex flex-wrap gap-1.5">
                     {result.transfers.map((item) => {
                       return (
                         <span
                           key={`${item.fromId}-${item.toId}`}
-                          className="rounded-md border border-border px-2 py-1 text-[0.625rem] tabular-nums"
+                          className="border-border rounded-md border px-2 py-1 text-[0.625rem] tabular-nums"
                         >
                           {item.fromName || "未命名"} → {item.toName || "未命名"}{" "}
-                          <span className="font-medium text-foreground">{formatMoney(item.amount)} 元</span>
+                          <span className="text-foreground font-medium">{formatMoney(item.amount)} 元</span>
                         </span>
                       );
                     })}

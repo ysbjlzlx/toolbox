@@ -1,5 +1,5 @@
 import { DiffEditor, type DiffOnMount, type Monaco } from "@monaco-editor/react";
-import { cn } from "cn";
+import { cn } from "@workspace/ui/lib/utils";
 import type { editor } from "monaco-editor";
 import { type FC, useEffect, useMemo, useRef } from "react";
 
@@ -116,7 +116,7 @@ export const Component: FC = () => {
       </div>
       <div className="min-h-0 flex-1 overflow-hidden rounded-lg border">
         <div
-          className={cn("h-full w-full bg-muted transition-opacity duration-200", ready ? "opacity-100" : "opacity-0")}
+          className={cn("bg-muted h-full w-full transition-opacity duration-200", ready ? "opacity-100" : "opacity-0")}
         >
           <DiffEditor
             language={language}

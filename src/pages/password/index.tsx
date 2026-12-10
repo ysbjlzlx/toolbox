@@ -2,8 +2,8 @@ import { Card } from "@workspace/ui/components/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@workspace/ui/components/tabs";
 import { useSearchParams } from "react-router";
 
+import { Icon } from "@/components/Icon";
 import PageContainer from "@/components/PageContainer";
-import { Icon } from "@/components/ui/Icon.tsx";
 
 import { Passphrase } from "./passphrase";
 import { Pin } from "./pin";

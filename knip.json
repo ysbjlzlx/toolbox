@@ -3,5 +3,5 @@
   "workspaces": {
     ".": {}
   },
-  "ignore": ["src/components/ui/**"]
+  "ignore": []
 }

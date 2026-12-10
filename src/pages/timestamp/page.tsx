@@ -13,9 +13,9 @@ import {
 import type { ChangeEvent } from "react";
 import { useMemo, useState } from "react";
 
+import { Icon } from "@/components/Icon";
 import InputCopyable from "@/components/InputCopyable.tsx";
 import PageContainer from "@/components/PageContainer";
-import { Icon } from "@/components/ui/Icon.tsx";
 import { isDateStr, isMillisecond, isNumber, isUnixSecond } from "@/utils/validator.ts";
 
 // 输入格式里年月日与时分秒都是完整的，参考日期不参与结果，用固定值保证解析是纯函数
@@ -83,7 +83,7 @@ export const Component = () => {
             </InputGroupAddon>
           </InputGroup>
 
-          <div className="-mx-3 divide-y divide-border">
+          <div className="divide-border -mx-3 divide-y">
             {timeList.map((timestampVO) => (
               <InputCopyable key={timestampVO.tag} {...timestampVO} />
             ))}

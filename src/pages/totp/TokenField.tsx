@@ -1,9 +1,9 @@
 import { Button } from "@workspace/ui/components/button";
+import { cn } from "@workspace/ui/lib/utils";
 import { type FC, useEffect, useState } from "react";
 import { useCopyToClipboard } from "usehooks-ts";
 
-import { Icon } from "@/components/ui/Icon";
-import { cn } from "@/lib/utils";
+import { Icon } from "@/components/Icon";
 
 interface Props {
   token: string;
@@ -55,16 +55,16 @@ export const TokenField: FC<Props> = ({ token, remaining, percent }) => {
 
       {token ? (
         <div className="flex items-center gap-2">
-          <div className="h-1 flex-1 overflow-hidden rounded-full bg-muted">
+          <div className="bg-muted h-1 flex-1 overflow-hidden rounded-full">
             <div
-              className="h-full rounded-full bg-primary transition-[width] duration-500 ease-linear"
+              className="bg-primary h-full rounded-full transition-[width] duration-500 ease-linear"
               style={{ width: `${percent}%` }}
             />
           </div>
-          <span className="w-10 text-right text-xs text-muted-foreground tabular-nums">{remaining}s</span>
+          <span className="text-muted-foreground w-10 text-right text-xs tabular-nums">{remaining}s</span>
         </div>
       ) : (
-        <p className="text-xs text-muted-foreground">填写合法的 Issuer 与 Secret 后显示验证码</p>
+        <p className="text-muted-foreground text-xs">填写合法的 Issuer 与 Secret 后显示验证码</p>
       )}
     </div>
   );

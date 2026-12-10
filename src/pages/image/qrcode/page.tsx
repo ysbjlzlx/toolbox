@@ -17,8 +17,8 @@ import { QRCodeCanvas } from "qrcode.react";
 import type { FC } from "react";
 import { useCallback, useMemo, useRef, useState } from "react";
 
+import { Icon } from "@/components/Icon";
 import PageContainer from "@/components/PageContainer";
-import { Icon } from "@/components/ui/Icon.tsx";
 
 /** 内容为空时展示的默认二维码 */
 const DEFAULT_VALUE = "toolbox.fanfou.dev";
@@ -319,7 +319,7 @@ export const Component: FC = () => {
                 <div className="rounded-lg bg-white p-2">
                   <QRCodeCanvas value={payload || DEFAULT_VALUE} size={176} level="M" />
                 </div>
-                <p className="w-full text-xs break-all text-muted-foreground" title={payload}>
+                <p className="text-muted-foreground w-full text-xs break-all" title={payload}>
                   {payload || "内容为空，当前使用默认地址"}
                 </p>
               </div>
@@ -331,7 +331,7 @@ export const Component: FC = () => {
       {activeKey === "wifi" ? (
         <div className="mx-auto mt-4 max-w-screen-lg">
           <div className="mb-2 flex items-center justify-between">
-            <span className="text-sm text-muted-foreground">卡片预览 · 导出 PNG 1200 × 760</span>
+            <span className="text-muted-foreground text-sm">卡片预览 · 导出 PNG 1200 × 760</span>
             <Button onClick={handleSaveImage} disabled={ssid.trim().length === 0}>
               <Icon name="Download" />
               保存图片

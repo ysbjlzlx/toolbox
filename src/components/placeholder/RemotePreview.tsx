@@ -4,7 +4,7 @@ import copy from "copy-to-clipboard";
 import type { FC } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { Icon } from "@/components/ui/Icon.tsx";
+import { Icon } from "@/components/Icon";
 
 import PreviewStage from "./PreviewStage.tsx";
 
@@ -48,7 +48,7 @@ const RemotePreview: FC<Props> = ({ url, width, height, text, note }) => {
     <div className="flex flex-col gap-3">
       <PreviewStage>
         {failed ? (
-          <span className="text-xs text-destructive">图片加载失败，该服务可能暂时不可用</span>
+          <span className="text-destructive text-xs">图片加载失败，该服务可能暂时不可用</span>
         ) : (
           <img
             src={url}
@@ -85,7 +85,7 @@ const RemotePreview: FC<Props> = ({ url, width, height, text, note }) => {
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
+      <div className="text-muted-foreground flex flex-wrap items-center justify-between gap-2 text-xs">
         <span>
           {width} × {height}
         </span>

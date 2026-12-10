@@ -1,4 +1,4 @@
-import { cn } from "cn";
+import { cn } from "@workspace/ui/lib/utils";
 import type { ComponentProps, FC } from "react";
 
 const widthMap = {

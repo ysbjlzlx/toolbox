@@ -1,4 +1,4 @@
-import { Icon } from "@/components/ui/Icon.tsx";
+import { Icon } from "@/components/Icon";
 import type { MenuNode } from "@/typing";
 
 export const menuData: MenuNode[] = [

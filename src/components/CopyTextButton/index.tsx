@@ -3,7 +3,7 @@ import type { ComponentProps, FC, ReactNode } from "react";
 import { useEffect, useState } from "react";
 import { useCopyToClipboard } from "usehooks-ts";
 
-import { Icon } from "@/components/ui/Icon";
+import { Icon } from "@/components/Icon";
 
 interface Props extends Omit<ComponentProps<typeof Button>, "children"> {
   text?: string | null;

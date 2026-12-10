@@ -3,8 +3,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@workspace/ui/componen
 import { last } from "es-toolkit";
 import { useState } from "react";
 
+import { Icon } from "@/components/Icon";
 import PageContainer from "@/components/PageContainer";
-import { Icon } from "@/components/ui/Icon.tsx";
 import useJsonTabStore from "@/stores/JsonTabStore.ts";
 
 import JsonEditor from "./JsonEditor.tsx";
@@ -49,7 +49,7 @@ export const Component = () => {
                   variant="ghost"
                   size="icon-xs"
                   aria-label={`关闭 Tab ${key}`}
-                  className="absolute right-1 text-muted-foreground hover:text-foreground"
+                  className="text-muted-foreground hover:text-foreground absolute right-1"
                   onClick={(event) => {
                     event.stopPropagation();
                     remove(key);

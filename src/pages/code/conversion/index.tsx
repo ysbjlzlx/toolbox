@@ -14,9 +14,9 @@ import * as LosslessJSON from "lossless-json";
 import { useState } from "react";
 import YAML from "yaml";
 
+import { Icon } from "@/components/Icon";
 import { CodeEditor } from "@/components/monaco-editor/CodeEditor.tsx";
 import PageContainer from "@/components/PageContainer";
-import { Icon } from "@/components/ui/Icon.tsx";
 import { format } from "@/utils/formatter.ts";
 
 const typeOptions = [

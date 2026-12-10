@@ -2,8 +2,6 @@ import { matchPath } from "react-router";
 
 import type { MenuGroup, MenuItem, MenuNode } from "@/typing";
 
-export { cn } from "cn";
-
 export const isMenuGroup = (node: MenuNode): node is MenuGroup => "children" in node;
 
 export const isActive = (pathname: string, node: MenuNode): boolean => {

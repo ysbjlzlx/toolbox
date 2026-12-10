@@ -2,7 +2,7 @@ import { Button } from "@workspace/ui/components/button";
 import type { FC } from "react";
 import { useCallback, useMemo, useState } from "react";
 
-import { Icon } from "@/components/ui/Icon.tsx";
+import { Icon } from "@/components/Icon";
 
 import type { PlaceholderConfig, PlaceholderSuffix } from "./index";
 import PreviewStage from "./PreviewStage.tsx";
@@ -113,13 +113,13 @@ const LocalImage: FC<PlaceholderConfig> = ({ width, height, suffix, bgColor, tex
       </PreviewStage>
 
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-xs text-muted-foreground">
+        <span className="text-muted-foreground text-xs">
           导出 {format} · {width} × {height}
         </span>
 
         <div className="flex items-center gap-2">
           {status ? (
-            <span className={status.tone === "ok" ? "text-xs text-emerald-600" : "text-xs text-destructive"}>
+            <span className={status.tone === "ok" ? "text-xs text-emerald-600" : "text-destructive text-xs"}>
               {status.text}
             </span>
           ) : null}

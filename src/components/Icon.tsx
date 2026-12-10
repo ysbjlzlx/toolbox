@@ -1,3 +1,4 @@
+import { cn } from "@workspace/ui/lib/utils";
 import {
   ArrowLeftRight,
   Check,
@@ -33,7 +34,6 @@ import {
   WholeWord,
   X,
 } from "lucide-react";
-import { cn } from "@/lib/utils";
 
 /** 只注册实际用到的图标，避免 `import { icons }` 把全部图标打进产物 */
 const ICON_MAP = {
@@ -83,10 +83,10 @@ export type IconProps = {
   onClick?: () => void;
 };
 
- const Icon = ({ name, className, strokeWidth = 2, onClick }: IconProps) => {
+const Icon = ({ name, className, strokeWidth = 2, onClick }: IconProps) => {
   const IconComponent = ICON_MAP[name];
 
   return <IconComponent className={cn("h-4 w-4", className)} strokeWidth={strokeWidth} onClick={onClick} />;
 };
 
- export {Icon};
+export { Icon };

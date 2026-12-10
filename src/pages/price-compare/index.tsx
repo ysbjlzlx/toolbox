@@ -22,8 +22,8 @@ import copy from "copy-to-clipboard";
 import type { FC } from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
 
+import { Icon } from "@/components/Icon";
 import PageContainer from "@/components/PageContainer";
-import { Icon } from "@/components/ui/Icon";
 import usePriceCompareStore from "@/stores/PriceCompareStore";
 import type { NormalizedPrice, PriceDimension, PriceItem, PriceUnit } from "@/utils/price-compare.ts";
 import {
@@ -64,7 +64,7 @@ const ItemRow: FC<{
   const hasContent = Boolean(item.name || item.price || item.quantity);
 
   return (
-    <div className="flex flex-col gap-2 rounded-lg border border-site-line bg-site-surface p-2.5 md:flex-row md:items-center md:gap-3">
+    <div className="border-site-line bg-site-surface flex flex-col gap-2 rounded-lg border p-2.5 md:flex-row md:items-center md:gap-3">
       {/* 左侧：规格，商品名 + 到手总量 + 单位 */}
       <div className="flex min-w-0 flex-1 items-center gap-1.5 md:gap-2">
         <Input
@@ -128,7 +128,7 @@ const ItemRow: FC<{
             元
           </InputGroupAddon>
         </InputGroup>
-        <span className="hidden w-28 shrink-0 text-right text-xs text-muted-foreground tabular-nums md:block">
+        <span className="text-muted-foreground hidden w-28 shrink-0 text-right text-xs tabular-nums md:block">
           {normalized ? `${formatUnitPrice(normalized.unitPrice)} 元/${unitLabel.unitLabel}` : "—"}
         </span>
         <div className="ml-auto flex shrink-0 items-center gap-1 md:ml-0">
@@ -177,10 +177,10 @@ const DimensionResult: FC<{ dimension: PriceDimension; rows: NormalizedPrice[] }
   return (
     <div className="flex flex-col gap-2">
       <div className="flex items-baseline justify-between">
-        <p className="font-mono text-[0.6875rem] tracking-[0.08em] text-site-muted">{meta.label}</p>
-        <p className="text-[0.625rem] text-site-faint">元 / {meta.unitLabel}</p>
+        <p className="text-site-muted font-mono text-[0.6875rem] tracking-[0.08em]">{meta.label}</p>
+        <p className="text-site-faint text-[0.625rem]">元 / {meta.unitLabel}</p>
       </div>
-      <div className="divide-y divide-site-rule border-t border-site-rule">
+      <div className="divide-site-rule border-site-rule divide-y border-t">
         {rows.map((row, index) => {
           const diff = best.unitPrice > 0 ? (row.unitPrice / best.unitPrice - 1) * 100 : 0;
           const isBest = index === 0;
@@ -195,19 +195,19 @@ const DimensionResult: FC<{ dimension: PriceDimension; rows: NormalizedPrice[] }
             >
               <span className="flex min-w-0 flex-col gap-0.5">
                 <span className="flex min-w-0 items-center gap-2">
-                  <span className="font-mono text-[0.625rem] text-site-faint tabular-nums">
+                  <span className="text-site-faint font-mono text-[0.625rem] tabular-nums">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <span className="truncate">{row.name || `未命名商品 ${index + 1}`}</span>
                   {isBest ? (
-                    <span className="shrink-0 rounded-full bg-site-ink px-2 py-0.5 text-[0.625rem] text-site-canvas">
+                    <span className="bg-site-ink text-site-canvas shrink-0 rounded-full px-2 py-0.5 text-[0.625rem]">
                       {bestLabel}
                     </span>
                   ) : (
-                    !isTie && <span className="shrink-0 text-[0.625rem] text-site-muted">贵 {Math.round(diff)}%</span>
+                    !isTie && <span className="text-site-muted shrink-0 text-[0.625rem]">贵 {Math.round(diff)}%</span>
                   )}
                 </span>
-                <span className="pl-6 text-[0.625rem] text-site-muted tabular-nums">
+                <span className="text-site-muted pl-6 text-[0.625rem] tabular-nums">
                   {row.spec} · {formatTotalPrice(row.totalPrice)} 元
                 </span>
               </span>
@@ -296,8 +296,8 @@ export const Component: FC = () => {
       <section className="flex flex-col gap-4 py-2 md:py-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-col gap-0.5">
-            <h2 className="text-base font-normal tracking-tight text-site-ink">商品规格</h2>
-            <p className="text-xs text-site-muted">填实付总价与到手总量，第二件半价、买一送一都折算进这两个数</p>
+            <h2 className="text-site-ink text-base font-normal tracking-tight">商品规格</h2>
+            <p className="text-site-muted text-xs">填实付总价与到手总量，第二件半价、买一送一都折算进这两个数</p>
           </div>
           <div className="flex items-center gap-2">
             <Button variant="outline" className="rounded-full" onClick={reset}>
@@ -306,7 +306,7 @@ export const Component: FC = () => {
             <Button variant="outline" className="rounded-full" onClick={handleOpenSave}>
               {editingId ? "保存修改" : "保存这组"}
             </Button>
-            <Button className="rounded-full bg-site-ink text-site-canvas hover:bg-site-ink/85" onClick={addItem}>
+            <Button className="bg-site-ink text-site-canvas hover:bg-site-ink/85 rounded-full" onClick={addItem}>
               <Icon name="Plus" />
               添加商品
             </Button>
@@ -361,7 +361,7 @@ export const Component: FC = () => {
         </Dialog>
 
         {/* 输入区是页面唯一「重」的视觉：下沉灰底面板，里面才是白色行 */}
-        <div className="flex flex-col gap-2 rounded-2xl bg-site-sunken p-2.5 md:p-3">
+        <div className="bg-site-sunken flex flex-col gap-2 rounded-2xl p-2.5 md:p-3">
           {items.map((item) => (
             <ItemRow
               key={item.id}
@@ -374,15 +374,15 @@ export const Component: FC = () => {
         </div>
       </section>
 
-      <section className="flex flex-col gap-4 border-t border-site-rule py-6">
+      <section className="border-site-rule flex flex-col gap-4 border-t py-6">
         {groups.length === 0 ? (
-          <p className="py-8 text-center text-sm text-site-muted">
+          <p className="text-site-muted py-8 text-center text-sm">
             填好上面每行的总价和数量后，这里会按重量、体积、件数分组给出排名
           </p>
         ) : (
           <>
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-normal tracking-tight text-site-ink">排名结果</h2>
+              <h2 className="text-site-ink text-base font-normal tracking-tight">排名结果</h2>
               <Button variant="outline" size="sm" className="rounded-full" onClick={handleCopy}>
                 <Icon name="Copy" />
                 {copied ? "已复制" : "复制结果"}
@@ -391,7 +391,7 @@ export const Component: FC = () => {
             {groups.map((group) => (
               <DimensionResult key={group.dimension} dimension={group.dimension} rows={group.rows} />
             ))}
-            <p className="text-[0.6875rem] text-site-muted">
+            <p className="text-site-muted text-[0.6875rem]">
               重量、体积、件数三类单位不可混比，因此分组排名；单价的百分比是相对本组最划算的一项
             </p>
           </>
@@ -399,32 +399,32 @@ export const Component: FC = () => {
       </section>
 
       {historyRows.length > 0 && (
-        <section className="flex flex-col gap-3 border-t border-site-rule py-6">
+        <section className="border-site-rule flex flex-col gap-3 border-t py-6">
           <div className="flex items-center justify-between">
-            <h2 className="text-base font-normal tracking-tight text-site-ink">比价历史</h2>
+            <h2 className="text-site-ink text-base font-normal tracking-tight">比价历史</h2>
             <Button variant="ghost" size="sm" className="rounded-full" onClick={clearHistory}>
               <Icon name="Trash2" />
               清空历史
             </Button>
           </div>
 
-          <div className="divide-y divide-site-rule border-t border-site-rule">
+          <div className="divide-site-rule border-site-rule divide-y border-t">
             {historyRows.map(({ entry, summary }) => {
               return (
                 <div key={entry.id} className="flex items-center justify-between gap-3 py-2.5">
                   <div className="flex min-w-0 flex-col gap-0.5">
                     <span className="flex min-w-0 items-baseline gap-2">
-                      <span className="truncate text-xs text-site-ink">{entry.title}</span>
+                      <span className="text-site-ink truncate text-xs">{entry.title}</span>
                       {entry.id === editingId && (
-                        <span className="shrink-0 rounded-full border border-site-line px-2 py-0.5 text-[0.625rem] text-site-muted">
+                        <span className="border-site-line text-site-muted shrink-0 rounded-full border px-2 py-0.5 text-[0.625rem]">
                           编辑中
                         </span>
                       )}
-                      <span className="shrink-0 font-mono text-[0.625rem] text-site-faint tabular-nums">
+                      <span className="text-site-faint shrink-0 font-mono text-[0.625rem] tabular-nums">
                         {formatTime(entry.createdAt)} · {entry.items.length} 个规格
                       </span>
                     </span>
-                    <span className="truncate text-[0.625rem] text-site-muted">{summary}</span>
+                    <span className="text-site-muted truncate text-[0.625rem]">{summary}</span>
                   </div>
                   <div className="flex shrink-0 items-center gap-1">
                     <Button variant="outline" size="sm" className="rounded-full" onClick={() => load(entry.id)}>
