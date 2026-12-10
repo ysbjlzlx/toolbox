@@ -30,12 +30,14 @@ React 19 + Vite 8（rolldown） + Tailwind 4（`@tailwindcss/vite`） + shadcn�
 - `src/components/`：跨页公共组件；`src/components/ui/`：shadcn 生成物。
 - `src/stores/`：zustand（JSON 编辑器 / Diff / Formatter / Tab 状态）。
 - `src/lib`、`src/utils`、`src/hooks`：纯逻辑与工具。
+- `packages/rich-text-editor`（`@workspace/rich-text-editor`）：tiptap 富文本编辑器内核 + 控件库，`/editorcn` 使用，`exports` 直出 TS 源码与 `./style.css`；包内自带 `ui/`，不依赖 app 的 `@/components/ui`。
+- `packages/tiptap-editor`（`@workspace/tiptap-editor`）：自带工具栏与轻量 UI 的完整编辑器，`/tiptap` 使用。
 
 页面组件统一 `export const Component: FC = () => ...`（`src/pages/page.tsx` 首页是 default 导出，属例外）。
 
 ## 硬规则
 
-1. **`src/components/ui/**` 和 `src/components/editor/**` 不手改。** 它们是 `shadcn` / registry 生成物，同时被 oxfmt、oxlint、knip 忽略。要调外观只能改调用处 props、`src/globals.css` 的 CSS 变量，或在外面包一层组件。需要新版组件时用 `shadcn` CLI 重新拉取。
+1. **`src/components/ui/**` 不手改。** 它是 `shadcn` 生成物，同时被 oxfmt、oxlint、knip 忽略。要调外观只能改调用处 props、`src/globals.css` 的 CSS 变量，或在外面包一层组件。需要新版组件时用 `shadcn` CLI 重新拉取。`packages/*` 里的源码是项目自有代码，正常参与 lint / 格式化。
 2. `ui/` 内部 `import { cn } from "cn"` 来自 npm 包 `cn`，不是 `@/lib/utils`。不要"顺手修正"这个导入。
 3. **每个页面最外层必须是 `PageContainer`**（`src/components/PageContainer.tsx`），并按内容选 `size`：`narrow`（max-w-3xl，短表单）/ `default`（max-w-5xl）/ `wide`（max-w-7xl，编辑器与表格）/ `full`。默认高度随内容、短页面由 `min-h-full` 撑满可视区，超出由 layout 的滚动容器承担；**需要锁定为视口高度的页面（编辑器类）必须传 `fill`**，否则内部 `flex-1` 与 `h-full` 会塌缩。
 4. 例外：`/`（首页 `src/pages/page.tsx`）和 `/playground` 不在 `NextLayout` 内，不用 `PageContainer`。不要"统一"它们。
@@ -43,7 +45,7 @@ React 19 + Vite 8（rolldown） + Tailwind 4（`@tailwindcss/vite`） + shadcn�
 
 ## 格式化与检查
 
-工具链是 `oxlint`（诊断）+ `oxfmt`（格式化），配置在 `.oxlintrc.json` / `.oxfmtrc.json`，两者都忽略 `src/components/ui/**` 与 `src/components/editor/**`。
+工具链是 `oxlint`（诊断）+ `oxfmt`（格式化），配置在 `.oxlintrc.json` / `.oxfmtrc.json`，两者都只忽略 `src/components/ui/**`（oxfmt 另忽略 `public` / `dist` / `vendor` 等产物目录）。
 
 - `oxfmt` 语义等同 Prettier（`semi: true`、`trailingComma: "all"`、`printWidth: 120`），并开启了 `sortImports` 与 `sortTailwindcss`（`stylesheet: src/globals.css`，函数名单 `cn` / `clsx` / `cva`）。**类名顺序由 oxfmt 负责，不要手动重排，也不要新增同类排序规则。**
 - `sortPackageJson` 开启，`package.json` 的键顺序由 oxfmt 维护；**不要手动调整键顺序**，改动后跑 `pnpm exec oxfmt --write package.json`。
@@ -63,9 +65,17 @@ React 19 + Vite 8（rolldown） + Tailwind 4（`@tailwindcss/vite`） + shadcn�
 | -------------------------------- | ---------------------------------------------------------------------------------------------- |
 | Monaco（`@monaco-editor/react`） | `code/formatter`、`code/conversion`、`code/diff`、`json/excel`，统一走 `CodeEditor` 封装       |
 | `vanilla-jsoneditor`             | `json/json-editor`                                                                             |
+| `@workspace/rich-text-editor`    | `editorcn`（编辑器内核 + 控件库）                                                              |
+| `@workspace/tiptap-editor`       | `tiptap`（自带工具栏的完整编辑器）                                                             |
 | CodeMirror                       | 仅作为 `vanilla-jsoneditor`、`@mdxeditor/editor`、`@milkdown/crepe` 的内部依赖，项目不直接引用 |
 
 改编辑器相关代码前先确认页面归属，不要把某一套编辑器的用法套到另一页上。
+
+两个 `@workspace/*` 编辑器包从 `src/` 抽出，包内自带 `ui/` 与 `cn`，**不要**在包里 import `@/` 别名；Tailwind 类名靠 `src/globals.css` 的 `@source "../packages/..."` 纳入扫描，新增包要补一行。
+
+富文本编辑器优先用 `@workspace/rich-text-editor` 的 `RichTextEditorPreset`（自带工具栏、扩展组合与字数统计），**消费方页面不要直接依赖 `@tiptap/*`**——根 `package.json` 已经没有任何 `@tiptap/*`，需要新扩展就加到包内的 `createRichTextEditorExtensions`，或用 `extensions` 属性从包外追加。
+
+`packages/rich-text-editor` 自带 `components.json`（`base-mira`）与一套 shadcn 组件（`src/ui/`，`cn` 来自 npm 包 `cn`），要补组件就在包目录里跑 `pnpm dlx shadcn@latest add <name> -y -o`。**生成物里的 `@/ui/...` 别名必须改成相对路径 `./...`**，因为 `@/*` 在 app 的 tsconfig 里指向 `src/`，包内的 `@/` 解析不到。
 
 Monaco 由 `src/lib/monaco.ts` 统一注册：本地打包、worker 走 `new Worker(new URL(...), import.meta.url)`，页面只用加一行 `import "@/lib/monaco";`。代码面板统一用 `src/components/monaco-editor/CodeEditor.tsx`（浅色主题、关 minimap），不要再直接 new `Editor`。monaco 0.58 的语言服务挂在顶层命名空间（`monaco.json.jsonDefaults`、`monaco.html.registerHTMLLanguageService`），`monaco.languages.json` 这类 0.55 老写法已不存在。Groovy 没有 Monaco 语法定义，`code/formatter` 里退化为纯文本高亮，格式化仍走 groovy-beautify。
 

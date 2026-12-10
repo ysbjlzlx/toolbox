@@ -19,5 +19,5 @@
     "browser": true,
     "es2024": true
   },
-  "ignorePatterns": ["dist/**", "public/**", "src/components/ui/**", "src/components/editor/**"]
+  "ignorePatterns": ["dist/**", "public/**", "src/components/ui/**"]
 }

@@ -4,6 +4,10 @@
 
 @plugin "@tailwindcss/typography";
 
+/* 工作区包内的组件类名需要显式纳入扫描，否则 Tailwind 4 会跳过 node_modules 中的源码 */
+@source "../packages/rich-text-editor/src";
+@source "../packages/tiptap-editor/src";
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {

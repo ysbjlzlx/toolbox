@@ -17,5 +17,5 @@
     "functions": ["cn", "clsx", "cva"]
   },
   "sortPackageJson": true,
-  "ignorePatterns": ["src/components/ui", "src/components/editor", "public", "dist", "vendor"]
+  "ignorePatterns": ["src/components/ui", "public", "dist", "vendor"]
 }
