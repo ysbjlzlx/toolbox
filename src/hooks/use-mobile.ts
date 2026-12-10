@@ -11,7 +11,6 @@ export function useIsMobile() {
       setIsMobile(window.innerWidth < MOBILE_BREAKPOINT);
     };
     mql.addEventListener("change", onChange);
-    // oxlint-disable-next-line react/set-state-in-effect -- 先订阅 change，再补一次首帧值，属于官方示例写法
     setIsMobile(window.innerWidth < MOBILE_BREAKPOINT);
     return () => mql.removeEventListener("change", onChange);
   }, []);
