@@ -43,6 +43,12 @@ React 19 + Vite 8（rolldown） + Tailwind 4（`@tailwindcss/vite`） + shadcn�
 4. 例外：`/`（首页 `src/pages/page.tsx`）和 `/playground` 不在 `NextLayout` 内，不用 `PageContainer`。不要"统一"它们。
 5. 编辑器类页面统一用「`PageContainer` + `rounded-lg border` 面板」结构，不要自己加 `padding`/`height` 计算。
 
+## 视觉与排版规范
+
+涉及界面风格、排版、配色、信息密度的取舍，参考根目录 `design.md` / `design.dark.md`（Vercel 品牌设计指南 v2.3.0，两份正文一致，仅来源地址不同；文末记录了原始 URL 与检查更新命令）。
+
+**只取原则，不取品牌**：采纳它的信息层级与画布判断、网格与留白、克制的用色、溢出处理（`min-width: 0`、表格/代码块局部滚动）、WCAG AA 与焦点可见。**不要**引入 Geist 字体（项目标题用 Inter）、Vercel logotype 或 `--vbg-*` 品牌 token；颜色与圆角继续走 `src/globals.css` 里既有的 shadcn CSS 变量，整体风格保持黑白极简、细线导轨、胶囊按钮。两份文档的规则与项目既有风格冲突时，以项目风格为准。
+
 ## 格式化与检查
 
 工具链是 `oxlint`（诊断）+ `oxfmt`（格式化），配置在 `.oxlintrc.json` / `.oxfmtrc.json`，两者都只忽略 `src/components/ui/**`（oxfmt 另忽略 `public` / `dist` / `vendor` 等产物目录）。
