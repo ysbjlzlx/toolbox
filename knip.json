@@ -3,5 +3,6 @@
   "workspaces": {
     ".": {}
   },
-  "ignore": []
+  "ignore": ["packages/rich-text-editor/src/components/editor/**"],
+  "ignoreDependencies": []
 }
