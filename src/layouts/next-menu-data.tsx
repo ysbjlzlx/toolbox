@@ -3,12 +3,21 @@ import type { MenuNode } from "@/typing";
 
 export const menuData: MenuNode[] = [
   {
+    name: "JSON 编辑器",
+    tips: "多标签编辑，实时语法校验",
+    path: "/json",
+    icon: <Icon name="FileBraces" />,
+  },
+  {
+    name: "Diff",
+    tips: "左右对比两段代码，可自动识别语言",
+    path: "/diff",
+    icon: <Icon name="FileDiff" />,
+  },
+  {
     name: "JSON",
     icon: <Icon name="FileBraces" />,
-    children: [
-      { name: "JSON 编辑器", tips: "多标签编辑，实时语法校验", path: "/json/json-editor" },
-      { name: "JSON ⇄ Excel", tips: "JSON 与 Excel 表格双向转换", path: "/json/excel" },
-    ],
+    children: [{ name: "JSON ⇄ Excel", tips: "JSON 与 Excel 表格双向转换", path: "/json/excel" }],
   },
   {
     name: "Code",
@@ -20,7 +29,6 @@ export const menuData: MenuNode[] = [
         tips: "格式化 JSON / YAML / XML / CSS / HTML / Markdown，可自动识别",
         path: "/code/formatter",
       },
-      { name: "Diff", tips: "左右对比两段代码，可自动识别语言", path: "/code/diff" },
     ],
   },
   {

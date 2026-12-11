@@ -8,6 +8,7 @@ import {
   Copy,
   Download,
   FileBraces,
+  FileDiff,
   FilePen,
   Highlighter,
   Image,
@@ -64,8 +65,9 @@ const ICON_MAP = {
   Upload,
   WholeWord,
   X,
-  // 菜单：JSON / 文本编辑器 / 换算 / 交换
+  // 菜单：JSON / Diff / 文本编辑器 / 换算 / 交换
   FileBraces,
+  FileDiff,
   FilePen,
   Repeat,
   ArrowLeftRight,
