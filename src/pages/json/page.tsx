@@ -1,18 +1,16 @@
 import { Button } from "@workspace/ui/components/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@workspace/ui/components/tabs";
 import { last } from "es-toolkit";
-import { useState } from "react";
 
 import { Icon } from "@/components/Icon";
 import PageContainer from "@/components/PageContainer";
 import useJsonTabStore from "@/stores/JsonTabStore.ts";
 
 import JsonEditor from "./JsonEditor.tsx";
+import { clearJsonEditorState } from "./storage.ts";
 
 export const Component = () => {
   const { jsonTabs, activeKey, addJsonTab, removeJsonTab, setActiveKey } = useJsonTabStore();
-  // 用于强制刷新：删除当前激活的标签后需要重置选中项
-  const [, setTick] = useState<number>(0);
 
   const add = () => {
     const maxKey = jsonTabs.length > 0 ? Math.max(...jsonTabs.map(Number)) : 0;
@@ -24,15 +22,17 @@ export const Component = () => {
   const remove = (targetKey: string) => {
     const remaining = jsonTabs.filter((key) => key !== targetKey);
     removeJsonTab(targetKey);
-    localStorage.removeItem(`json-${targetKey}`);
+    clearJsonEditorState(targetKey);
 
+    // 至少保留一个标签，且删掉当前标签时切到最后一个
     if (remaining.length === 0) {
       addJsonTab("0");
       setActiveKey("0");
-    } else if (targetKey === activeKey) {
+      return;
+    }
+    if (targetKey === activeKey) {
       setActiveKey(last(remaining) ?? "0");
     }
-    setTick((value) => value + 1);
   };
 
   return (
@@ -67,7 +67,7 @@ export const Component = () => {
 
         {jsonTabs.map((key) => (
           <TabsContent key={key} value={key} className="min-h-0 flex-1 overflow-hidden rounded-lg">
-            <JsonEditor idx={key} />
+            <JsonEditor tabKey={key} />
           </TabsContent>
         ))}
       </Tabs>
