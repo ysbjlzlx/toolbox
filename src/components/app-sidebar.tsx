@@ -1,12 +1,14 @@
 import {
   Sidebar,
   SidebarContent,
+  SidebarFooter,
   SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarRail,
 } from "@workspace/ui/components/sidebar";
+import { GitBranch, MessageCircle } from "lucide-react";
 import type * as React from "react";
 import { Link } from "react-router";
 
@@ -14,20 +16,25 @@ import { menuData } from "@/layouts/next-menu-data";
 
 import { NavMain } from "./nav-main";
 
+/** 底部次级入口：项目仓库与反馈 */
+const secondaryItems = [
+  { name: "GitHub", href: "https://github.com/ysbjlzlx/toolbox", icon: <GitBranch /> },
+  { name: "反馈", href: "https://github.com/ysbjlzlx/toolbox/issues", icon: <MessageCircle /> },
+];
+
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   return (
     <Sidebar {...props}>
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton size="lg">
+            <SidebarMenuButton size="lg" render={<Link to="/json" />}>
               <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
                 <img src="/logo.png" alt="logo" className="bg-white" />
               </div>
               <div className="grid flex-1 text-left text-sm leading-tight">
-                <Link to="/json">
-                  <span className="truncate font-medium">Toobox</span>
-                </Link>
+                <span className="truncate font-medium">Toolbox</span>
+                <span className="truncate text-xs">本地工具集</span>
               </div>
             </SidebarMenuButton>
           </SidebarMenuItem>
@@ -36,6 +43,21 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       <SidebarContent>
         <NavMain menuData={menuData} />
       </SidebarContent>
+      <SidebarFooter>
+        <SidebarMenu>
+          {secondaryItems.map((item) => (
+            <SidebarMenuItem key={item.name}>
+              <SidebarMenuButton
+                size="sm"
+                render={<a href={item.href} aria-label={item.name} target="_blank" rel="noreferrer" />}
+              >
+                {item.icon}
+                <span>{item.name}</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          ))}
+        </SidebarMenu>
+      </SidebarFooter>
       <SidebarRail />
     </Sidebar>
   );

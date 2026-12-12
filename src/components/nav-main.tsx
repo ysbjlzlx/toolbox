@@ -1,6 +1,7 @@
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@workspace/ui/components/collapsible";
 import {
   SidebarGroup,
+  SidebarGroupLabel,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
@@ -117,6 +118,7 @@ export function NavMain({ menuData }: { menuData: MenuNode[] }) {
 
   return (
     <SidebarGroup>
+      <SidebarGroupLabel>工具</SidebarGroupLabel>
       <SidebarMenu>
         {menuData.map((node) =>
           isMenuGroup(node) ? (

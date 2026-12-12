@@ -31,3 +31,22 @@ export const findMenuItem = (pathname: string, menuData: MenuNode[]): MenuItem |
 
   return null;
 };
+
+/** 找出当前路由的面包屑链路：顶层项直接返回 [item]，分组下的子项返回 [group, item] */
+export const findMenuPath = (pathname: string, menuData: MenuNode[]): MenuNode[] => {
+  for (const node of menuData) {
+    if (isMenuGroup(node)) {
+      const child = node.children.find((item) => isActive(pathname, item));
+      if (child) {
+        return [node, child];
+      }
+      continue;
+    }
+
+    if (isActive(pathname, node)) {
+      return [node];
+    }
+  }
+
+  return [];
+};
