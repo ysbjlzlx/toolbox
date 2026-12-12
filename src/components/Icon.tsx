@@ -7,6 +7,8 @@ import {
   CodeXml,
   Copy,
   Download,
+  Eye,
+  EyeOff,
   FileBraces,
   FileDiff,
   FilePen,
@@ -74,6 +76,9 @@ const ICON_MAP = {
   // 页面：TOTP
   Plus,
   Trash2,
+  // 页面：QRCode
+  Eye,
+  EyeOff,
 } as const;
 
 export type IconName = keyof typeof ICON_MAP;
