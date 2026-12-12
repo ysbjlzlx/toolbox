@@ -21,7 +21,7 @@
     "@dnd-kit/modifiers": "9.0.0",
     "@dnd-kit/sortable": "10.0.0",
     "@dnd-kit/utilities": "3.2.2",
-    "@mdxeditor/editor": "4.5.0",
+    "@mdxeditor/editor": "4.6.2",
     "@milkdown/crepe": "7.23.1",
     "@milkdown/kit": "7.23.1",
     "@monaco-editor/react": "4.7.0",
