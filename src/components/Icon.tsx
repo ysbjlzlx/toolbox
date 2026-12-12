@@ -13,6 +13,7 @@ import {
   FileDiff,
   FilePen,
   Highlighter,
+  History,
   Image,
   Italic,
   LetterB,
@@ -35,6 +36,7 @@ import {
   Underline,
   Upload,
   WholeWord,
+  Wifi,
   X,
 } from "lucide-react";
 
@@ -79,6 +81,8 @@ const ICON_MAP = {
   // 页面：QRCode
   Eye,
   EyeOff,
+  History,
+  Wifi,
 } as const;
 
 export type IconName = keyof typeof ICON_MAP;

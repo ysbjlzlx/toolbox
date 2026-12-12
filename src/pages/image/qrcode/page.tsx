@@ -19,7 +19,7 @@ import { QRCodeCanvas } from "qrcode.react";
 import type { FC } from "react";
 import { useCallback, useMemo, useRef, useState } from "react";
 
-import { Icon } from "@/components/Icon";
+import { Icon, type IconName } from "@/components/Icon";
 import PageContainer from "@/components/PageContainer";
 
 /** 内容为空时展示的默认二维码 */
@@ -52,6 +52,96 @@ const TAB_KEYS = new Set<string>(["text", "url", "wifi"]);
 const STORAGE_PREFIX = "qrcode:";
 
 const isQrcodeTab = (value: unknown): value is QrcodeTab => typeof value === "string" && TAB_KEYS.has(value);
+
+/** 三个 tab 共用一份历史，点一条就切到对应 tab 并回填 */
+const HISTORY_LIMIT = 12;
+
+type WifiHistoryValue = {
+  ssid: string;
+  password: string;
+  encryption: WifiEncryption;
+  hidden: boolean;
+};
+
+type HistoryEntry =
+  | { id: string; kind: "text"; value: string; at: number }
+  | { id: string; kind: "url"; value: string; at: number }
+  | { id: string; kind: "wifi"; value: WifiHistoryValue; at: number };
+
+const wifiSignature = (value: WifiHistoryValue) =>
+  `${value.ssid}|${value.encryption}|${value.password}|${value.hidden}`;
+
+/** 同一份内容只留一条，重复使用就提到最前 */
+const historyKey = (entry: HistoryEntry) =>
+  entry.kind === "wifi" ? `wifi:${wifiSignature(entry.value)}` : `${entry.kind}:${entry.value}`;
+
+const pushHistory = (list: HistoryEntry[], entry: HistoryEntry) =>
+  [entry, ...list.filter((item) => historyKey(item) !== historyKey(entry))].slice(0, HISTORY_LIMIT);
+
+const isWifiHistoryValue = (value: unknown): value is WifiHistoryValue => {
+  if (typeof value !== "object" || value === null) {
+    return false;
+  }
+
+  const wifi = value as WifiHistoryValue;
+
+  return (
+    typeof wifi.ssid === "string" &&
+    typeof wifi.password === "string" &&
+    typeof wifi.hidden === "boolean" &&
+    encryptionOptions.some((option) => option.value === wifi.encryption)
+  );
+};
+
+const isHistoryEntry = (value: unknown): value is HistoryEntry => {
+  if (typeof value !== "object" || value === null) {
+    return false;
+  }
+
+  const entry = value as HistoryEntry;
+
+  if (typeof entry.id !== "string" || typeof entry.at !== "number") {
+    return false;
+  }
+
+  if (entry.kind === "wifi") {
+    return isWifiHistoryValue(entry.value);
+  }
+
+  return (entry.kind === "text" || entry.kind === "url") && typeof entry.value === "string";
+};
+
+const isHistoryList = (value: unknown): value is HistoryEntry[] =>
+  Array.isArray(value) && value.every((item) => isHistoryEntry(item));
+
+const KIND_LABEL: Record<QrcodeTab, string> = { text: "文本", url: "网址", wifi: "Wi-Fi" };
+
+const KIND_ICON: Record<QrcodeTab, IconName> = { text: "Pilcrow", url: "Link", wifi: "Wifi" };
+
+const historyTitle = (entry: HistoryEntry) => (entry.kind === "wifi" ? entry.value.ssid : entry.value);
+
+const historyMeta = (entry: HistoryEntry) => {
+  if (entry.kind !== "wifi") {
+    return KIND_LABEL[entry.kind];
+  }
+
+  const { encryption, password } = entry.value;
+
+  if (encryption === "nopass") {
+    return "Wi-Fi · 无需密码";
+  }
+
+  // 列表里只露长度，明文要回填后点眼睛再看
+  return `Wi-Fi · 密码 ${password ? "•".repeat(Math.min(password.length, 12)) : "未填写"}`;
+};
+
+const pad2 = (value: number) => String(value).padStart(2, "0");
+
+const formatHistoryTime = (at: number) => {
+  const date = new Date(at);
+
+  return `${pad2(date.getMonth() + 1)}-${pad2(date.getDate())} ${pad2(date.getHours())}:${pad2(date.getMinutes())}`;
+};
 
 const encryptionOptions: { value: WifiEncryption; label: string }[] = [
   { value: "WPA", label: "WPA / WPA2 / WPA3" },
@@ -255,6 +345,75 @@ const saveCardImage = ({
   }, "image/png");
 };
 
+const HistoryPanel: FC<{
+  entries: HistoryEntry[];
+  onPick: (entry: HistoryEntry) => void;
+  onRemove: (entry: HistoryEntry) => void;
+  onClear: () => void;
+}> = ({ entries, onPick, onRemove, onClear }) => (
+  <section className="mt-4 overflow-hidden rounded-xl border bg-card">
+    <header className="flex items-center justify-between gap-3 border-b px-4 py-2">
+      <div className="flex items-center gap-2">
+        <Icon name="History" className="h-4 w-4 text-muted-foreground" />
+        <h2 className="text-sm font-medium">历史记录</h2>
+        <span className="text-xs text-muted-foreground">{entries.length > 0 ? entries.length : "空"}</span>
+      </div>
+      {entries.length > 0 ? (
+        <Button variant="ghost" size="sm" onClick={onClear}>
+          <Icon name="Trash2" className="h-3.5 w-3.5" />
+          清空
+        </Button>
+      ) : null}
+    </header>
+
+    {entries.length === 0 ? (
+      <p className="px-4 py-10 text-center text-xs text-muted-foreground">
+        还没有记录，输入内容后离开输入框会自动存一条
+      </p>
+    ) : (
+      <ul className="grid gap-1 p-2 sm:grid-cols-2">
+        {entries.map((entry) => (
+          <li
+            key={entry.id}
+            className="group flex items-center rounded-lg pr-1 transition-colors focus-within:bg-muted hover:bg-muted"
+          >
+            <button
+              type="button"
+              title={`${historyTitle(entry)} · ${historyMeta(entry)}`}
+              onClick={() => {
+                onPick(entry);
+              }}
+              className="flex min-w-0 flex-1 items-center gap-2.5 px-2 py-1.5 text-left"
+            >
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border bg-background text-muted-foreground">
+                <Icon name={KIND_ICON[entry.kind]} className="h-3.5 w-3.5" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-sm">{historyTitle(entry)}</span>
+                <span className="block truncate text-xs text-muted-foreground">{historyMeta(entry)}</span>
+              </span>
+              <span className="shrink-0 text-[11px] text-muted-foreground tabular-nums">
+                {formatHistoryTime(entry.at)}
+              </span>
+            </button>
+            <button
+              type="button"
+              aria-label="删除这条记录"
+              title="删除这条记录"
+              onClick={() => {
+                onRemove(entry);
+              }}
+              className="shrink-0 rounded-md p-1.5 text-muted-foreground opacity-0 transition group-hover:opacity-100 hover:bg-background hover:text-foreground focus-visible:opacity-100"
+            >
+              <Icon name="X" className="h-3.5 w-3.5" />
+            </button>
+          </li>
+        ))}
+      </ul>
+    )}
+  </section>
+);
+
 export const Component: FC = () => {
   // 全部落到 localStorage：刷新后回到上次的 tab，且录入内容不丢
   const [storedTabKey, setStoredTabKey] = useLocalStorageState<string>(`${STORAGE_PREFIX}tab`, {
@@ -272,6 +431,13 @@ export const Component: FC = () => {
   const [hidden, setHidden] = useLocalStorageState<boolean>(`${STORAGE_PREFIX}hidden`, {
     defaultValue: false,
   });
+
+  const [history, setHistory] = useLocalStorageState<unknown>(`${STORAGE_PREFIX}history`, {
+    defaultValue: [],
+  });
+
+  // 本地数据可能被改坏，取用时统一过一遍校验
+  const historyList = useMemo(() => (isHistoryList(history) ? history : []), [history]);
 
   // 密码是否明文展示，属于临时视图状态，不落盘
   const [passwordVisible, setPasswordVisible] = useState(false);
@@ -312,6 +478,49 @@ export const Component: FC = () => {
     });
   }, [ssid, passwordText, cardHint]);
 
+  const rememberText = useCallback(() => {
+    const value = text.trim();
+
+    if (value.length > 0) {
+      setHistory(pushHistory(historyList, { id: `text:${value}`, kind: "text", value, at: Date.now() }));
+    }
+  }, [text, historyList, setHistory]);
+
+  const rememberUrl = useCallback(() => {
+    const value = url.trim();
+
+    if (value.length > 0) {
+      setHistory(pushHistory(historyList, { id: `url:${value}`, kind: "url", value, at: Date.now() }));
+    }
+  }, [url, historyList, setHistory]);
+
+  const rememberWifi = useCallback(() => {
+    const value: WifiHistoryValue = { ssid: ssid.trim(), password, encryption, hidden };
+
+    if (value.ssid.length > 0) {
+      setHistory(pushHistory(historyList, { id: `wifi:${wifiSignature(value)}`, kind: "wifi", value, at: Date.now() }));
+    }
+  }, [ssid, password, encryption, hidden, historyList, setHistory]);
+
+  // 点历史：切到对应 tab 并把参数填回去
+  const applyHistory = useCallback(
+    (entry: HistoryEntry) => {
+      if (entry.kind === "wifi") {
+        setSsid(entry.value.ssid);
+        setPassword(entry.value.password);
+        setEncryption(entry.value.encryption);
+        setHidden(entry.value.hidden);
+      } else if (entry.kind === "url") {
+        setUrl(entry.value);
+      } else {
+        setText(entry.value);
+      }
+
+      setStoredTabKey(entry.kind);
+    },
+    [setSsid, setPassword, setEncryption, setHidden, setUrl, setText, setStoredTabKey],
+  );
+
   return (
     <PageContainer>
       <Card>
@@ -322,42 +531,55 @@ export const Component: FC = () => {
               setStoredTabKey(isQrcodeTab(value) ? value : "text");
             }}
           >
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-4">
-              <div className="sm:col-span-3">
-                <TabsList className="w-full">
-                  <TabsTrigger value="text" className="flex-1">
-                    文本
-                  </TabsTrigger>
-                  <TabsTrigger value="url" className="flex-1">
-                    网址
-                  </TabsTrigger>
-                  <TabsTrigger value="wifi" className="flex-1">
-                    Wi-Fi
-                  </TabsTrigger>
-                </TabsList>
+            <TabsList className="w-full">
+              <TabsTrigger value="text" className="flex-1">
+                文本
+              </TabsTrigger>
+              <TabsTrigger value="url" className="flex-1">
+                网址
+              </TabsTrigger>
+              <TabsTrigger value="wifi" className="flex-1">
+                Wi-Fi
+              </TabsTrigger>
+            </TabsList>
 
-                <TabsContent value="text" className="pt-3">
+            <div className="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-[minmax(0,1fr)_12rem]">
+              <div className="flex min-h-44 flex-col">
+                <TabsContent value="text" className="mt-0 flex flex-none flex-col gap-2">
                   <Textarea
                     value={text}
                     onChange={(event) => {
                       setText(event.target.value);
                     }}
+                    onBlur={rememberText}
                     placeholder="输入任意文本，扫码即可看到内容"
-                    className="min-h-44"
+                    className="min-h-44 resize-none"
                   />
+                  <p className="text-xs text-muted-foreground">换行、中文、表情都可以，内容会原样写进二维码</p>
                 </TabsContent>
 
-                <TabsContent value="url" className="pt-3">
+                <TabsContent value="url" className="mt-0 flex flex-none flex-col gap-2">
                   <Input
                     value={url}
                     onChange={(event) => {
                       setUrl(event.target.value);
                     }}
+                    onBlur={rememberUrl}
                     placeholder="https://example.com"
                   />
+                  <p className="text-xs text-muted-foreground">支持 http / https、mailto、tel 等任意 URI</p>
                 </TabsContent>
 
-                <TabsContent value="wifi" className="flex flex-col gap-3 pt-3">
+                <TabsContent
+                  value="wifi"
+                  className="mt-0 flex flex-none flex-col gap-3"
+                  onBlur={(event) => {
+                    // 焦点离开整个 Wi-Fi 表单时再记录，避免填一半就进历史
+                    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+                      rememberWifi();
+                    }
+                  }}
+                >
                   <Input
                     value={ssid}
                     onChange={(event) => {
@@ -365,13 +587,13 @@ export const Component: FC = () => {
                     }}
                     placeholder="Wi-Fi 名称（SSID）"
                   />
-                  <div className="flex gap-3">
+                  <div className="flex flex-col gap-3 sm:flex-row">
                     <Select
                       items={encryptionOptions}
                       value={encryption}
                       onValueChange={(value) => setEncryption((value ?? "WPA") as WifiEncryption)}
                     >
-                      <SelectTrigger className="w-52 shrink-0" aria-label="加密方式">
+                      <SelectTrigger className="w-full shrink-0 sm:w-52" aria-label="加密方式">
                         <SelectValue placeholder="加密方式" />
                       </SelectTrigger>
                       <SelectContent>
@@ -419,14 +641,17 @@ export const Component: FC = () => {
                     />
                     <FieldLabel htmlFor="wifi-hidden">隐藏网络</FieldLabel>
                   </div>
+                  <p className="text-xs text-muted-foreground">扫码后手机会直接弹出加入网络，无需手动输入密码</p>
                 </TabsContent>
               </div>
 
-              <div className="flex flex-col items-center gap-2 sm:col-span-1">
-                <div className="rounded-lg bg-white p-2">
-                  <QRCodeCanvas value={payload || DEFAULT_VALUE} size={176} level="M" />
+              <div className="flex flex-col items-center gap-2 self-start">
+                <div className="w-full rounded-xl border bg-muted/40 p-2">
+                  <div className="flex justify-center rounded-lg bg-white p-2">
+                    <QRCodeCanvas value={payload || DEFAULT_VALUE} size={152} level="M" />
+                  </div>
                 </div>
-                <p className="w-full text-xs break-all text-muted-foreground" title={payload}>
+                <p className="line-clamp-2 w-full text-center text-xs break-all text-muted-foreground" title={payload}>
                   {payload || "内容为空，当前使用默认地址"}
                 </p>
               </div>
@@ -436,7 +661,7 @@ export const Component: FC = () => {
       </Card>
 
       {activeKey === "wifi" ? (
-        <div className="mx-auto mt-4 w-full max-w-screen-lg">
+        <div className="mt-4 w-full">
           <div className="mb-2 flex items-center justify-between gap-3">
             <span className="min-w-0 truncate text-sm text-muted-foreground">
               {`卡片预览 · 导出 PNG ${IMAGE_WIDTH} × ${IMAGE_HEIGHT} px`}
@@ -474,6 +699,17 @@ export const Component: FC = () => {
           </div>
         </div>
       ) : null}
+
+      <HistoryPanel
+        entries={historyList}
+        onPick={applyHistory}
+        onRemove={(entry) => {
+          setHistory(historyList.filter((item) => item.id !== entry.id));
+        }}
+        onClear={() => {
+          setHistory([]);
+        }}
+      />
     </PageContainer>
   );
 };
