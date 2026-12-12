@@ -23,7 +23,7 @@
     "@dnd-kit/utilities": "3.2.2",
     "@mdxeditor/editor": "4.5.0",
     "@milkdown/crepe": "7.23.1",
-    "@milkdown/kit": "7.23.1",
+    "@milkdown/kit": "7.25.0",
     "@monaco-editor/react": "4.7.0",
     "@noble/hashes": "^2.4.0",
     "@paralleldrive/cuid2": "3.3.0",
