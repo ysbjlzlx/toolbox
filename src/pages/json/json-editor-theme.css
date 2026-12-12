@@ -1,0 +1,235 @@
+/**
+ * vanilla-jsoneditor 主题适配。
+ *
+ * 官方只承诺 CSS 变量这套接口（见 README「Styling」一节与 themes/defaults.scss），
+ * 所以配色全部走变量，并作用域限定在 `.json-editor` 容器上，
+ * 不污染全局（脚本/其他页面同样会用到 --jse-* 时不受影响）。
+ * 深浅色不加载 jse-theme-dark.css，改为把变量指向站点 token，跟随 .dark 自动切换。
+ */
+.json-editor {
+  --jse-font-family: inherit;
+  --jse-font-size: 14px;
+  --jse-font-size-mono: 13px;
+  --jse-font-size-main-menu: 13px;
+
+  /* 主题色：默认是 #3883fa 的蓝色，这里换成站点中性色 */
+  --jse-theme-color: var(--muted);
+  --jse-theme-color-highlight: var(--accent);
+  --jse-menu-color: var(--foreground);
+  --jse-menu-button-size: 28px;
+
+  /* 画布与文字 */
+  --jse-background-color: var(--background);
+  --jse-text-color: var(--foreground);
+  --jse-text-readonly: var(--muted-foreground);
+  --jse-main-border: 1px solid var(--border);
+
+  /* 面板（行号槽、搜索框、状态栏） */
+  --jse-panel-background: var(--muted);
+  --jse-panel-border: 1px solid var(--border);
+  --jse-panel-color: var(--foreground);
+  --jse-panel-color-readonly: var(--muted-foreground);
+  --jse-panel-button-background-highlight: var(--accent);
+
+  /* 导航条与右键菜单 */
+  --jse-navigation-bar-background: var(--background);
+  --jse-navigation-bar-background-highlight: var(--accent);
+  --jse-navigation-bar-dropdown-color: var(--muted-foreground);
+  --jse-context-menu-background: var(--popover);
+  --jse-context-menu-background-highlight: var(--accent);
+  --jse-context-menu-color: var(--popover-foreground);
+  --jse-context-menu-color-disabled: var(--muted-foreground);
+  --jse-context-menu-separator-color: var(--border);
+  --jse-context-menu-pointer-background: var(--popover);
+  --jse-context-menu-pointer-background-highlight: var(--accent);
+  --jse-context-menu-tip-background: var(--muted);
+
+  /* 弹层 */
+  --jse-modal-background: var(--popover);
+  --jse-modal-code-background: var(--muted);
+  --jse-overlay-background: oklch(0 0 0 / 0.4);
+
+  /* 语法着色：降低饱和度，键名吃前景色，和黑白基调一致 */
+  --jse-edit-outline: 2px solid var(--ring);
+  --jse-key-color: var(--foreground);
+  --jse-value-color: var(--foreground);
+  --jse-delimiter-color: var(--muted-foreground);
+  --jse-value-color-string: oklch(0.45 0.08 155);
+  --jse-value-color-number: oklch(0.5 0.13 30);
+  --jse-value-color-boolean: oklch(0.52 0.12 70);
+  --jse-value-color-null: oklch(0.5 0.1 265);
+  --jse-value-color-url: oklch(0.45 0.08 155);
+
+  /* 提示条（是否格式化 / 语法错误） */
+  --jse-message-success-background: var(--primary);
+  --jse-message-success-color: var(--primary-foreground);
+  --jse-message-info-background: var(--primary);
+  --jse-message-info-color: var(--primary-foreground);
+  --jse-message-warning-background: var(--secondary);
+  --jse-message-warning-color: var(--secondary-foreground);
+  --jse-message-error-background: color-mix(in oklch, var(--destructive) 10%, var(--background));
+  --jse-message-error-color: var(--destructive);
+  --jse-message-action-background: color-mix(in oklch, currentColor 8%, transparent);
+  --jse-message-action-background-highlight: color-mix(in oklch, currentColor 16%, transparent);
+
+  /* 选中、悬停、表格 */
+  --jse-selection-background-color: var(--accent);
+  --jse-selection-background-inactive-color: var(--muted);
+  --jse-hover-background-color: var(--accent);
+  --jse-active-line-background-color: var(--muted);
+  --jse-table-header-background: var(--muted);
+  --jse-table-header-background-highlight: var(--accent);
+  --jse-table-row-odd-background: oklch(0 0 0 / 0.02);
+  --jse-input-background: var(--background);
+  --jse-input-border: 1px solid var(--border);
+  --jse-input-radius: calc(var(--radius) * 0.6);
+  --jse-button-background: var(--secondary);
+  --jse-button-background-highlight: var(--accent);
+  --jse-button-primary-background: var(--primary);
+  --jse-button-primary-background-highlight: var(--primary);
+  --jse-button-primary-color: var(--primary-foreground);
+  --jse-a-color: var(--primary);
+}
+
+.dark .json-editor {
+  --jse-value-color-string: oklch(0.78 0.09 155);
+  --jse-value-color-number: oklch(0.75 0.11 30);
+  --jse-value-color-boolean: oklch(0.8 0.1 80);
+  --jse-value-color-null: oklch(0.75 0.08 265);
+  --jse-value-color-url: oklch(0.78 0.09 155);
+}
+
+/**
+ * 变量覆盖不到的几何细节：圆角、留白、行号槽宽度、状态栏字号。
+ * 这些只能靠官方的 .jse-* 类名（dark theme 官方样式表也依赖同一套类名），
+ * 所以同样收在 .json-editor 作用域里，影响面限于本编辑器。
+ */
+/* 官方默认给按钮留了 5px 外边距、分组和图标按钮高度也不一致（26/28/18），
+   统一成 28px 等高 + 居中对齐，保证整条工具栏落在同一条基线上 */
+.json-editor .jse-menu {
+  align-items: center;
+  padding: 4px 6px;
+}
+
+.json-editor .jse-menu .jse-button {
+  margin: 0 1px;
+  border-radius: calc(var(--radius) * 0.6);
+}
+
+/* 模式切换是分段控件：三个按钮拼成一块，只有首尾带圆角和外边距。
+   官方默认只有 34×18，和右侧 28×28 的图标按钮不协调，这里撑到同高；
+   官方样式带 svelte 作用域类名，权重不够会被盖掉，故重复一次类名提权。 */
+.json-editor .jse-menu .jse-button.jse-group-button.jse-group-button {
+  height: 28px;
+  margin: 0;
+  border-radius: 0;
+  padding: 0 12px;
+  font-size: 12.5px;
+}
+
+.json-editor .jse-menu .jse-button.jse-group-button.jse-group-button.jse-first {
+  margin-left: 1px;
+  border-radius: calc(var(--radius) * 0.6) 0 0 calc(var(--radius) * 0.6);
+}
+
+.json-editor .jse-menu .jse-button.jse-group-button.jse-group-button.jse-last {
+  margin-right: 1px;
+  border-radius: 0 calc(var(--radius) * 0.6) calc(var(--radius) * 0.6) 0;
+}
+
+.json-editor .cm-gutters {
+  background: transparent;
+  border-right: 1px solid var(--border);
+}
+
+.json-editor .cm-gutterElement {
+  padding: 0 6px 0 4px;
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+
+.json-editor .jse-status-bar {
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px;
+}
+
+/* 提示条：从通栏色块改成内嵌 notice */
+.json-editor .jse-message {
+  align-items: center;
+  margin: 6px 8px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.json-editor .jse-message .jse-button {
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+}
+
+/* 搜索/替换面板：文本模式由 CodeMirror 提供，走 .cm-panel.cm-search */
+.json-editor .cm-panel.cm-search {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  background: var(--background);
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.json-editor .cm-panel.cm-search input:not([type="checkbox"]),
+.json-editor .cm-panel.cm-search button {
+  height: 24px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 0.6);
+  background: var(--background);
+  color: var(--foreground);
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.json-editor .cm-panel.cm-search input:not([type="checkbox"]) {
+  min-width: 140px;
+}
+
+.json-editor .cm-panel.cm-search input:not([type="checkbox"]):focus {
+  outline: 2px solid var(--ring);
+  outline-offset: 0;
+}
+
+.json-editor .cm-panel.cm-search button:hover {
+  background: var(--accent);
+}
+
+.json-editor .cm-panel.cm-search label {
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+
+.json-editor .cm-panel.cm-search [name="close"] {
+  border: 0;
+  background: transparent;
+  color: var(--muted-foreground);
+}
+
+/* 编辑区滚动条：细线导轨 */
+.json-editor ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.json-editor ::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: var(--border);
+}
+
+.json-editor ::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-foreground);
+}
+
+.json-editor ::-webkit-scrollbar-track {
+  background: transparent;
+}

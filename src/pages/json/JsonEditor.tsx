@@ -5,6 +5,8 @@ import { Mode } from "vanilla-jsoneditor";
 
 import VanillaJSONEditor from "@/components/VanillaJSONEditor.tsx";
 
+import "./json-editor-theme.css";
+
 interface Props {
   idx?: string;
 }

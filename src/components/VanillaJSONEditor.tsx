@@ -70,7 +70,7 @@ const VanillaJSONEditor = (props: JSONEditorPropsOptional) => {
     editorRef.current?.updateProps({ ...props });
   }, [props]);
 
-  return <div className="h-full w-full" ref={containerRef} />;
+  return <div className="json-editor h-full w-full" ref={containerRef} />;
 };
 
 export default VanillaJSONEditor;

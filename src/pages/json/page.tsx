@@ -66,7 +66,7 @@ export const Component = () => {
         </div>
 
         {jsonTabs.map((key) => (
-          <TabsContent key={key} value={key} className="min-h-0 flex-1 overflow-hidden rounded-lg border p-2">
+          <TabsContent key={key} value={key} className="min-h-0 flex-1 overflow-hidden rounded-lg">
             <JsonEditor idx={key} />
           </TabsContent>
         ))}
