@@ -29,7 +29,7 @@
     "@paralleldrive/cuid2": "3.3.0",
     "@repo/colors": "workspace:@repo/colors@*",
     "@sapphire/snowflake": "4.0.1",
-    "@scure/base": "2.4.0",
+    "@scure/base": "2.5.1",
     "@tanstack/react-table": "9.3.1",
     "@workspace/rich-text-editor": "workspace:*",
     "@workspace/tiptap-editor": "workspace:*",
