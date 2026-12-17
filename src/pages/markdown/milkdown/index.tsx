@@ -1,7 +1,7 @@
 import { Crepe } from "@milkdown/crepe";
 import { type FC, useEffect, useRef } from "react";
 
-import PageContainer from "@/components/PageContainer";
+import { ToolPage } from "@/components/ToolPage";
 
 import "@milkdown/crepe/theme/common/style.css";
 // We have some themes for you to choose
@@ -26,10 +26,10 @@ export const Component: FC = () => {
   }, []);
 
   return (
-    <PageContainer size="wide" fill>
+    <ToolPage size="wide" fill title="Milkdown" description="所见即所得 Markdown，输入即时渲染">
       <div className="min-h-0 flex-1 overflow-auto rounded-lg border">
         <div ref={editorRef} className="min-h-full" />
       </div>
-    </PageContainer>
+    </ToolPage>
   );
 };

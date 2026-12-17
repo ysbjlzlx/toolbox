@@ -1,5 +1,4 @@
 import { Button } from "@workspace/ui/components/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@workspace/ui/components/card";
 import { Field, FieldDescription, FieldLabel } from "@workspace/ui/components/field";
 import { Input } from "@workspace/ui/components/input";
 import {
@@ -14,12 +13,12 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@workspace/ui/componen
 import type { FC } from "react";
 import { useMemo, useState } from "react";
 
-import PageContainer from "@/components/PageContainer";
 import type { PlaceholderConfig } from "@/components/placeholder";
 import LocalImage from "@/components/placeholder/LocalImage.tsx";
 import RemotePreview from "@/components/placeholder/RemotePreview.tsx";
 import { imageServices } from "@/components/placeholder/services.ts";
 import { clampSize, defaultConfig, isValidSize, MAX_SIZE, normalizeSuffix } from "@/components/placeholder/util.ts";
+import { ToolPage, ToolPanel } from "@/components/ToolPage";
 
 import { ColorPicker } from "./color-picker.tsx";
 
@@ -104,133 +103,119 @@ export const Component: FC = () => {
   };
 
   return (
-    <PageContainer size="wide">
-      <header className="shrink-0">
-        <p className="text-sm text-muted-foreground">
-          调好尺寸与配色实时预览。本地生成可直接导出图片，在线服务则复制链接贴到代码里。
-        </p>
-      </header>
-
+    <ToolPage
+      size="wide"
+      title="占位图"
+      description="调好尺寸与配色实时预览。本地生成可直接导出图片，在线服务则复制链接贴到代码里。"
+    >
       <div className="grid items-start gap-4 lg:grid-cols-[360px_minmax(0,1fr)]">
-        <Card size="sm">
-          <CardHeader>
-            <CardTitle>参数</CardTitle>
-            <CardDescription>修改后右侧即时更新</CardDescription>
-          </CardHeader>
-
-          <CardContent className="flex flex-col gap-4">
-            <Field>
-              <FieldLabel>常用尺寸</FieldLabel>
-              <div className="flex flex-wrap gap-1.5">
-                {sizePresets.map((preset) => {
-                  const active = width === String(preset.width) && height === String(preset.height);
-                  return (
-                    <Button
-                      key={preset.label}
-                      size="xs"
-                      variant={active ? "secondary" : "outline"}
-                      onClick={() => {
-                        setWidth(String(preset.width));
-                        setHeight(String(preset.height));
-                      }}
-                    >
-                      {preset.label}
-                    </Button>
-                  );
-                })}
-              </div>
-            </Field>
-
-            <div className="grid grid-cols-2 gap-3">
-              <Field>
-                <FieldLabel htmlFor="width">宽度</FieldLabel>
-                <Input
-                  id="width"
-                  inputMode="numeric"
-                  placeholder={`1-${MAX_SIZE}`}
-                  value={width}
-                  onChange={(event) => setWidth(event.target.value)}
-                />
-              </Field>
-              <Field>
-                <FieldLabel htmlFor="height">高度</FieldLabel>
-                <Input
-                  id="height"
-                  inputMode="numeric"
-                  placeholder={`1-${MAX_SIZE}`}
-                  value={height}
-                  onChange={(event) => setHeight(event.target.value)}
-                />
-              </Field>
+        <ToolPanel title="参数" description="修改后右侧即时更新">
+          <Field>
+            <FieldLabel>常用尺寸</FieldLabel>
+            <div className="flex flex-wrap gap-1.5">
+              {sizePresets.map((preset) => {
+                const active = width === String(preset.width) && height === String(preset.height);
+                return (
+                  <Button
+                    key={preset.label}
+                    size="xs"
+                    variant={active ? "secondary" : "outline"}
+                    onClick={() => {
+                      setWidth(String(preset.width));
+                      setHeight(String(preset.height));
+                    }}
+                  >
+                    {preset.label}
+                  </Button>
+                );
+              })}
             </div>
+          </Field>
 
+          <div className="grid grid-cols-2 gap-3">
             <Field>
-              <FieldLabel>导出格式</FieldLabel>
-              <Select items={suffixOptions} value={suffix} onValueChange={(val) => setSuffix(val)}>
-                <SelectTrigger className="w-full">
-                  <SelectValue placeholder="格式" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectGroup>
-                    {suffixOptions.map((item) => (
-                      <SelectItem key={item.value} value={item.value}>
-                        {item.label}
-                      </SelectItem>
-                    ))}
-                  </SelectGroup>
-                </SelectContent>
-              </Select>
-            </Field>
-
-            <ColorPicker label="背景色" value={bgColor} onChange={setBgColor} />
-            <ColorPicker label="文字色" value={textColor} onChange={setTextColor} />
-
-            <Field>
-              <FieldLabel htmlFor="text">文本</FieldLabel>
+              <FieldLabel htmlFor="width">宽度</FieldLabel>
               <Input
-                id="text"
-                value={text}
-                placeholder="留空则只输出纯色块"
-                onChange={(event) => setText(event.target.value)}
+                id="width"
+                inputMode="numeric"
+                placeholder={`1-${MAX_SIZE}`}
+                value={width}
+                onChange={(event) => setWidth(event.target.value)}
               />
-              <FieldDescription>文字固定居中，字号 24px。</FieldDescription>
             </Field>
+            <Field>
+              <FieldLabel htmlFor="height">高度</FieldLabel>
+              <Input
+                id="height"
+                inputMode="numeric"
+                placeholder={`1-${MAX_SIZE}`}
+                value={height}
+                onChange={(event) => setHeight(event.target.value)}
+              />
+            </Field>
+          </div>
 
-            {sizeWarnings.map((warning) => (
-              <p key={warning} className="text-xs text-amber-600">
-                {warning}
-              </p>
-            ))}
-          </CardContent>
-        </Card>
+          <Field>
+            <FieldLabel>导出格式</FieldLabel>
+            <Select items={suffixOptions} value={suffix} onValueChange={(val) => setSuffix(val)}>
+              <SelectTrigger className="w-full">
+                <SelectValue placeholder="格式" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectGroup>
+                  {suffixOptions.map((item) => (
+                    <SelectItem key={item.value} value={item.value}>
+                      {item.label}
+                    </SelectItem>
+                  ))}
+                </SelectGroup>
+              </SelectContent>
+            </Select>
+          </Field>
 
-        <Card size="sm" className="lg:sticky lg:top-4">
-          <CardHeader>
-            <CardTitle>预览</CardTitle>
-            <CardDescription>
-              {activeSource.label} · {config.width} × {config.height} · {config.suffix.slice(1).toUpperCase()}
-            </CardDescription>
-          </CardHeader>
+          <ColorPicker label="背景色" value={bgColor} onChange={setBgColor} />
+          <ColorPicker label="文字色" value={textColor} onChange={setTextColor} />
 
-          <CardContent>
-            <Tabs value={activeKey} onValueChange={(value) => setActiveKey(String(value))} className="gap-4">
-              <TabsList className="w-full">
-                {sources.map((source) => (
-                  <TabsTrigger key={source.key} value={source.key} className="text-xs">
-                    <span className="truncate">{source.shortLabel}</span>
-                  </TabsTrigger>
-                ))}
-              </TabsList>
+          <Field>
+            <FieldLabel htmlFor="text">文本</FieldLabel>
+            <Input
+              id="text"
+              value={text}
+              placeholder="留空则只输出纯色块"
+              onChange={(event) => setText(event.target.value)}
+            />
+            <FieldDescription>文字固定居中，字号 24px。</FieldDescription>
+          </Field>
 
+          {sizeWarnings.map((warning) => (
+            <p key={warning} className="text-xs text-amber-600">
+              {warning}
+            </p>
+          ))}
+        </ToolPanel>
+
+        <ToolPanel
+          className="lg:sticky lg:top-4"
+          title="预览"
+          description={`${activeSource.label} · ${config.width} × ${config.height} · ${config.suffix.slice(1).toUpperCase()}`}
+        >
+          <Tabs value={activeKey} onValueChange={(value) => setActiveKey(String(value))} className="gap-4">
+            <TabsList className="w-full">
               {sources.map((source) => (
-                <TabsContent key={source.key} value={source.key}>
-                  {renderPreview(source.key)}
-                </TabsContent>
+                <TabsTrigger key={source.key} value={source.key} className="text-xs">
+                  <span className="truncate">{source.shortLabel}</span>
+                </TabsTrigger>
               ))}
-            </Tabs>
-          </CardContent>
-        </Card>
+            </TabsList>
+
+            {sources.map((source) => (
+              <TabsContent key={source.key} value={source.key}>
+                {renderPreview(source.key)}
+              </TabsContent>
+            ))}
+          </Tabs>
+        </ToolPanel>
       </div>
-    </PageContainer>
+    </ToolPage>
   );
 };

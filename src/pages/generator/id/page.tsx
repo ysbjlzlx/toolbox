@@ -1,7 +1,6 @@
 import { createId } from "@paralleldrive/cuid2";
 import { TwitterSnowflake } from "@sapphire/snowflake";
 import { Button } from "@workspace/ui/components/button";
-import { Card, CardContent } from "@workspace/ui/components/card";
 import { Tabs, TabsList, TabsTrigger } from "@workspace/ui/components/tabs";
 import { useLocalStorageState } from "ahooks";
 import ObjectID from "bson-objectid";
@@ -10,8 +9,8 @@ import type { FC } from "react";
 import { useState } from "react";
 import { v4 as uuidv4 } from "uuid";
 
-import PageContainer from "@/components/PageContainer";
-import TextResultBox from "@/components/TextResultBox.tsx";
+import CopyTextButton from "@/components/CopyTextButton";
+import { ToolPage, ToolPanel } from "@/components/ToolPage";
 
 type IdType = "cuid" | "objectid" | "nanoid" | "uuid" | "snowflakeid";
 
@@ -47,33 +46,35 @@ export const Component: FC = () => {
   const [result, setResult] = useState<string>(() => generate(type));
 
   return (
-    <PageContainer size="narrow">
-      <Card>
-        <CardContent className="flex flex-col gap-4">
-          <Tabs
-            value={type}
-            onValueChange={(value) => {
-              const next = value as IdType;
-              setType(next);
-              setResult(generate(next));
-            }}
-          >
-            <TabsList className="w-full">
-              {options.map((item) => (
-                <TabsTrigger key={item.value} value={item.value} className="flex-1">
-                  {item.label}
-                </TabsTrigger>
-              ))}
-            </TabsList>
-          </Tabs>
+    <ToolPage size="narrow" title="ID 生成" description="生成 Cuid2、ObjectId、NanoID、UUID、雪花 ID">
+      <ToolPanel title="类型">
+        <Tabs
+          value={type}
+          onValueChange={(value) => {
+            const next = value as IdType;
+            setType(next);
+            setResult(generate(next));
+          }}
+        >
+          <TabsList className="w-full">
+            {options.map((item) => (
+              <TabsTrigger key={item.value} value={item.value} className="flex-1">
+                {item.label}
+              </TabsTrigger>
+            ))}
+          </TabsList>
+        </Tabs>
+        <div>
+          <Button onClick={() => setResult(generate(type))}>刷新</Button>
+        </div>
+      </ToolPanel>
 
-          <div>
-            <Button onClick={() => setResult(generate(type))}>刷新</Button>
-          </div>
-
-          <TextResultBox title="结果" text={result} />
-        </CardContent>
-      </Card>
-    </PageContainer>
+      <ToolPanel
+        title="结果"
+        actions={<CopyTextButton text={result} variant="ghost" size="icon-sm" className="text-muted-foreground" />}
+      >
+        <div className="rounded-lg bg-muted/40 p-3 font-mono text-sm break-all select-all">{result}</div>
+      </ToolPanel>
+    </ToolPage>
   );
 };

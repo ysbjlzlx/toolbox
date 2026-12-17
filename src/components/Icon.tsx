@@ -1,10 +1,12 @@
 import { cn } from "@workspace/ui/lib/utils";
 import {
   ArrowLeftRight,
+  Calculator,
   Check,
   ChevronDown,
   Code,
   CodeXml,
+  Clock,
   Copy,
   Download,
   Eye,
@@ -12,10 +14,13 @@ import {
   FileBraces,
   FileDiff,
   FilePen,
+  Hash,
   Highlighter,
+  Home,
   History,
   Image,
   Italic,
+  KeyRound,
   LetterB,
   Link,
   List,
@@ -23,6 +28,7 @@ import {
   Pen,
   Pilcrow,
   Plus,
+  QrCode,
   Quote,
   RefreshCcw,
   Repeat,
@@ -85,6 +91,13 @@ const ICON_MAP = {
   EyeOff,
   History,
   Wifi,
+  // 导航与首页
+  Home,
+  Clock,
+  Calculator,
+  Hash,
+  KeyRound,
+  QrCode,
 } as const;
 
 export type IconName = keyof typeof ICON_MAP;

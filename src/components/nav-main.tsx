@@ -1,21 +1,18 @@
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@workspace/ui/components/collapsible";
 import {
   SidebarGroup,
+  SidebarGroupContent,
   SidebarGroupLabel,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-  SidebarMenuSub,
-  SidebarMenuSubButton,
-  SidebarMenuSubItem,
   useSidebar,
 } from "@workspace/ui/components/sidebar";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@workspace/ui/components/tooltip";
-import { ChevronRight } from "lucide-react";
-import { useState } from "react";
+import { useMemo } from "react";
 import { Link, useLocation } from "react-router";
 
-import { isActive, isMenuGroup } from "@/lib/utils";
+import { Icon } from "@/components/Icon";
+import { useRecentTools } from "@/hooks/use-recent-tools";
+import { flattenMenu, isActive, isMenuGroup } from "@/lib/utils";
 import type { MenuGroup, MenuItem, MenuNode } from "@/typing";
 
 /** 悬停提示内容：标题 + 可选说明 */
@@ -37,22 +34,24 @@ const tipsProps = (name: string, tips?: string) => ({
   children: <TipsBody name={name} tips={tips} />,
 });
 
-function NavLeaf({ item, pathname }: { item: MenuItem; pathname: string }) {
+function NavLeaf({ item, pathname, collapsed }: { item: MenuItem; pathname: string; collapsed: boolean }) {
   const active = isActive(pathname, item);
   // 移动端侧边栏是抽屉，点链接后要主动关掉；桌面端这个调用是空操作
-  const { setOpenMobile } = useSidebar();
+  const { setOpenMobile, isMobile } = useSidebar();
 
   return (
     <SidebarMenuItem>
       <SidebarMenuButton
         isActive={active}
         aria-current={active ? "page" : undefined}
-        tooltip={tipsProps(item.name, item.tips)}
+        tooltip={collapsed ? tipsProps(item.name, item.tips) : undefined}
         render={
           <Link
             to={item.path}
             onClick={() => {
-              setOpenMobile(false);
+              if (isMobile) {
+                setOpenMobile(false);
+              }
             }}
           />
         }
@@ -64,88 +63,113 @@ function NavLeaf({ item, pathname }: { item: MenuItem; pathname: string }) {
   );
 }
 
-function NavGroupItem({ group, pathname }: { group: MenuGroup; pathname: string }) {
+/** 收起成图标导轨时，分类只显示一个图标，点击后展开侧边栏查看子项 */
+function CollapsedCategory({ group, pathname }: { group: MenuGroup; pathname: string }) {
+  const { setOpen } = useSidebar();
   const active = isActive(pathname, group);
-  const { setOpenMobile } = useSidebar();
-  const [open, setOpen] = useState(active);
-  const [prevActive, setPrevActive] = useState(active);
-
-  // 路由切到本组时自动展开：在与 props 变化同一轮渲染里调整 state，避免额外渲染
-  if (active !== prevActive) {
-    setPrevActive(active);
-    if (active) {
-      setOpen(true);
-    }
-  }
 
   return (
-    <Collapsible open={open} onOpenChange={setOpen}>
-      <SidebarMenuItem>
-        <CollapsibleTrigger
-          render={
-            <SidebarMenuButton isActive={active} className="w-full" tooltip={tipsProps(group.name, group.tips)}>
-              {group.icon}
-              <span>{group.name}</span>
-              <ChevronRight className="ml-auto" />
-            </SidebarMenuButton>
-          }
-        />
-
-        <CollapsibleContent>
-          <SidebarMenuSub>
-            {group.children.map((child) => {
-              const childActive = isActive(pathname, child);
-
-              return (
-                <SidebarMenuSubItem key={child.path}>
-                  <Tooltip>
-                    <TooltipTrigger
-                      render={
-                        <SidebarMenuSubButton
-                          isActive={childActive}
-                          aria-current={childActive ? "page" : undefined}
-                          render={
-                            <Link
-                              to={child.path}
-                              onClick={() => {
-                                setOpenMobile(false);
-                              }}
-                            />
-                          }
-                        >
-                          <span>{child.name}</span>
-                        </SidebarMenuSubButton>
-                      }
-                    />
-                    <TooltipContent side="right" sideOffset={8} className="max-w-56">
-                      <TipsBody name={child.name} tips={child.tips} />
-                    </TooltipContent>
-                  </Tooltip>
-                </SidebarMenuSubItem>
-              );
-            })}
-          </SidebarMenuSub>
-        </CollapsibleContent>
-      </SidebarMenuItem>
-    </Collapsible>
+    <SidebarMenuItem>
+      <SidebarMenuButton
+        isActive={active}
+        tooltip={tipsProps(group.name, group.tips)}
+        onClick={() => {
+          setOpen(true);
+        }}
+      >
+        {group.icon}
+        <span>{group.name}</span>
+      </SidebarMenuButton>
+    </SidebarMenuItem>
   );
 }
 
 export function NavMain({ menuData }: { menuData: MenuNode[] }) {
   const { pathname } = useLocation();
+  const { state, isMobile } = useSidebar();
+  const collapsed = !isMobile && state === "collapsed";
+  const recentPaths = useRecentTools();
+
+  const entries = useMemo(() => flattenMenu(menuData), [menuData]);
+  const recentItems = useMemo(
+    () =>
+      recentPaths
+        .map((path) => entries.find((entry) => entry.path === path))
+        .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry)),
+    [entries, recentPaths],
+  );
+
+  const home: MenuItem = { name: "首页", path: "/", icon: <Icon name="Home" /> };
+
+  if (collapsed) {
+    return (
+      <SidebarGroup>
+        <SidebarGroupLabel>导航</SidebarGroupLabel>
+        <SidebarGroupContent>
+          <SidebarMenu>
+            <NavLeaf item={home} pathname={pathname} collapsed={collapsed} />
+            {recentItems.map((item) => (
+              <NavLeaf key={item.path} item={item} pathname={pathname} collapsed={collapsed} />
+            ))}
+            {menuData.map((node) =>
+              isMenuGroup(node) ? (
+                <CollapsedCategory key={node.name} group={node} pathname={pathname} />
+              ) : (
+                <NavLeaf key={node.path} item={node} pathname={pathname} collapsed={collapsed} />
+              ),
+            )}
+          </SidebarMenu>
+        </SidebarGroupContent>
+      </SidebarGroup>
+    );
+  }
 
   return (
-    <SidebarGroup>
-      <SidebarGroupLabel>工具</SidebarGroupLabel>
-      <SidebarMenu>
-        {menuData.map((node) =>
-          isMenuGroup(node) ? (
-            <NavGroupItem key={node.name} group={node} pathname={pathname} />
-          ) : (
-            <NavLeaf key={node.path} item={node} pathname={pathname} />
-          ),
-        )}
-      </SidebarMenu>
-    </SidebarGroup>
+    <>
+      <SidebarGroup>
+        <SidebarGroupLabel>导航</SidebarGroupLabel>
+        <SidebarGroupContent>
+          <SidebarMenu>
+            <NavLeaf item={home} pathname={pathname} collapsed={false} />
+          </SidebarMenu>
+        </SidebarGroupContent>
+      </SidebarGroup>
+
+      {recentItems.length > 0 ? (
+        <SidebarGroup>
+          <SidebarGroupLabel>最近使用</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {recentItems.map((item) => (
+                <NavLeaf key={item.path} item={item} pathname={pathname} collapsed={false} />
+              ))}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+      ) : null}
+
+      {menuData.map((node) =>
+        isMenuGroup(node) ? (
+          <SidebarGroup key={node.name}>
+            <SidebarGroupLabel>{node.name}</SidebarGroupLabel>
+            <SidebarGroupContent>
+              <SidebarMenu>
+                {node.children.map((child) => (
+                  <NavLeaf key={child.path} item={child} pathname={pathname} collapsed={false} />
+                ))}
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        ) : (
+          <SidebarGroup key={node.path}>
+            <SidebarGroupContent>
+              <SidebarMenu>
+                <NavLeaf item={node} pathname={pathname} collapsed={false} />
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        ),
+      )}
+    </>
   );
 }

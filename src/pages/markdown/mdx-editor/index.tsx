@@ -32,11 +32,10 @@ import {
   UndoRedo,
 } from "@mdxeditor/editor";
 import { Button } from "@workspace/ui/components/button";
-import { Card, CardHeader } from "@workspace/ui/components/card";
 import { type FC, useRef } from "react";
 import { useCopyToClipboard } from "usehooks-ts";
 
-import PageContainer from "@/components/PageContainer";
+import { ToolPage, ToolPanel } from "@/components/ToolPage";
 
 import "@mdxeditor/editor/style.css";
 
@@ -92,32 +91,30 @@ export const Component: FC = () => {
   const editorRef = useRef<MDXEditorMethods>(null);
   const [, copyToClipboard] = useCopyToClipboard();
   return (
-    <PageContainer>
-      <Card>
-        <CardHeader>
-          <div className="flex gap-2">
-            <Button
-              variant="outline"
-              onClick={() => {
-                const markdown = editorRef.current?.getMarkdown() ?? "";
-                editorRef.current?.setMarkdown(`${markdown}\n\n**新的 Markdown 文本**`);
-              }}
-            >
-              追加示例文本
-            </Button>
-            <Button
-              variant="outline"
-              onClick={() => {
-                const markdown = editorRef.current?.getMarkdown();
-                if (markdown) {
-                  copyToClipboard(markdown);
-                }
-              }}
-            >
-              复制 Markdown
-            </Button>
-          </div>
-        </CardHeader>
+    <ToolPage title="MDX Editor" description="所见即所得 Markdown 编辑器，支持表格与代码块">
+      <ToolPanel className="gap-0">
+        <div className="flex gap-2 pb-2">
+          <Button
+            variant="outline"
+            onClick={() => {
+              const markdown = editorRef.current?.getMarkdown() ?? "";
+              editorRef.current?.setMarkdown(`${markdown}\n\n**新的 Markdown 文本**`);
+            }}
+          >
+            追加示例文本
+          </Button>
+          <Button
+            variant="outline"
+            onClick={() => {
+              const markdown = editorRef.current?.getMarkdown();
+              if (markdown) {
+                copyToClipboard(markdown);
+              }
+            }}
+          >
+            复制 Markdown
+          </Button>
+        </div>
 
         <MDXEditor
           ref={editorRef}
@@ -125,7 +122,7 @@ export const Component: FC = () => {
           markdown="# Hello world"
           plugins={plugins}
         />
-      </Card>
-    </PageContainer>
+      </ToolPanel>
+    </ToolPage>
   );
 };

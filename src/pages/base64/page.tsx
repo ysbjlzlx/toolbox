@@ -1,12 +1,10 @@
-import { Card, CardContent } from "@workspace/ui/components/card";
 import { Tabs, TabsList, TabsTrigger } from "@workspace/ui/components/tabs";
 import { Textarea } from "@workspace/ui/components/textarea";
-import { cn } from "@workspace/ui/lib/utils";
 import { useLocalStorageState } from "ahooks";
 import { useMemo } from "react";
 
-import PageContainer from "@/components/PageContainer";
-import TextResultBox from "@/components/TextResultBox.tsx";
+import CopyTextButton from "@/components/CopyTextButton";
+import { ConversionLayout, ToolPage, ToolPanel } from "@/components/ToolPage";
 import type { BaseType } from "@/lib/BaseEncoder.ts";
 import { decode as baseDecode, encode as baseEncode } from "@/lib/BaseEncoder.ts";
 
@@ -19,11 +17,6 @@ const typeOptions: { label: string; value: BaseType }[] = [
 ];
 
 type Direction = "encode" | "decode";
-
-const directionOptions: { label: string; value: Direction }[] = [
-  { label: "编码", value: "encode" },
-  { label: "解码", value: "decode" },
-];
 
 export const Component = () => {
   const [storedType, setType] = useLocalStorageState<string>("base64:type", { defaultValue: "base-64" });
@@ -51,9 +44,9 @@ export const Component = () => {
   }, [direction, plain, type]);
 
   return (
-    <PageContainer size="narrow">
-      <Card>
-        <CardContent className="flex flex-col gap-4">
+    <ToolPage title="Base-X 编解码" description="Base16 / 32 / 36 / 58 / 64 互转，输入后实时出结果">
+      <ConversionLayout>
+        <ToolPanel title="输入">
           <Tabs
             value={type}
             onValueChange={(value) => {
@@ -69,45 +62,49 @@ export const Component = () => {
             </TabsList>
           </Tabs>
 
-          <div className="flex flex-col gap-1.5">
-            <Textarea
-              value={plain}
-              onChange={(event) => {
-                setPlain(event.target.value);
-              }}
-              placeholder="输入要编码或解码的文本"
-              className="min-h-32 font-mono text-sm"
-            />
-            <p className="text-right text-xs text-muted-foreground tabular-nums">{plain.length} 字符</p>
-          </div>
+          <Tabs
+            value={direction}
+            onValueChange={(value) => {
+              setDirection(value === "decode" ? "decode" : "encode");
+            }}
+          >
+            <TabsList className="w-fit">
+              <TabsTrigger value="encode">编码</TabsTrigger>
+              <TabsTrigger value="decode">解码</TabsTrigger>
+            </TabsList>
+          </Tabs>
 
-          <div className="flex items-center gap-3">
-            <div className="inline-flex w-fit rounded-full border border-border bg-muted/40 p-0.5">
-              {directionOptions.map((item) => (
-                <button
-                  key={item.value}
-                  type="button"
-                  aria-pressed={direction === item.value}
-                  onClick={() => {
-                    setDirection(item.value);
-                  }}
-                  className={cn(
-                    "rounded-full px-3 py-1 text-xs transition-colors",
-                    direction === item.value
-                      ? "bg-background text-foreground shadow-sm"
-                      : "text-muted-foreground hover:text-foreground",
-                  )}
-                >
-                  {item.label}
-                </button>
-              ))}
+          <Textarea
+            value={plain}
+            onChange={(event) => {
+              setPlain(event.target.value);
+            }}
+            placeholder={direction === "encode" ? "输入要编码的文本" : "输入要解码的字符串"}
+            className="min-h-56 font-mono text-sm"
+          />
+          <p className="text-right text-xs text-muted-foreground tabular-nums">{plain.length} 字符</p>
+        </ToolPanel>
+
+        <ToolPanel
+          title={direction === "encode" ? "编码结果" : "解码结果"}
+          actions={
+            <CopyTextButton text={result.text} variant="ghost" size="icon-sm" className="text-muted-foreground" />
+          }
+        >
+          {result.error ? (
+            <p className="rounded-lg bg-destructive/10 px-3 py-2 text-xs text-destructive">{result.error}</p>
+          ) : (
+            <div className="min-h-56 rounded-lg bg-muted/40 p-3 font-mono text-sm break-all whitespace-pre-wrap select-all">
+              {result.text || (
+                <span className="text-muted-foreground">
+                  {direction === "encode" ? "输入文本后实时编码" : "输入编码字符串后实时解码"}
+                </span>
+              )}
             </div>
-            {result.error ? <span className="text-xs text-destructive">{result.error}</span> : null}
-          </div>
-
-          <TextResultBox title={direction === "encode" ? "编码结果" : "解码结果"} text={result.text} />
-        </CardContent>
-      </Card>
-    </PageContainer>
+          )}
+          <p className="text-right text-xs text-muted-foreground tabular-nums">{result.text.length} 字符</p>
+        </ToolPanel>
+      </ConversionLayout>
+    </ToolPage>
   );
 };

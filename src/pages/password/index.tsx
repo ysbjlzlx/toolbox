@@ -1,9 +1,8 @@
-import { Card } from "@workspace/ui/components/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@workspace/ui/components/tabs";
 import { useSearchParams } from "react-router";
 
 import { Icon } from "@/components/Icon";
-import PageContainer from "@/components/PageContainer";
+import { ToolPage, ToolPanel } from "@/components/ToolPage";
 
 import { Passphrase } from "./passphrase";
 import { Pin } from "./pin";
@@ -37,8 +36,8 @@ export const Component = () => {
   };
 
   return (
-    <PageContainer>
-      <Card className="gap-0 py-0">
+    <ToolPage title="密码生成" description="生成随机密码、PIN 或短语密码">
+      <ToolPanel className="gap-0">
         <Tabs value={activeTabKey} onValueChange={onTabChange}>
           <TabsList variant="line" className="h-11 w-full justify-start gap-1 border-b px-3">
             {tabs.map((tab) => (
@@ -60,7 +59,7 @@ export const Component = () => {
             </TabsContent>
           </div>
         </Tabs>
-      </Card>
-    </PageContainer>
+      </ToolPanel>
+    </ToolPage>
   );
 };

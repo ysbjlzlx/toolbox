@@ -1,4 +1,3 @@
-import { Card, CardContent } from "@workspace/ui/components/card";
 import { Field, FieldDescription, FieldLabel } from "@workspace/ui/components/field";
 import { Input } from "@workspace/ui/components/input";
 import {
@@ -13,7 +12,7 @@ import { useLocalStorageState } from "ahooks";
 import type { FC } from "react";
 import { useMemo } from "react";
 
-import PageContainer from "@/components/PageContainer";
+import { ToolPage, ToolPanel } from "@/components/ToolPage";
 
 const bitRateUnitOptions = [
   { label: "bps (bit/s)", value: "bps" },
@@ -92,9 +91,9 @@ export const Component: FC = () => {
   const pressureInPa = (Number.parseFloat(pressureValue) || 0) * (pressureFactors[pressureUnit] ?? 1);
 
   return (
-    <PageContainer>
-      <Card>
-        <CardContent className="grid grid-cols-1 gap-4 md:grid-cols-2">
+    <ToolPage title="单位换算" description="网络速率与气压单位换算，支持 bps、B/s、bar、psi、kPa、MPa">
+      <ToolPanel title="宽带与下载速度">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <Field>
             <FieldLabel htmlFor="bit-rate">宽带大小</FieldLabel>
             <div className="flex gap-2">
@@ -151,11 +150,11 @@ export const Component: FC = () => {
             </div>
             <FieldDescription>1 字节 = 8 bit，二进制换算</FieldDescription>
           </Field>
-        </CardContent>
-      </Card>
+        </div>
+      </ToolPanel>
 
-      <Card>
-        <CardContent className="flex flex-col gap-4">
+      <ToolPanel title="气压">
+        <div className="flex flex-col gap-4">
           <Field className="md:max-w-md">
             <FieldLabel htmlFor="pressure">气压</FieldLabel>
             <div className="flex gap-2">
@@ -202,8 +201,8 @@ export const Component: FC = () => {
                 </Field>
               ))}
           </div>
-        </CardContent>
-      </Card>
-    </PageContainer>
+        </div>
+      </ToolPanel>
+    </ToolPage>
   );
 };

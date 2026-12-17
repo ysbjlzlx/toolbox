@@ -13,7 +13,7 @@ import {
 import { type FC, useEffect, useRef, useState } from "react";
 
 import { CodeEditor } from "@/components/monaco-editor/CodeEditor.tsx";
-import PageContainer from "@/components/PageContainer";
+import { ToolPage } from "@/components/ToolPage";
 import "@/lib/monaco";
 import useCodeFormatterStore, { type FormatterLanguage, FORMATTER_LANGUAGES } from "@/stores/CodeFormatterStore.ts";
 import { format } from "@/utils/formatter.ts";
@@ -132,7 +132,13 @@ export const Component: FC = () => {
   ];
 
   return (
-    <PageContainer size="wide" fill className="gap-3">
+    <ToolPage
+      size="wide"
+      fill
+      className="gap-3"
+      title="Formatter"
+      description="格式化 JSON / YAML / XML / CSS / HTML / Markdown，可自动识别"
+    >
       <div className="flex shrink-0 flex-wrap items-center gap-3">
         <Select
           items={selectItems}
@@ -190,6 +196,6 @@ export const Component: FC = () => {
         <span aria-hidden className="h-3 w-px bg-border" />
         <span>{languageLabel(language)}</span>
       </div>
-    </PageContainer>
+    </ToolPage>
   );
 };

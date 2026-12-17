@@ -1,9 +1,8 @@
-import { Card } from "@workspace/ui/components/card";
 import { useLocalStorageState } from "ahooks";
 import { nanoid } from "nanoid";
 import { type FC, useEffect, useState } from "react";
 
-import PageContainer from "@/components/PageContainer";
+import { ToolPage } from "@/components/ToolPage";
 
 import { AccountList } from "./AccountList";
 import { DetailInfo } from "./DetailInfo";
@@ -57,8 +56,8 @@ export const Component: FC = () => {
   };
 
   return (
-    <PageContainer>
-      <Card className="gap-0 overflow-hidden py-0">
+    <ToolPage title="TOTP 验证码" description="本地生成 6 位动态验证码，兼容常见身份验证器">
+      <div className="overflow-hidden rounded-xl border bg-card">
         <div className="grid lg:grid-cols-[300px_minmax(0,1fr)]">
           <div className="border-b lg:border-r lg:border-b-0">
             <AccountList
@@ -83,7 +82,7 @@ export const Component: FC = () => {
             />
           </div>
         </div>
-      </Card>
-    </PageContainer>
+      </div>
+    </ToolPage>
   );
 };

@@ -1,5 +1,4 @@
 import { Button } from "@workspace/ui/components/button";
-import { Card, CardContent } from "@workspace/ui/components/card";
 import {
   Select,
   SelectContent,
@@ -16,7 +15,7 @@ import YAML from "yaml";
 
 import { Icon } from "@/components/Icon";
 import { CodeEditor } from "@/components/monaco-editor/CodeEditor.tsx";
-import PageContainer from "@/components/PageContainer";
+import { ToolPage, ToolPanel } from "@/components/ToolPage";
 import { format } from "@/utils/formatter.ts";
 
 const typeOptions = [
@@ -83,9 +82,9 @@ export const Component = () => {
   };
 
   return (
-    <PageContainer size="wide" fill>
-      <Card className="shrink-0">
-        <CardContent className="flex flex-wrap items-center gap-3">
+    <ToolPage size="wide" fill title="格式转换" description="JSON / YAML / XML 互转，支持双向转换">
+      <ToolPanel className="shrink-0">
+        <div className="flex flex-wrap items-center gap-3">
           <Select items={typeOptions} value={sourceType} onValueChange={(value) => setSourceType(value ?? "json")}>
             <SelectTrigger className="w-[150px]">
               <SelectValue placeholder="源格式" />
@@ -121,8 +120,8 @@ export const Component = () => {
           </Select>
 
           <Button onClick={onClickConversionBtn}>转换</Button>
-        </CardContent>
-      </Card>
+        </div>
+      </ToolPanel>
 
       <div className="grid min-h-0 flex-1 grid-cols-1 gap-4 md:grid-cols-2">
         <div className="min-h-0 overflow-hidden rounded-lg border">
@@ -132,6 +131,6 @@ export const Component = () => {
           <CodeEditor value={targetValue} onChange={setTargetValue} language={targetType} />
         </div>
       </div>
-    </PageContainer>
+    </ToolPage>
   );
 };

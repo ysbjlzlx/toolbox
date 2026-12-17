@@ -3,7 +3,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@workspace/ui/componen
 import { last } from "es-toolkit";
 
 import { Icon } from "@/components/Icon";
-import PageContainer from "@/components/PageContainer";
+import { ToolPage } from "@/components/ToolPage";
 import useJsonTabStore from "@/stores/JsonTabStore.ts";
 
 import JsonEditor from "./JsonEditor.tsx";
@@ -36,7 +36,7 @@ export const Component = () => {
   };
 
   return (
-    <PageContainer size="wide" fill>
+    <ToolPage size="wide" fill title="JSON 编辑器" description="多标签编辑，实时语法校验">
       <Tabs value={activeKey} onValueChange={setActiveKey} className="flex min-h-0 flex-1 flex-col gap-3">
         <div className="flex shrink-0 items-center gap-2">
           <TabsList className="h-9 flex-wrap justify-start">
@@ -71,6 +71,6 @@ export const Component = () => {
           </TabsContent>
         ))}
       </Tabs>
-    </PageContainer>
+    </ToolPage>
   );
 };

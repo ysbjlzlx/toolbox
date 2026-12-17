@@ -1,7 +1,7 @@
 import { TiptapEditor } from "@workspace/tiptap-editor";
 import type { FC } from "react";
 
-import PageContainer from "@/components/PageContainer";
+import { ToolPage } from "@/components/ToolPage";
 
 const content = `
   <h2>
@@ -37,7 +37,7 @@ const content = `
 `;
 
 export const Component: FC = () => (
-  <PageContainer size="wide" fill>
+  <ToolPage size="wide" fill title="Tiptap 编辑器" description="代码块高亮、上下标与文本标记的富文本编辑器">
     <TiptapEditor content={content} />
-  </PageContainer>
+  </ToolPage>
 );

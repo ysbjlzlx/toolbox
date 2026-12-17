@@ -8,19 +8,23 @@ import {
 import { Separator } from "@workspace/ui/components/separator";
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "@workspace/ui/components/sidebar";
 import type { FC } from "react";
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { Outlet, useLocation } from "react-router";
 
 import { AppSidebar } from "@/components/app-sidebar";
 import { CommandMenu, CommandMenuTrigger } from "@/components/CommandMenu";
+import { recordRecentTool } from "@/hooks/use-recent-tools";
 import { menuData } from "@/layouts/next-menu-data";
-import { findMenuPath } from "@/lib/utils";
+import { findMenuPath, isMenuGroup } from "@/lib/utils";
 
 const NextLayout: FC = () => {
   const { pathname } = useLocation();
+  const isHome = pathname === "/";
   const path = findMenuPath(pathname, menuData);
-  const current = path.at(-1);
+  const lastNode = path.at(-1);
+  const current = lastNode && !isMenuGroup(lastNode) ? lastNode : null;
   const currentName = current?.name;
+  const currentPath = current?.path;
   const scrollRef = useRef<HTMLDivElement>(null);
   const [commandOpen, setCommandOpen] = useState(false);
 
@@ -30,10 +34,17 @@ const NextLayout: FC = () => {
     // oxlint-disable-next-line react/exhaustive-effect-dependencies -- pathname 只作为「路由变化」的触发条件
   }, [pathname]);
 
+  // 记录最近使用过的工具
+  useEffect(() => {
+    if (currentPath) {
+      recordRecentTool(currentPath);
+    }
+  }, [currentPath]);
+
   // 浏览器标签、历史记录与 PWA 标题跟当前工具走
   useEffect(() => {
-    document.title = currentName ? `${currentName} · Toolbox` : "Toolbox";
-  }, [currentName]);
+    document.title = isHome ? "Toolbox" : currentName ? `${currentName} · Toolbox` : "Toolbox";
+  }, [currentName, isHome]);
 
   // ⌘K / Ctrl+K 打开命令面板
   useEffect(() => {
@@ -51,38 +62,58 @@ const NextLayout: FC = () => {
   }, []);
 
   return (
-    <SidebarProvider className="h-dvh min-h-0">
-      <AppSidebar variant="inset" />
+    <SidebarProvider defaultOpen className="h-dvh min-h-0">
+      <AppSidebar variant="inset" collapsible="icon" />
       <SidebarInset className="h-dvh overflow-hidden md:h-[calc(100dvh-1rem)]">
-        <header className="flex h-16 shrink-0 items-center gap-2">
-          <div className="flex min-w-0 items-center gap-2 px-4">
+        <header className="flex h-14 shrink-0 items-center gap-2 px-4">
+          <div className="flex min-w-0 flex-1 items-center gap-2">
             <SidebarTrigger className="-ml-1" />
             <Separator orientation="vertical" className="mr-2 data-vertical:h-4 data-vertical:self-auto" />
             <Breadcrumb className="min-w-0">
               <BreadcrumbList className="text-sm/relaxed">
-                {path.slice(0, -1).map((node) => (
-                  <BreadcrumbItem key={node.name} className="hidden md:inline-flex">
-                    <span className="truncate">{node.name}</span>
-                    <BreadcrumbSeparator className="hidden md:block" />
+                {isHome ? (
+                  <BreadcrumbItem>
+                    <BreadcrumbPage>首页</BreadcrumbPage>
                   </BreadcrumbItem>
-                ))}
-                {current ? (
-                  <BreadcrumbItem className="min-w-0">
-                    <BreadcrumbPage className="truncate">{current.name}</BreadcrumbPage>
-                  </BreadcrumbItem>
-                ) : null}
+                ) : (
+                  <>
+                    {path.slice(0, -1).map((node) => (
+                      <Fragment key={node.name}>
+                        <BreadcrumbItem className="hidden md:inline-flex">
+                          <span className="truncate">{node.name}</span>
+                        </BreadcrumbItem>
+                        <BreadcrumbSeparator className="hidden md:block" />
+                      </Fragment>
+                    ))}
+                    {current ? (
+                      <BreadcrumbItem className="min-w-0">
+                        <BreadcrumbPage className="truncate">{current.name}</BreadcrumbPage>
+                      </BreadcrumbItem>
+                    ) : null}
+                  </>
+                )}
               </BreadcrumbList>
             </Breadcrumb>
-            {current?.tips ? (
-              <p className="ml-1 hidden truncate text-sm/relaxed text-muted-foreground md:block">{current.tips}</p>
-            ) : null}
           </div>
-          <div className="ml-auto pr-4">
+
+          <div className="hidden shrink-0 md:flex">
             <CommandMenuTrigger
+              variant="bar"
               onClick={() => {
                 setCommandOpen(true);
               }}
             />
+          </div>
+
+          <div className="flex flex-1 justify-end">
+            <div className="md:hidden">
+              <CommandMenuTrigger
+                variant="icon"
+                onClick={() => {
+                  setCommandOpen(true);
+                }}
+              />
+            </div>
           </div>
         </header>
         <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto">

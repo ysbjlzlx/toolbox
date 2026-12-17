@@ -14,10 +14,6 @@ export const routes: RouteObject[] = [
     errorElement: <RouteError />,
     children: [
       {
-        index: true,
-        Component: IndexPage,
-      },
-      {
         path: "playground",
         Component: lazyPage(() => import("@/pages/playground/index.tsx")),
       },
@@ -29,6 +25,10 @@ export const routes: RouteObject[] = [
     HydrateFallback: Loading,
     errorElement: <RouteError />,
     children: [
+      {
+        index: true,
+        Component: IndexPage,
+      },
       {
         path: "base64",
         Component: lazyPage(() => import("@/pages/base64/page.tsx")),

@@ -1,14 +1,13 @@
 import { md5 as MD5, sha1 as SHA1 } from "@noble/hashes/legacy.js";
 import { sha256 as SHA256, sha512 as SHA512 } from "@noble/hashes/sha2.js";
 import { bytesToHex } from "@noble/hashes/utils.js";
-import { Card, CardContent } from "@workspace/ui/components/card";
 import { Textarea } from "@workspace/ui/components/textarea";
 import { useLocalStorageState } from "ahooks";
 import type { FC } from "react";
 import { useMemo } from "react";
 
 import InputCopyable from "@/components/InputCopyable.tsx";
-import PageContainer from "@/components/PageContainer";
+import { ConversionLayout, ToolPage, ToolPanel } from "@/components/ToolPage";
 
 interface HashResult {
   md5?: string;
@@ -37,29 +36,49 @@ export const Component: FC = () => {
   }, [plainText]);
 
   return (
-    <PageContainer size="narrow">
-      <Card>
-        <CardContent className="flex flex-col gap-4">
-          <div className="flex flex-col gap-1.5">
-            <Textarea
-              value={plainText}
-              className="min-h-24 bg-background font-mono text-sm"
-              placeholder="输入原文，实时计算摘要"
-              onChange={(event) => {
-                setPlainText(event.target.value);
-              }}
-            />
-            <p className="text-right text-xs text-muted-foreground tabular-nums">{plainText.length} 字符</p>
-          </div>
+    <ToolPage title="Hashing 摘要" description="计算 MD5 / SHA1 / SHA256 / SHA512，全部在浏览器本地完成">
+      <ConversionLayout>
+        <ToolPanel title="原文">
+          <Textarea
+            value={plainText}
+            className="min-h-56 font-mono text-sm"
+            placeholder="输入原文，实时计算摘要"
+            onChange={(event) => {
+              setPlainText(event.target.value);
+            }}
+          />
+          <p className="text-right text-xs text-muted-foreground tabular-nums">{plainText.length} 字符</p>
+        </ToolPanel>
 
-          <div className="-mx-3 divide-y divide-border">
-            <InputCopyable tag="MD5" value={hashResult.md5} />
-            <InputCopyable tag="SHA1" value={hashResult.sha1} />
-            <InputCopyable tag="SHA256" value={hashResult.sha256} />
-            <InputCopyable tag="SHA512" value={hashResult.sha512} />
+        <ToolPanel title="摘要">
+          <div className="-mx-2 divide-y divide-border">
+            <InputCopyable
+              tag="MD5"
+              value={hashResult.md5}
+              emptyText="输入原文后实时计算"
+              className="hover:bg-transparent"
+            />
+            <InputCopyable
+              tag="SHA1"
+              value={hashResult.sha1}
+              emptyText="输入原文后实时计算"
+              className="hover:bg-transparent"
+            />
+            <InputCopyable
+              tag="SHA256"
+              value={hashResult.sha256}
+              emptyText="输入原文后实时计算"
+              className="hover:bg-transparent"
+            />
+            <InputCopyable
+              tag="SHA512"
+              value={hashResult.sha512}
+              emptyText="输入原文后实时计算"
+              className="hover:bg-transparent"
+            />
           </div>
-        </CardContent>
-      </Card>
-    </PageContainer>
+        </ToolPanel>
+      </ConversionLayout>
+    </ToolPage>
   );
 };

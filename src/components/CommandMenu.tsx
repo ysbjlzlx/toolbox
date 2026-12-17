@@ -8,29 +8,7 @@ import { useNavigate } from "react-router";
 
 import { Icon } from "@/components/Icon";
 import { menuData } from "@/layouts/next-menu-data";
-import { isMenuGroup } from "@/lib/utils";
-import type { MenuItem, MenuNode } from "@/typing";
-
-interface CommandEntry extends MenuItem {
-  group: string;
-}
-
-/** 把两级菜单拍平，便于统一搜索 */
-const flattenMenu = (nodes: MenuNode[]): CommandEntry[] => {
-  const entries: CommandEntry[] = [];
-
-  for (const node of nodes) {
-    if (isMenuGroup(node)) {
-      for (const child of node.children) {
-        entries.push({ ...child, group: node.name });
-      }
-    } else {
-      entries.push({ ...node, group: "工具" });
-    }
-  }
-
-  return entries;
-};
+import { flattenMenu, type FlatMenuItem } from "@/lib/utils";
 
 interface CommandMenuProps {
   open: boolean;
@@ -46,7 +24,13 @@ export function CommandMenu({ open, onOpenChange }: CommandMenuProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
 
-  const entries = useMemo(() => flattenMenu(menuData), []);
+  const entries = useMemo<FlatMenuItem[]>(
+    () => [
+      { name: "首页", tips: "工具箱首页，搜索或粘贴内容", path: "/", group: "导航", keywords: ["home", "首页"] },
+      ...flattenMenu(menuData),
+    ],
+    [],
+  );
 
   const filtered = useMemo(() => {
     const keywords = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
@@ -166,8 +150,46 @@ export function CommandMenu({ open, onOpenChange }: CommandMenuProps) {
   );
 }
 
-/** 顶栏里的搜索入口，桌面上顺带提示快捷键 */
-export function CommandMenuTrigger({ onClick }: { onClick: () => void }) {
+/** 顶栏里的搜索入口：桌面端展示为居中命令条，移动端只留图标 */
+export function CommandMenuTrigger({
+  onClick,
+  variant = "default",
+}: {
+  onClick: () => void;
+  variant?: "default" | "bar" | "icon";
+}) {
+  if (variant === "icon") {
+    return (
+      <Button
+        variant="outline"
+        size="icon-sm"
+        aria-label="搜索工具"
+        className="rounded-full text-muted-foreground"
+        onClick={onClick}
+      >
+        <Icon name="Search" />
+      </Button>
+    );
+  }
+
+  if (variant === "bar") {
+    return (
+      <Button
+        variant="outline"
+        size="sm"
+        aria-label="搜索工具或粘贴内容"
+        className="w-72 justify-start rounded-full px-3 text-muted-foreground"
+        onClick={onClick}
+      >
+        <Icon name="Search" />
+        <span className="truncate">搜索工具或粘贴内容…</span>
+        <kbd className="ml-auto rounded border border-border px-1.5 py-0.5 font-mono text-[10px] tracking-tight">
+          ⌘K
+        </kbd>
+      </Button>
+    );
+  }
+
   return (
     <Button
       variant="outline"

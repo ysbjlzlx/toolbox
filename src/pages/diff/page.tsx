@@ -5,7 +5,7 @@ import { type FC, useEffect, useMemo, useRef } from "react";
 
 import { EditorLoading } from "@/components/monaco-editor/EditorLoading";
 import { getLanguageLabel, LanguageSelect } from "@/components/monaco-editor/LanguageSelect.tsx";
-import PageContainer from "@/components/PageContainer";
+import { ToolPage } from "@/components/ToolPage";
 import { useEditorReady } from "@/hooks/use-editor-ready";
 import "@/lib/monaco";
 import useJsonDiffStore from "@/stores/JsonDiffStore.ts";
@@ -103,7 +103,7 @@ export const Component: FC = () => {
   };
 
   return (
-    <PageContainer size="wide" fill className="gap-3">
+    <ToolPage size="wide" fill className="gap-3" title="Diff 对比" description="左右对比两段代码，可自动识别语言">
       <div className="shrink-0">
         <LanguageSelect
           value={languageLocked ? language : AUTO_LANGUAGE}
@@ -126,6 +126,6 @@ export const Component: FC = () => {
           />
         </div>
       </div>
-    </PageContainer>
+    </ToolPage>
   );
 };

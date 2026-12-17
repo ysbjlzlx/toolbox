@@ -1,5 +1,4 @@
 import { Button } from "@workspace/ui/components/button";
-import { Card, CardContent } from "@workspace/ui/components/card";
 import { Checkbox } from "@workspace/ui/components/checkbox";
 import { FieldLabel } from "@workspace/ui/components/field";
 import { Input } from "@workspace/ui/components/input";
@@ -20,7 +19,7 @@ import type { FC } from "react";
 import { useCallback, useMemo, useRef, useState } from "react";
 
 import { Icon, type IconName } from "@/components/Icon";
-import PageContainer from "@/components/PageContainer";
+import { ToolPage, ToolPanel } from "@/components/ToolPage";
 
 /** 内容为空时展示的默认二维码 */
 const DEFAULT_VALUE = "toolbox.fanfou.dev";
@@ -351,7 +350,7 @@ const HistoryPanel: FC<{
   onRemove: (entry: HistoryEntry) => void;
   onClear: () => void;
 }> = ({ entries, onPick, onRemove, onClear }) => (
-  <section className="mt-4 overflow-hidden rounded-xl border bg-card">
+  <section className="overflow-hidden rounded-xl border bg-card">
     <header className="flex items-center justify-between gap-3 border-b px-4 py-2">
       <div className="flex items-center gap-2">
         <Icon name="History" className="h-4 w-4 text-muted-foreground" />
@@ -522,155 +521,153 @@ export const Component: FC = () => {
   );
 
   return (
-    <PageContainer>
-      <Card>
-        <CardContent>
-          <Tabs
-            value={activeKey}
-            onValueChange={(value) => {
-              setStoredTabKey(isQrcodeTab(value) ? value : "text");
-            }}
-          >
-            <TabsList className="w-full">
-              <TabsTrigger value="text" className="flex-1">
-                文本
-              </TabsTrigger>
-              <TabsTrigger value="url" className="flex-1">
-                网址
-              </TabsTrigger>
-              <TabsTrigger value="wifi" className="flex-1">
-                Wi-Fi
-              </TabsTrigger>
-            </TabsList>
+    <ToolPage title="二维码" description="为文本、网址或 Wi-Fi 生成二维码，扫码即可使用">
+      <ToolPanel>
+        <Tabs
+          value={activeKey}
+          onValueChange={(value) => {
+            setStoredTabKey(isQrcodeTab(value) ? value : "text");
+          }}
+        >
+          <TabsList className="w-full">
+            <TabsTrigger value="text" className="flex-1">
+              文本
+            </TabsTrigger>
+            <TabsTrigger value="url" className="flex-1">
+              网址
+            </TabsTrigger>
+            <TabsTrigger value="wifi" className="flex-1">
+              Wi-Fi
+            </TabsTrigger>
+          </TabsList>
 
-            <div className="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-[minmax(0,1fr)_12rem]">
-              <div className="flex min-h-44 flex-col">
-                <TabsContent value="text" className="mt-0 flex flex-none flex-col gap-2">
-                  <Textarea
-                    value={text}
-                    onChange={(event) => {
-                      setText(event.target.value);
-                    }}
-                    onBlur={rememberText}
-                    placeholder="输入任意文本，扫码即可看到内容"
-                    className="field-sizing-fixed h-44 resize-none"
-                  />
-                  <p className="text-xs text-muted-foreground">换行、中文、表情都可以，内容会原样写进二维码</p>
-                </TabsContent>
-
-                <TabsContent value="url" className="mt-0 flex flex-none flex-col gap-2">
-                  <Textarea
-                    value={url}
-                    onChange={(event) => {
-                      setUrl(event.target.value);
-                    }}
-                    onBlur={rememberUrl}
-                    placeholder="https://example.com"
-                    className="field-sizing-fixed h-44 resize-none"
-                  />
-                  <p className="text-xs text-muted-foreground">支持 http / https、mailto、tel 等任意 URI</p>
-                </TabsContent>
-
-                <TabsContent
-                  value="wifi"
-                  className="mt-0 flex flex-none flex-col gap-3"
-                  onBlur={(event) => {
-                    // 焦点离开整个 Wi-Fi 表单时再记录，避免填一半就进历史
-                    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-                      rememberWifi();
-                    }
+          <div className="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-[minmax(0,1fr)_12rem]">
+            <div className="flex min-h-44 flex-col">
+              <TabsContent value="text" className="mt-0 flex flex-none flex-col gap-2">
+                <Textarea
+                  value={text}
+                  onChange={(event) => {
+                    setText(event.target.value);
                   }}
-                >
-                  <Input
-                    value={ssid}
-                    onChange={(event) => {
-                      setSsid(event.target.value);
-                    }}
-                    placeholder="Wi-Fi 名称（SSID）"
-                  />
-                  <div className="flex flex-col gap-3 sm:flex-row">
-                    <Select
-                      items={encryptionOptions}
-                      value={encryption}
-                      onValueChange={(value) => setEncryption((value ?? "WPA") as WifiEncryption)}
-                    >
-                      <SelectTrigger className="w-full shrink-0 sm:w-52" aria-label="加密方式">
-                        <SelectValue placeholder="加密方式" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectGroup>
-                          {encryptionOptions.map((item) => (
-                            <SelectItem key={item.value} value={item.value}>
-                              {item.label}
-                            </SelectItem>
-                          ))}
-                        </SelectGroup>
-                      </SelectContent>
-                    </Select>
-                    <InputGroup className="flex-1">
-                      <InputGroupInput
-                        type={passwordVisible ? "text" : "password"}
-                        value={password}
-                        onChange={(event) => {
-                          setPassword(event.target.value);
-                        }}
-                        placeholder="Wi-Fi 密码"
-                        disabled={encryption === "nopass"}
-                      />
-                      <InputGroupAddon align="inline-end">
-                        <InputGroupButton
-                          size="icon-xs"
-                          aria-label={passwordVisible ? "隐藏密码" : "显示密码"}
-                          title={passwordVisible ? "隐藏密码" : "显示密码"}
-                          disabled={encryption === "nopass"}
-                          onClick={() => {
-                            setPasswordVisible((visible) => !visible);
-                          }}
-                        >
-                          <Icon name={passwordVisible ? "EyeOff" : "Eye"} className="h-3.5 w-3.5" />
-                        </InputGroupButton>
-                      </InputGroupAddon>
-                    </InputGroup>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Checkbox
-                      id="wifi-hidden"
-                      checked={hidden}
-                      onCheckedChange={(checked) => {
-                        setHidden(Boolean(checked));
-                      }}
-                    />
-                    <FieldLabel htmlFor="wifi-hidden">隐藏网络</FieldLabel>
-                  </div>
-                  <p className="text-xs text-muted-foreground">扫码后手机会直接弹出加入网络，无需手动输入密码</p>
-                </TabsContent>
-              </div>
+                  onBlur={rememberText}
+                  placeholder="输入任意文本，扫码即可看到内容"
+                  className="field-sizing-fixed h-44 resize-none"
+                />
+                <p className="text-xs text-muted-foreground">换行、中文、表情都可以，内容会原样写进二维码</p>
+              </TabsContent>
 
-              <div className="flex flex-col items-center gap-2 self-start">
-                <div className="w-full rounded-xl border bg-muted/40 p-2">
-                  <div className="flex justify-center rounded-lg bg-white p-2">
-                    <QRCodeCanvas value={payload || DEFAULT_VALUE} size={152} level="M" />
-                  </div>
+              <TabsContent value="url" className="mt-0 flex flex-none flex-col gap-2">
+                <Textarea
+                  value={url}
+                  onChange={(event) => {
+                    setUrl(event.target.value);
+                  }}
+                  onBlur={rememberUrl}
+                  placeholder="https://example.com"
+                  className="field-sizing-fixed h-44 resize-none"
+                />
+                <p className="text-xs text-muted-foreground">支持 http / https、mailto、tel 等任意 URI</p>
+              </TabsContent>
+
+              <TabsContent
+                value="wifi"
+                className="mt-0 flex flex-none flex-col gap-3"
+                onBlur={(event) => {
+                  // 焦点离开整个 Wi-Fi 表单时再记录，避免填一半就进历史
+                  if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+                    rememberWifi();
+                  }
+                }}
+              >
+                <Input
+                  value={ssid}
+                  onChange={(event) => {
+                    setSsid(event.target.value);
+                  }}
+                  placeholder="Wi-Fi 名称（SSID）"
+                />
+                <div className="flex flex-col gap-3 sm:flex-row">
+                  <Select
+                    items={encryptionOptions}
+                    value={encryption}
+                    onValueChange={(value) => setEncryption((value ?? "WPA") as WifiEncryption)}
+                  >
+                    <SelectTrigger className="w-full shrink-0 sm:w-52" aria-label="加密方式">
+                      <SelectValue placeholder="加密方式" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectGroup>
+                        {encryptionOptions.map((item) => (
+                          <SelectItem key={item.value} value={item.value}>
+                            {item.label}
+                          </SelectItem>
+                        ))}
+                      </SelectGroup>
+                    </SelectContent>
+                  </Select>
+                  <InputGroup className="flex-1">
+                    <InputGroupInput
+                      type={passwordVisible ? "text" : "password"}
+                      value={password}
+                      onChange={(event) => {
+                        setPassword(event.target.value);
+                      }}
+                      placeholder="Wi-Fi 密码"
+                      disabled={encryption === "nopass"}
+                    />
+                    <InputGroupAddon align="inline-end">
+                      <InputGroupButton
+                        size="icon-xs"
+                        aria-label={passwordVisible ? "隐藏密码" : "显示密码"}
+                        title={passwordVisible ? "隐藏密码" : "显示密码"}
+                        disabled={encryption === "nopass"}
+                        onClick={() => {
+                          setPasswordVisible((visible) => !visible);
+                        }}
+                      >
+                        <Icon name={passwordVisible ? "EyeOff" : "Eye"} className="h-3.5 w-3.5" />
+                      </InputGroupButton>
+                    </InputGroupAddon>
+                  </InputGroup>
                 </div>
-                <p
-                  className="line-clamp-2 min-h-8 w-full text-center text-xs break-all text-muted-foreground"
-                  title={payload}
-                >
-                  {payload || "内容为空，当前使用默认地址"}
-                </p>
-              </div>
+                <div className="flex items-center gap-2">
+                  <Checkbox
+                    id="wifi-hidden"
+                    checked={hidden}
+                    onCheckedChange={(checked) => {
+                      setHidden(Boolean(checked));
+                    }}
+                  />
+                  <FieldLabel htmlFor="wifi-hidden">隐藏网络</FieldLabel>
+                </div>
+                <p className="text-xs text-muted-foreground">扫码后手机会直接弹出加入网络，无需手动输入密码</p>
+              </TabsContent>
             </div>
-          </Tabs>
-        </CardContent>
-      </Card>
+
+            <div className="flex flex-col items-center gap-2 self-start">
+              <div className="w-full rounded-xl border bg-muted/40 p-2">
+                <div className="flex justify-center rounded-lg bg-white p-3">
+                  <QRCodeCanvas value={payload || DEFAULT_VALUE} size={168} level="M" />
+                </div>
+              </div>
+              <p
+                className="line-clamp-2 min-h-8 w-full text-center text-xs break-all text-muted-foreground"
+                title={payload}
+              >
+                {payload || "内容为空，当前使用默认地址"}
+              </p>
+            </div>
+          </div>
+        </Tabs>
+      </ToolPanel>
 
       {activeKey === "wifi" ? (
-        <div className="mt-4 w-full">
+        <div className="w-full">
           <div className="mb-2 flex items-center justify-between gap-3">
             <span className="min-w-0 truncate text-sm text-muted-foreground">
               {`卡片预览 · 导出 PNG ${IMAGE_WIDTH} × ${IMAGE_HEIGHT} px`}
             </span>
-            <Button onClick={handleSaveImage} disabled={ssid.trim().length === 0}>
+            <Button className="shrink-0" onClick={handleSaveImage} disabled={ssid.trim().length === 0}>
               <Icon name="Download" />
               保存图片
             </Button>
@@ -714,6 +711,6 @@ export const Component: FC = () => {
           setHistory([]);
         }}
       />
-    </PageContainer>
+    </ToolPage>
   );
 };

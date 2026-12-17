@@ -18,7 +18,6 @@ import {
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { Button } from "@workspace/ui/components/button";
-import { Card, CardContent } from "@workspace/ui/components/card";
 import { Checkbox } from "@workspace/ui/components/checkbox";
 import {
   Dialog,
@@ -36,7 +35,7 @@ import type { ChangeEvent, FC, ReactNode } from "react";
 import { useMemo, useRef, useState } from "react";
 
 import { Icon } from "@/components/Icon";
-import PageContainer from "@/components/PageContainer";
+import { ToolPage, ToolPanel } from "@/components/ToolPage";
 import useAaSplitStore from "@/stores/AaSplitStore";
 import { downloadResultImage } from "@/utils/aa-split-image.ts";
 import type { AaExpense } from "@/utils/aa-split.ts";
@@ -506,272 +505,266 @@ export const Component: FC = () => {
   };
 
   return (
-    <PageContainer>
-      <Card>
-        <CardContent className="flex flex-col gap-3">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-col gap-0.5">
-              <p className="text-sm font-medium">行程</p>
-              <p className="text-xs text-muted-foreground">每趟出行存一条，切换后成员和支出整体换掉；改动会自动保存</p>
-            </div>
-            <div className="flex flex-wrap items-center gap-1.5">
-              <Button variant="outline" size="sm" onClick={() => fileRef.current?.click()}>
-                <Icon name="Upload" />
-                导入
-              </Button>
-              <Button variant="outline" size="sm" onClick={handleExportTrips}>
-                <Icon name="Download" />
-                导出
-              </Button>
-              <Button variant="outline" size="sm" disabled={!hasSettlement} onClick={handleExport}>
-                <Icon name="Download" />
-                {exported ? "已导出图片" : "导出图片"}
-              </Button>
-              <Button size="sm" onClick={newTrip}>
-                <Icon name="Plus" />
-                新建行程
-              </Button>
-            </div>
+    <ToolPage title="AA 分摊" description="一行人的花费按人头均摊，算出谁该收谁该付">
+      <ToolPanel className="gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-col gap-0.5">
+            <p className="text-sm font-medium">行程</p>
+            <p className="text-xs text-muted-foreground">每趟出行存一条，切换后成员和支出整体换掉；改动会自动保存</p>
           </div>
-
           <div className="flex flex-wrap items-center gap-1.5">
-            <div className="w-full min-w-0 md:w-auto md:flex-1">
-              <Select
-                items={trips.map((trip) => {
-                  return { label: `${trip.name} · ${trip.date}`, value: trip.id };
-                })}
-                value={currentTripId}
-                onValueChange={(value: string | null) => {
-                  if (value) {
-                    openTrip(value);
-                  }
-                }}
-              >
-                <SelectTrigger className="h-7 w-full min-w-0" aria-label="选择行程">
-                  <SelectValue placeholder="未保存的草稿" />
-                </SelectTrigger>
-                <SelectContent className="min-w-40">
-                  {trips.map((trip) => {
-                    return (
-                      <SelectItem key={trip.id} value={trip.id}>
-                        {trip.name} · {trip.date}
-                      </SelectItem>
-                    );
-                  })}
-                </SelectContent>
-              </Select>
-            </div>
-            <Input
-              type="date"
-              aria-label="行程日期"
-              value={tripDate}
-              onChange={(event) => setDate(event.target.value)}
-              className="h-7 w-34 shrink-0 px-1.5 text-xs"
-            />
-            <Button variant="outline" size="sm" className="shrink-0" onClick={() => openTripDialog("save")}>
-              另存为
+            <Button variant="outline" size="sm" onClick={() => fileRef.current?.click()}>
+              <Icon name="Upload" />
+              导入
             </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              className="shrink-0"
-              disabled={!currentTrip}
-              onClick={() => openTripDialog("rename")}
-            >
-              <Icon name="FilePen" />
-              重命名
+            <Button variant="outline" size="sm" onClick={handleExportTrips}>
+              <Icon name="Download" />
+              导出
             </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              className="shrink-0"
-              disabled={!currentTrip}
-              onClick={() => openTripDialog("delete")}
-            >
-              <Icon name="Trash2" />
-              删除
+            <Button variant="outline" size="sm" disabled={!hasSettlement} onClick={handleExport}>
+              <Icon name="Download" />
+              {exported ? "已导出图片" : "导出图片"}
+            </Button>
+            <Button size="sm" onClick={newTrip}>
+              <Icon name="Plus" />
+              新建行程
             </Button>
           </div>
+        </div>
 
-          <input
-            ref={fileRef}
-            type="file"
-            accept="application/json,.json"
-            className="hidden"
-            onChange={handleImportFile}
-          />
-
-          <p className="text-[0.625rem] text-muted-foreground">
-            {currentTrip
-              ? `当前：${currentTrip.name} · ${currentTrip.date} · 已保存 ${trips.length} 条行程`
-              : `当前是未保存的草稿（${tripDate}），点「另存为」存成一条行程`}
-            {tripHint ? ` · ${tripHint}` : ""}
-          </p>
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardContent className="flex flex-col gap-3">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-col gap-0.5">
-              <p className="text-sm font-medium">同行成员</p>
-              <p className="text-xs text-muted-foreground">所有费用按人头均摊，垫了多少最后统一结算</p>
-            </div>
-            <Button variant="outline" onClick={reset}>
-              清空重来
-            </Button>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <Input
-              aria-label="成员姓名"
-              placeholder="输入姓名后回车添加"
-              value={memberName}
-              onChange={(event) => setMemberName(event.target.value)}
-              onKeyDown={(event) => {
-                if (event.key === "Enter") {
-                  event.preventDefault();
-                  handleAddMember();
+        <div className="flex flex-wrap items-center gap-1.5">
+          <div className="w-full min-w-0 md:w-auto md:flex-1">
+            <Select
+              items={trips.map((trip) => {
+                return { label: `${trip.name} · ${trip.date}`, value: trip.id };
+              })}
+              value={currentTripId}
+              onValueChange={(value: string | null) => {
+                if (value) {
+                  openTrip(value);
                 }
               }}
-              className="min-w-0 flex-1"
-            />
-            <Button variant="outline" onClick={handleAddMember} className="shrink-0">
-              <Icon name="Plus" />
-              添加
-            </Button>
+            >
+              <SelectTrigger className="h-7 w-full min-w-0" aria-label="选择行程">
+                <SelectValue placeholder="未保存的草稿" />
+              </SelectTrigger>
+              <SelectContent className="min-w-40">
+                {trips.map((trip) => {
+                  return (
+                    <SelectItem key={trip.id} value={trip.id}>
+                      {trip.name} · {trip.date}
+                    </SelectItem>
+                  );
+                })}
+              </SelectContent>
+            </Select>
           </div>
+          <Input
+            type="date"
+            aria-label="行程日期"
+            value={tripDate}
+            onChange={(event) => setDate(event.target.value)}
+            className="h-7 w-34 shrink-0 px-1.5 text-xs"
+          />
+          <Button variant="outline" size="sm" className="shrink-0" onClick={() => openTripDialog("save")}>
+            另存为
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            className="shrink-0"
+            disabled={!currentTrip}
+            onClick={() => openTripDialog("rename")}
+          >
+            <Icon name="FilePen" />
+            重命名
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            className="shrink-0"
+            disabled={!currentTrip}
+            onClick={() => openTripDialog("delete")}
+          >
+            <Icon name="Trash2" />
+            删除
+          </Button>
+        </div>
 
-          {members.length === 0 ? (
-            <p className="text-xs text-muted-foreground">还没有成员，先加一个人才能算账</p>
-          ) : (
-            <div className="flex flex-wrap gap-1.5">
-              {members.map((member) => {
-                return (
-                  <div
-                    key={member.id}
-                    className="flex items-center gap-1 rounded-lg border border-border py-0.5 pr-0.5 pl-2"
+        <input
+          ref={fileRef}
+          type="file"
+          accept="application/json,.json"
+          className="hidden"
+          onChange={handleImportFile}
+        />
+
+        <p className="text-[0.625rem] text-muted-foreground">
+          {currentTrip
+            ? `当前：${currentTrip.name} · ${currentTrip.date} · 已保存 ${trips.length} 条行程`
+            : `当前是未保存的草稿（${tripDate}），点「另存为」存成一条行程`}
+          {tripHint ? ` · ${tripHint}` : ""}
+        </p>
+      </ToolPanel>
+
+      <ToolPanel className="gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-col gap-0.5">
+            <p className="text-sm font-medium">同行成员</p>
+            <p className="text-xs text-muted-foreground">所有费用按人头均摊，垫了多少最后统一结算</p>
+          </div>
+          <Button variant="outline" onClick={reset}>
+            清空重来
+          </Button>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <Input
+            aria-label="成员姓名"
+            placeholder="输入姓名后回车添加"
+            value={memberName}
+            onChange={(event) => setMemberName(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === "Enter") {
+                event.preventDefault();
+                handleAddMember();
+              }
+            }}
+            className="min-w-0 flex-1"
+          />
+          <Button variant="outline" onClick={handleAddMember} className="shrink-0">
+            <Icon name="Plus" />
+            添加
+          </Button>
+        </div>
+
+        {members.length === 0 ? (
+          <p className="text-xs text-muted-foreground">还没有成员，先加一个人才能算账</p>
+        ) : (
+          <div className="flex flex-wrap gap-1.5">
+            {members.map((member) => {
+              return (
+                <div
+                  key={member.id}
+                  className="flex items-center gap-1 rounded-lg border border-border py-0.5 pr-0.5 pl-2"
+                >
+                  <input
+                    aria-label={`成员姓名 ${member.name}`}
+                    value={member.name}
+                    onChange={(event) => renameMember(member.id, event.target.value)}
+                    className="w-24 bg-transparent text-xs text-foreground outline-none"
+                  />
+                  <Button
+                    variant="ghost"
+                    size="icon-xs"
+                    aria-label={`删除成员 ${member.name}`}
+                    className="text-muted-foreground"
+                    onClick={() => removeMember(member.id)}
                   >
-                    <input
-                      aria-label={`成员姓名 ${member.name}`}
-                      value={member.name}
-                      onChange={(event) => renameMember(member.id, event.target.value)}
-                      className="w-24 bg-transparent text-xs text-foreground outline-none"
-                    />
-                    <Button
-                      variant="ghost"
-                      size="icon-xs"
-                      aria-label={`删除成员 ${member.name}`}
-                      className="text-muted-foreground"
-                      onClick={() => removeMember(member.id)}
-                    >
-                      <Icon name="X" />
-                    </Button>
+                    <Icon name="X" />
+                  </Button>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </ToolPanel>
+
+      <ToolPanel className="gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-col gap-0.5">
+            <p className="text-sm font-medium">支出明细</p>
+            <p className="text-xs text-muted-foreground">
+              按天分开记，谁掏的钱就挂在谁名下；按住行首小圆点可以排序，拖到别的天就是换个天
+            </p>
+          </div>
+          <Button variant="outline" onClick={addDay}>
+            <Icon name="Plus" />
+            添加一天
+          </Button>
+        </div>
+
+        <DndContext
+          sensors={sensors}
+          collisionDetection={closestCenter}
+          modifiers={[restrictToVerticalAxis]}
+          onDragStart={handleDragStart}
+          onDragOver={handleDragOver}
+          onDragEnd={handleDragEnd}
+          onDragCancel={handleDragCancel}
+        >
+          <div ref={listRef} className="flex flex-col gap-4">
+            {Object.keys(groups)
+              .toSorted((a, b) => Number(a) - Number(b))
+              .map((key) => {
+                const ids = groups[key];
+                return (
+                  <div key={key} className="flex flex-col gap-2">
+                    <div className="flex items-center justify-between">
+                      <p className="text-xs font-medium">
+                        Day {key}
+                        <span className="ml-1.5 font-normal text-muted-foreground">
+                          · {formatDayDate(tripDate, Number(key))}
+                        </span>
+                      </p>
+                      <div className="flex items-center gap-1">
+                        <Button variant="ghost" size="xs" onClick={() => addExpense(Number(key))}>
+                          <Icon name="Plus" />
+                          添加
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="icon-xs"
+                          aria-label={`删除 Day ${key}`}
+                          className="text-muted-foreground"
+                          disabled={dayCount <= 1}
+                          onClick={() => {
+                            const day = Number(key);
+                            if ((groups[key] ?? []).length === 0) {
+                              removeDay(day);
+                            } else {
+                              setDayToRemove(day);
+                            }
+                          }}
+                        >
+                          <Icon name="Trash2" />
+                        </Button>
+                      </div>
+                    </div>
+                    <SortableContext items={ids} strategy={verticalListSortingStrategy}>
+                      <DayZone dayKey={key} day={Number(key)} isEmpty={ids.length === 0}>
+                        {ids.map((id) => {
+                          const expense = expenses.find((item) => item.id === id);
+                          if (!expense) {
+                            return null;
+                          }
+                          return (
+                            <ExpenseRow
+                              key={id}
+                              expense={expense}
+                              members={members}
+                              onUpdate={updateExpense}
+                              onRemove={removeExpense}
+                              onEditParticipants={setParticipantsForId}
+                            />
+                          );
+                        })}
+                      </DayZone>
+                    </SortableContext>
                   </div>
                 );
               })}
-            </div>
-          )}
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardContent className="flex flex-col gap-3">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-col gap-0.5">
-              <p className="text-sm font-medium">支出明细</p>
-              <p className="text-xs text-muted-foreground">
-                按天分开记，谁掏的钱就挂在谁名下；按住行首小圆点可以排序，拖到别的天就是换个天
-              </p>
-            </div>
-            <Button variant="outline" onClick={addDay}>
-              <Icon name="Plus" />
-              添加一天
-            </Button>
           </div>
-
-          <DndContext
-            sensors={sensors}
-            collisionDetection={closestCenter}
-            modifiers={[restrictToVerticalAxis]}
-            onDragStart={handleDragStart}
-            onDragOver={handleDragOver}
-            onDragEnd={handleDragEnd}
-            onDragCancel={handleDragCancel}
-          >
-            <div ref={listRef} className="flex flex-col gap-4">
-              {Object.keys(groups)
-                .toSorted((a, b) => Number(a) - Number(b))
-                .map((key) => {
-                  const ids = groups[key];
-                  return (
-                    <div key={key} className="flex flex-col gap-2">
-                      <div className="flex items-center justify-between">
-                        <p className="text-xs font-medium">
-                          Day {key}
-                          <span className="ml-1.5 font-normal text-muted-foreground">
-                            · {formatDayDate(tripDate, Number(key))}
-                          </span>
-                        </p>
-                        <div className="flex items-center gap-1">
-                          <Button variant="ghost" size="xs" onClick={() => addExpense(Number(key))}>
-                            <Icon name="Plus" />
-                            添加
-                          </Button>
-                          <Button
-                            variant="ghost"
-                            size="icon-xs"
-                            aria-label={`删除 Day ${key}`}
-                            className="text-muted-foreground"
-                            disabled={dayCount <= 1}
-                            onClick={() => {
-                              const day = Number(key);
-                              if ((groups[key] ?? []).length === 0) {
-                                removeDay(day);
-                              } else {
-                                setDayToRemove(day);
-                              }
-                            }}
-                          >
-                            <Icon name="Trash2" />
-                          </Button>
-                        </div>
-                      </div>
-                      <SortableContext items={ids} strategy={verticalListSortingStrategy}>
-                        <DayZone dayKey={key} day={Number(key)} isEmpty={ids.length === 0}>
-                          {ids.map((id) => {
-                            const expense = expenses.find((item) => item.id === id);
-                            if (!expense) {
-                              return null;
-                            }
-                            return (
-                              <ExpenseRow
-                                key={id}
-                                expense={expense}
-                                members={members}
-                                onUpdate={updateExpense}
-                                onRemove={removeExpense}
-                                onEditParticipants={setParticipantsForId}
-                              />
-                            );
-                          })}
-                        </DayZone>
-                      </SortableContext>
-                    </div>
-                  );
-                })}
-            </div>
-            <DragOverlay dropAnimation={null}>
-              {activeExpense ? (
-                <DragCard
-                  expense={activeExpense}
-                  payerName={members.find((member) => member.id === activeExpense.payerId)?.name || "未选付款人"}
-                />
-              ) : null}
-            </DragOverlay>
-          </DndContext>
-        </CardContent>
-      </Card>
+          <DragOverlay dropAnimation={null}>
+            {activeExpense ? (
+              <DragCard
+                expense={activeExpense}
+                payerName={members.find((member) => member.id === activeExpense.payerId)?.name || "未选付款人"}
+              />
+            ) : null}
+          </DragOverlay>
+        </DndContext>
+      </ToolPanel>
 
       <Dialog
         open={participantsForId !== null}
@@ -908,115 +901,113 @@ export const Component: FC = () => {
         </DialogContent>
       </Dialog>
 
-      <Card>
-        <CardContent className="flex flex-col gap-4">
-          {!hasSettlement ? (
-            <p className="py-6 text-center text-xs text-muted-foreground">
-              填好成员和支出金额后，这里会给出每人的应收应付和转账方案
-            </p>
-          ) : (
-            <>
-              <div className="flex items-center justify-between">
-                <p className="text-sm font-medium">结算</p>
-                <div className="flex items-center gap-1.5">
-                  <Button variant="outline" size="sm" onClick={handleCopy}>
-                    <Icon name="Copy" />
-                    {copied ? "已复制" : "复制结果"}
-                  </Button>
-                </div>
+      <ToolPanel>
+        {!hasSettlement ? (
+          <p className="py-6 text-center text-xs text-muted-foreground">
+            填好成员和支出金额后，这里会给出每人的应收应付和转账方案
+          </p>
+        ) : (
+          <>
+            <div className="flex items-center justify-between">
+              <p className="text-sm font-medium">结算</p>
+              <div className="flex items-center gap-1.5">
+                <Button variant="outline" size="sm" onClick={handleCopy}>
+                  <Icon name="Copy" />
+                  {copied ? "已复制" : "复制结果"}
+                </Button>
               </div>
+            </div>
 
-              <div className="grid grid-cols-3 gap-2 rounded-lg bg-muted/50 px-3 py-2">
-                <div className="flex flex-col gap-0.5">
-                  <span className="text-[0.625rem] text-muted-foreground">总花费</span>
-                  <span className="text-xs font-medium tabular-nums">{formatMoney(result.total)} 元</span>
-                </div>
-                <div className="flex flex-col gap-0.5">
-                  <span className="text-[0.625rem] text-muted-foreground">人数</span>
-                  <span className="text-xs font-medium tabular-nums">{members.length} 人</span>
-                </div>
-                <div className="flex flex-col gap-0.5">
-                  <span className="text-[0.625rem] text-muted-foreground">人均</span>
-                  <span className="text-xs font-medium tabular-nums">{formatMoney(result.perPerson)} 元</span>
-                </div>
+            <div className="grid grid-cols-3 gap-2 rounded-lg bg-muted/50 px-3 py-2">
+              <div className="flex flex-col gap-0.5">
+                <span className="text-[0.625rem] text-muted-foreground">总花费</span>
+                <span className="text-xs font-medium tabular-nums">{formatMoney(result.total)} 元</span>
               </div>
+              <div className="flex flex-col gap-0.5">
+                <span className="text-[0.625rem] text-muted-foreground">人数</span>
+                <span className="text-xs font-medium tabular-nums">{members.length} 人</span>
+              </div>
+              <div className="flex flex-col gap-0.5">
+                <span className="text-[0.625rem] text-muted-foreground">人均</span>
+                <span className="text-xs font-medium tabular-nums">{formatMoney(result.perPerson)} 元</span>
+              </div>
+            </div>
 
-              <div className="flex flex-col gap-1">
-                {result.balances.map((item) => {
-                  const isCreditor = item.balance > 0;
-                  const isDebtor = item.balance < 0;
-                  return (
-                    <div
-                      key={item.id}
-                      className={`flex items-center justify-between gap-3 rounded-md px-2.5 py-1.5 text-xs ${
-                        isCreditor ? "bg-primary/8 text-foreground" : "text-muted-foreground"
+            <div className="flex flex-col gap-1">
+              {result.balances.map((item) => {
+                const isCreditor = item.balance > 0;
+                const isDebtor = item.balance < 0;
+                return (
+                  <div
+                    key={item.id}
+                    className={`flex items-center justify-between gap-3 rounded-md px-2.5 py-1.5 text-xs ${
+                      isCreditor ? "bg-primary/8 text-foreground" : "text-muted-foreground"
+                    }`}
+                  >
+                    <span className="min-w-0 flex-1 truncate font-medium">{item.name || "未命名"}</span>
+                    <span className="shrink-0 text-[0.625rem] text-muted-foreground tabular-nums">
+                      垫付 {formatMoney(item.paid)} · 应摊 {formatMoney(item.share)}
+                    </span>
+                    <span
+                      className={`w-24 shrink-0 text-right tabular-nums ${
+                        isCreditor ? "text-foreground" : isDebtor ? "text-destructive" : ""
                       }`}
                     >
-                      <span className="min-w-0 flex-1 truncate font-medium">{item.name || "未命名"}</span>
-                      <span className="shrink-0 text-[0.625rem] text-muted-foreground tabular-nums">
-                        垫付 {formatMoney(item.paid)} · 应摊 {formatMoney(item.share)}
-                      </span>
-                      <span
-                        className={`w-24 shrink-0 text-right tabular-nums ${
-                          isCreditor ? "text-foreground" : isDebtor ? "text-destructive" : ""
-                        }`}
-                      >
-                        {isCreditor ? `应收 ${formatMoney(item.balance)}` : ""}
-                        {isDebtor ? `应付 ${formatMoney(-item.balance)}` : ""}
-                        {!isCreditor && !isDebtor ? "已平" : ""}
+                      {isCreditor ? `应收 ${formatMoney(item.balance)}` : ""}
+                      {isDebtor ? `应付 ${formatMoney(-item.balance)}` : ""}
+                      {!isCreditor && !isDebtor ? "已平" : ""}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="flex flex-col gap-1.5">
+              <p className="text-xs font-medium">消费构成</p>
+              <div className="flex flex-col gap-1.5">
+                {categories.map((item) => {
+                  return (
+                    <div key={item.key} className="flex items-center gap-2 text-[0.625rem]">
+                      <span className="w-8 shrink-0 text-muted-foreground">{item.key}</span>
+                      <div className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-muted">
+                        <div
+                          className="h-full rounded-full bg-primary/70"
+                          style={{ width: `${Math.max(item.ratio * 100, 2)}%` }}
+                        />
+                      </div>
+                      <span className="w-16 shrink-0 text-right tabular-nums">{formatMoney(item.amount)} 元</span>
+                      <span className="w-9 shrink-0 text-right text-muted-foreground tabular-nums">
+                        {(item.ratio * 100).toFixed(0)}%
                       </span>
                     </div>
                   );
                 })}
               </div>
+            </div>
 
-              <div className="flex flex-col gap-1.5">
-                <p className="text-xs font-medium">消费构成</p>
-                <div className="flex flex-col gap-1.5">
-                  {categories.map((item) => {
+            <div className="flex flex-col gap-1.5">
+              <p className="text-xs font-medium">转账方案</p>
+              {result.transfers.length === 0 ? (
+                <p className="text-[0.625rem] text-muted-foreground">所有人刚好付清，不用转账</p>
+              ) : (
+                <div className="flex flex-wrap gap-1.5">
+                  {result.transfers.map((item) => {
                     return (
-                      <div key={item.key} className="flex items-center gap-2 text-[0.625rem]">
-                        <span className="w-8 shrink-0 text-muted-foreground">{item.key}</span>
-                        <div className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-muted">
-                          <div
-                            className="h-full rounded-full bg-primary/70"
-                            style={{ width: `${Math.max(item.ratio * 100, 2)}%` }}
-                          />
-                        </div>
-                        <span className="w-16 shrink-0 text-right tabular-nums">{formatMoney(item.amount)} 元</span>
-                        <span className="w-9 shrink-0 text-right text-muted-foreground tabular-nums">
-                          {(item.ratio * 100).toFixed(0)}%
-                        </span>
-                      </div>
+                      <span
+                        key={`${item.fromId}-${item.toId}`}
+                        className="rounded-md border border-border px-2 py-1 text-[0.625rem] tabular-nums"
+                      >
+                        {item.fromName || "未命名"} → {item.toName || "未命名"}{" "}
+                        <span className="font-medium text-foreground">{formatMoney(item.amount)} 元</span>
+                      </span>
                     );
                   })}
                 </div>
-              </div>
-
-              <div className="flex flex-col gap-1.5">
-                <p className="text-xs font-medium">转账方案</p>
-                {result.transfers.length === 0 ? (
-                  <p className="text-[0.625rem] text-muted-foreground">所有人刚好付清，不用转账</p>
-                ) : (
-                  <div className="flex flex-wrap gap-1.5">
-                    {result.transfers.map((item) => {
-                      return (
-                        <span
-                          key={`${item.fromId}-${item.toId}`}
-                          className="rounded-md border border-border px-2 py-1 text-[0.625rem] tabular-nums"
-                        >
-                          {item.fromName || "未命名"} → {item.toName || "未命名"}{" "}
-                          <span className="font-medium text-foreground">{formatMoney(item.amount)} 元</span>
-                        </span>
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
-            </>
-          )}
-        </CardContent>
-      </Card>
-    </PageContainer>
+              )}
+            </div>
+          </>
+        )}
+      </ToolPanel>
+    </ToolPage>
   );
 };

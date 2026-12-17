@@ -1,4 +1,3 @@
-import { Card, CardContent } from "@workspace/ui/components/card";
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@workspace/ui/components/input-group";
 import { useLocalStorageState } from "ahooks";
 import {
@@ -16,7 +15,7 @@ import { useMemo } from "react";
 
 import { Icon } from "@/components/Icon";
 import InputCopyable from "@/components/InputCopyable.tsx";
-import PageContainer from "@/components/PageContainer";
+import { ConversionLayout, ToolPage, ToolPanel } from "@/components/ToolPage";
 import { isDateStr, isMillisecond, isNumber, isUnixSecond } from "@/utils/validator.ts";
 
 // 输入格式里年月日与时分秒都是完整的，参考日期不参与结果，用固定值保证解析是纯函数
@@ -74,36 +73,52 @@ export const Component = () => {
     ];
   }, [input]);
 
+  const invalid = input.trim().length > 0 && timeList.length === 0;
+
   return (
-    <PageContainer size="narrow">
-      <Card>
-        <CardContent className="flex flex-col gap-4">
-          <InputGroup className="h-9">
+    <ToolPage title="时间戳转换" description="Unix 时间戳与日期时间互转，自动识别秒和毫秒">
+      <ConversionLayout>
+        <ToolPanel title="输入">
+          <InputGroup className="h-10">
             <InputGroupInput
               value={input}
               onChange={inputOnChange}
-              placeholder="请输入 10 位数字（秒）、13 位数字（毫秒）或者 YYYY-MM-DD HH:mm:ss 格式字符串"
+              placeholder="10 位秒时间戳、13 位毫秒时间戳或 YYYY-MM-DD HH:mm:ss"
             />
             <InputGroupAddon align="inline-end">
-              <InputGroupButton size="icon-xs" aria-label="使用当前时间" onClick={refreshInputDate}>
+              <InputGroupButton
+                size="icon-xs"
+                aria-label="使用当前时间"
+                title="使用当前时间"
+                onClick={refreshInputDate}
+              >
                 <Icon name="RefreshCcw" className="h-3.5 w-3.5" />
               </InputGroupButton>
             </InputGroupAddon>
           </InputGroup>
+          <div className="flex flex-col gap-1.5">
+            <p className="text-xs leading-relaxed text-muted-foreground">
+              支持 10 位秒时间戳、13 位毫秒时间戳，以及 YYYY-MM-DD HH:mm:ss、YYYY-MM-DD 或 ISO 字符串。
+            </p>
+          </div>
+        </ToolPanel>
 
-          {timeList.length === 0 && input ? (
-            <p className="px-3 py-6 text-center text-sm text-muted-foreground">
+        <ToolPanel title="结果">
+          {invalid ? (
+            <p className="rounded-lg bg-destructive/10 px-3 py-2 text-xs text-destructive">
               无法识别这个时间格式，支持 10 / 13 位时间戳或 YYYY-MM-DD HH:mm:ss
             </p>
+          ) : timeList.length === 0 ? (
+            <p className="text-sm text-muted-foreground">输入时间后实时转换</p>
           ) : (
-            <div className="-mx-3 divide-y divide-border">
+            <div className="-mx-2 divide-y divide-border">
               {timeList.map((timestampVO) => (
-                <InputCopyable key={timestampVO.tag} {...timestampVO} />
+                <InputCopyable key={timestampVO.tag} {...timestampVO} className="hover:bg-transparent" />
               ))}
             </div>
           )}
-        </CardContent>
-      </Card>
-    </PageContainer>
+        </ToolPanel>
+      </ConversionLayout>
+    </ToolPage>
   );
 };

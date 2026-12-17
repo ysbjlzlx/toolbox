@@ -8,10 +8,12 @@ export interface Props {
   className?: string;
   /** 值为空时的占位文案，默认一条短横线 */
   emptyText?: string;
+  /** 空值展示的是错误说明时，用警示色显示 */
+  error?: boolean;
 }
 
 /** 只读结果行：左侧标签、中间等宽值、右侧复制按钮；窄屏时标签换到值上方 */
-const InputCopyable = ({ value, tag, className, emptyText = "—" }: Props) => {
+const InputCopyable = ({ value, tag, className, emptyText = "—", error = false }: Props) => {
   return (
     <div
       className={cn(
@@ -22,7 +24,7 @@ const InputCopyable = ({ value, tag, className, emptyText = "—" }: Props) => {
       {tag ? <span className="shrink-0 text-xs leading-5 text-muted-foreground sm:w-24 sm:pt-0.5">{tag}</span> : null}
       <div className="flex min-w-0 flex-1 items-start gap-2">
         <span className="min-w-0 flex-1 font-mono text-sm leading-5 break-all select-all">
-          {value || <span className="text-muted-foreground">{emptyText}</span>}
+          {value || <span className={cn(error ? "text-destructive" : "text-muted-foreground")}>{emptyText}</span>}
         </span>
         {value ? (
           <CopyTextButton text={value} variant="ghost" size="icon-sm" className="shrink-0 text-muted-foreground" />
