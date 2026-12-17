@@ -18,15 +18,16 @@ const readGit = (command: string) => {
 
 const readBuildInfo = () => {
   const headBranch = readGit("git rev-parse --abbrev-ref HEAD");
+  const ciCommit = process.env.WORKERS_CI_COMMIT_SHA || process.env.CF_PAGES_COMMIT_SHA || process.env.GITHUB_SHA || "";
   return {
     branch:
-      (headBranch && headBranch !== "HEAD" ? headBranch : "") ||
       process.env.WORKERS_CI_BRANCH ||
       process.env.CF_PAGES_BRANCH ||
+      (headBranch && headBranch !== "HEAD" ? headBranch : "") ||
       process.env.GITHUB_REF_NAME ||
       "unknown",
     tag: readGit("git describe --tags --exact-match HEAD"),
-    commit: readGit("git rev-parse --short HEAD"),
+    commit: (ciCommit || readGit("git rev-parse HEAD")).slice(0, 7),
   };
 };
 

@@ -56,7 +56,6 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
     };
   }, []);
 
-  const versionLabel = `${buildInfo.branch} · ${buildInfo.tag || buildInfo.commit || "unknown"}`;
   const versionTitle = `构建自 ${buildInfo.branch}${buildInfo.commit ? ` @ ${buildInfo.commit}` : ""}${
     buildInfo.tag ? `（${buildInfo.tag}）` : ""
   }`;
@@ -96,8 +95,14 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
           className="flex items-center gap-1.5 px-2 text-xs text-sidebar-foreground/60 group-data-[collapsible=icon]:hidden"
           title={versionTitle}
         >
-          <Tag className="size-3 shrink-0" />
-          <span className="truncate font-mono">{versionLabel}</span>
+          <Tag className="mt-0.5 size-3 shrink-0" />
+          <div className="min-w-0 flex-1 leading-tight">
+            <div className="truncate font-mono">
+              {buildInfo.branch}
+              {buildInfo.tag ? ` · ${buildInfo.tag}` : ""}
+            </div>
+            <div className="truncate font-mono text-sidebar-foreground/60">{buildInfo.commit || "unknown"}</div>
+          </div>
         </div>
         <SidebarMenu>
           {secondaryItems.map((item) => (
