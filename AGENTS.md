@@ -30,8 +30,8 @@ React 19 + Vite 8（rolldown） + Tailwind 4（`@tailwindcss/vite`） + shadcn�
 - `src/components/`：跨页公共组件；`src/components/ui/`：shadcn 生成物。
 - `src/stores/`：zustand（JSON 编辑器 / Diff / Formatter / Tab 状态）。
 - `src/lib`、`src/utils`、`src/hooks`：纯逻辑与工具。
-- `packages/rich-text-editor`（`@workspace/rich-text-editor`）：tiptap 富文本编辑器内核 + 控件库，`/editorcn` 使用，`exports` 直出 TS 源码与 `./style.css`；包内自带 `ui/`，不依赖 app 的 `@/components/ui`。
-- `packages/tiptap-editor`（`@workspace/tiptap-editor`）：自带工具栏与轻量 UI 的完整编辑器，`/tiptap` 使用。
+- `packages/rich-text-editor`（`@workspace/rich-text-editor`）：tiptap 富文本编辑器内核 + 控件库，`/editor` 的 editorcn 标签页使用，`exports` 直出 TS 源码与 `./style.css`；包内自带 `ui/`，不依赖 app 的 `@/components/ui`。
+- `packages/tiptap-editor`（`@workspace/tiptap-editor`）：自带工具栏与轻量 UI 的完整编辑器，`/editor` 的 Tiptap 标签页使用。
 
 页面组件统一 `export const Component: FC = () => ...`。
 
@@ -71,8 +71,8 @@ React 19 + Vite 8（rolldown） + Tailwind 4（`@tailwindcss/vite`） + shadcn�
 | -------------------------------- | ---------------------------------------------------------------------------------------------- |
 | Monaco（`@monaco-editor/react`） | `code/formatter`、`code/conversion`、`code/diff`、`json/excel`，统一走 `CodeEditor` 封装       |
 | `vanilla-jsoneditor`             | `json/json-editor`                                                                             |
-| `@workspace/rich-text-editor`    | `editorcn`（编辑器内核 + 控件库）                                                              |
-| `@workspace/tiptap-editor`       | `tiptap`（自带工具栏的完整编辑器）                                                             |
+| `@workspace/rich-text-editor`    | `/editor?tab=editorcn`（编辑器内核 + 控件库）                                                  |
+| `@workspace/tiptap-editor`       | `/editor?tab=tiptap`（自带工具栏的完整编辑器）                                                 |
 | CodeMirror                       | 仅作为 `vanilla-jsoneditor`、`@mdxeditor/editor`、`@milkdown/crepe` 的内部依赖，项目不直接引用 |
 
 改编辑器相关代码前先确认页面归属，不要把某一套编辑器的用法套到另一页上。

@@ -51,8 +51,12 @@ export const routes: RouteObject[] = [
         Component: lazyPage(() => import("@/pages/diff/page.tsx")),
       },
       {
+        path: "editor",
+        Component: lazyPage(() => import("@/pages/editor/index.tsx")),
+      },
+      {
         path: "editorcn",
-        Component: lazyPage(() => import("@/pages/editorcn/page.tsx")),
+        element: <Navigate to="/editor?tab=editorcn" replace />,
       },
       {
         path: "image",
@@ -100,11 +104,8 @@ export const routes: RouteObject[] = [
       {
         path: "markdown",
         children: [
-          {
-            path: "mdx-editor",
-            Component: lazyPage(() => import("@/pages/markdown/mdx-editor")),
-          },
-          { path: "milkdown", Component: lazyPage(() => import("@/pages/markdown/milkdown")) },
+          { path: "mdx-editor", element: <Navigate to="/editor?tab=mdx" replace /> },
+          { path: "milkdown", element: <Navigate to="/editor?tab=milkdown" replace /> },
         ],
       },
       {
@@ -117,7 +118,7 @@ export const routes: RouteObject[] = [
       },
       {
         path: "tiptap",
-        Component: lazyPage(() => import("@/pages/tiptap/page.tsx")),
+        element: <Navigate to="/editor?tab=tiptap" replace />,
       },
       {
         path: "totp",
