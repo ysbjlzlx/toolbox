@@ -11,6 +11,7 @@ import {
 } from "@workspace/ui/components/sidebar";
 import { GitBranch, MessageCircle, Tag } from "lucide-react";
 import type * as React from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router";
 
 import { menuData } from "@/layouts/next-menu-data";
@@ -23,8 +24,42 @@ const secondaryItems = [
   { name: "反馈", href: "https://github.com/ysbjlzlx/toolbox/issues", icon: <MessageCircle /> },
 ];
 
+type BuildInfo = { branch: string; tag: string; commit: string };
+
+const initialBuildInfo: BuildInfo = {
+  branch: __BUILD_BRANCH__,
+  tag: __BUILD_TAG__,
+  commit: __BUILD_COMMIT__,
+};
+
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const { setOpenMobile } = useSidebar();
+  const [buildInfo, setBuildInfo] = useState<BuildInfo>(initialBuildInfo);
+
+  // 开发模式下打包信息是在启动时注入的，这里主动取一次最新的分支 / tag / commit
+  useEffect(() => {
+    if (!import.meta.env.DEV) {
+      return;
+    }
+
+    let cancelled = false;
+    fetch("/__build-info")
+      .then((response) => (response.ok ? response.json() : null))
+      .then((info: BuildInfo | null) => {
+        if (!cancelled && info) {
+          setBuildInfo(info);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const versionLabel = `${buildInfo.branch} · ${buildInfo.tag || buildInfo.commit || "unknown"}`;
+  const versionTitle = `构建自 ${buildInfo.branch}${buildInfo.commit ? ` @ ${buildInfo.commit}` : ""}${
+    buildInfo.tag ? `（${buildInfo.tag}）` : ""
+  }`;
 
   return (
     <Sidebar {...props}>
@@ -59,13 +94,10 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       <SidebarFooter>
         <div
           className="flex items-center gap-1.5 px-2 text-xs text-sidebar-foreground/60 group-data-[collapsible=icon]:hidden"
-          title={`构建自 ${__BUILD_BRANCH__}${__BUILD_TAG__ ? ` @ ${__BUILD_TAG__}` : ""}`}
+          title={versionTitle}
         >
           <Tag className="size-3 shrink-0" />
-          <span className="truncate font-mono">
-            {__BUILD_BRANCH__}
-            {__BUILD_TAG__ ? ` · ${__BUILD_TAG__}` : ""}
-          </span>
+          <span className="truncate font-mono">{versionLabel}</span>
         </div>
         <SidebarMenu>
           {secondaryItems.map((item) => (

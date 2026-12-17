@@ -3,6 +3,7 @@ import { execSync } from "node:child_process";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
+import type { Plugin } from "vite";
 import type { VitePWAOptions } from "vite-plugin-pwa";
 import { VitePWA } from "vite-plugin-pwa";
 
@@ -15,14 +16,33 @@ const readGit = (command: string) => {
   }
 };
 
-const headBranch = readGit("git rev-parse --abbrev-ref HEAD");
-const buildBranch =
-  (headBranch && headBranch !== "HEAD" ? headBranch : "") ||
-  process.env.WORKERS_CI_BRANCH ||
-  process.env.CF_PAGES_BRANCH ||
-  process.env.GITHUB_REF_NAME ||
-  "unknown";
-const buildTag = readGit("git describe --tags --exact-match HEAD");
+const readBuildInfo = () => {
+  const headBranch = readGit("git rev-parse --abbrev-ref HEAD");
+  return {
+    branch:
+      (headBranch && headBranch !== "HEAD" ? headBranch : "") ||
+      process.env.WORKERS_CI_BRANCH ||
+      process.env.CF_PAGES_BRANCH ||
+      process.env.GITHUB_REF_NAME ||
+      "unknown",
+    tag: readGit("git describe --tags --exact-match HEAD"),
+    commit: readGit("git rev-parse --short HEAD"),
+  };
+};
+
+const buildInfo = readBuildInfo();
+
+/** 开发服务器在每次请求时实时读取 Git 信息，避免提交后仍显示旧的 tag */
+const buildInfoPlugin = (): Plugin => ({
+  name: "build-info",
+  configureServer(server) {
+    server.middlewares.use("/__build-info", (_request, response) => {
+      response.setHeader("Content-Type", "application/json");
+      response.setHeader("Cache-Control", "no-store");
+      response.end(JSON.stringify(readBuildInfo()));
+    });
+  },
+});
 
 const pwaOptions: Partial<VitePWAOptions> = {
   // 由插件注入注册脚本，发现新版本即自动接管并刷新
@@ -118,10 +138,11 @@ const pwaOptions: Partial<VitePWAOptions> = {
 };
 export default defineConfig({
   define: {
-    __BUILD_BRANCH__: JSON.stringify(buildBranch),
-    __BUILD_TAG__: JSON.stringify(buildTag),
+    __BUILD_BRANCH__: JSON.stringify(buildInfo.branch),
+    __BUILD_TAG__: JSON.stringify(buildInfo.tag),
+    __BUILD_COMMIT__: JSON.stringify(buildInfo.commit),
   },
-  plugins: [tailwindcss(), react(), VitePWA(pwaOptions)],
+  plugins: [tailwindcss(), react(), VitePWA(pwaOptions), buildInfoPlugin()],
   legacy: {
     inconsistentCjsInterop: true,
   },
