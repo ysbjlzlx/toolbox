@@ -9,7 +9,7 @@ import {
   SidebarRail,
   useSidebar,
 } from "@workspace/ui/components/sidebar";
-import { GitBranch, MessageCircle } from "lucide-react";
+import { GitBranch, MessageCircle, Tag } from "lucide-react";
 import type * as React from "react";
 import { Link } from "react-router";
 
@@ -57,6 +57,16 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         <NavMain menuData={menuData} />
       </SidebarContent>
       <SidebarFooter>
+        <div
+          className="flex items-center gap-1.5 px-2 text-xs text-sidebar-foreground/60 group-data-[collapsible=icon]:hidden"
+          title={`构建自 ${__BUILD_BRANCH__}${__BUILD_TAG__ ? ` @ ${__BUILD_TAG__}` : ""}`}
+        >
+          <Tag className="size-3 shrink-0" />
+          <span className="truncate font-mono">
+            {__BUILD_BRANCH__}
+            {__BUILD_TAG__ ? ` · ${__BUILD_TAG__}` : ""}
+          </span>
+        </div>
         <SidebarMenu>
           {secondaryItems.map((item) => (
             <SidebarMenuItem key={item.name}>

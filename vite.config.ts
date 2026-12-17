@@ -1,8 +1,28 @@
+import { execSync } from "node:child_process";
+
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 import type { VitePWAOptions } from "vite-plugin-pwa";
 import { VitePWA } from "vite-plugin-pwa";
+
+/** 读取构建时的 Git 信息；浅克隆或非 Git 环境拿不到时回退到 CI 环境变量 */
+const readGit = (command: string) => {
+  try {
+    return execSync(command, { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+  } catch {
+    return "";
+  }
+};
+
+const headBranch = readGit("git rev-parse --abbrev-ref HEAD");
+const buildBranch =
+  (headBranch && headBranch !== "HEAD" ? headBranch : "") ||
+  process.env.WORKERS_CI_BRANCH ||
+  process.env.CF_PAGES_BRANCH ||
+  process.env.GITHUB_REF_NAME ||
+  "unknown";
+const buildTag = readGit("git describe --tags --exact-match HEAD");
 
 const pwaOptions: Partial<VitePWAOptions> = {
   // 由插件注入注册脚本，发现新版本即自动接管并刷新
@@ -97,6 +117,10 @@ const pwaOptions: Partial<VitePWAOptions> = {
   },
 };
 export default defineConfig({
+  define: {
+    __BUILD_BRANCH__: JSON.stringify(buildBranch),
+    __BUILD_TAG__: JSON.stringify(buildTag),
+  },
   plugins: [tailwindcss(), react(), VitePWA(pwaOptions)],
   legacy: {
     inconsistentCjsInterop: true,
