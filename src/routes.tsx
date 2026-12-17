@@ -83,8 +83,12 @@ export const routes: RouteObject[] = [
         path: "generator",
         children: [
           {
+            index: true,
+            Component: lazyPage(() => import("@/pages/generator/index.tsx")),
+          },
+          {
             path: "id",
-            Component: lazyPage(() => import("@/pages/generator/id/page.tsx")),
+            element: <Navigate to="/generator?tab=id" replace />,
           },
         ],
       },
@@ -114,7 +118,7 @@ export const routes: RouteObject[] = [
       },
       {
         path: "password",
-        Component: lazyPage(() => import("@/pages/password")),
+        element: <Navigate to="/generator?tab=random" replace />,
       },
       {
         path: "timestamp",

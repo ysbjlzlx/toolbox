@@ -222,9 +222,6 @@ importers:
       '@repo/colors':
         specifier: workspace:@repo/colors@*
         version: link:packages/colors
-      '@sapphire/snowflake':
-        specifier: 4.0.1
-        version: 4.0.1
       '@scure/base':
         specifier: 2.5.1
         version: 2.5.1
@@ -246,9 +243,6 @@ importers:
       base-x:
         specifier: 5.0.1
         version: 5.0.1
-      bson-objectid:
-        specifier: 2.0.4
-        version: 2.0.4
       class-variance-authority:
         specifier: ^0.7.1
         version: 0.7.1
@@ -3461,10 +3455,6 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@sapphire/snowflake@4.0.1':
-    resolution: {integrity: sha512-RQE0yT2c8AhnuJO+Cq4AWu91zu4150TxazTYkyoIEqaXiSkxirjThsU7MvnHL38zhbQL16/cUjATTAFJpXovFw==}
-    engines: {node: '>=v24.0.0', npm: '>=11.0.0'}
-
   '@scure/base@2.5.1':
     resolution: {integrity: sha512-pi38Cjk4fPUzffos11L3gf7w5WQMcY1PUG96T7FNb7OOdUxpvJaKg/SCSU/O8xaDqoJdcfDj1w3bz75wYW6fqQ==}
 
@@ -4304,9 +4294,6 @@ packages:
     resolution: {integrity: sha512-1R4kiYKXGViqEN0CnoDrXc1StD9niAwu+j2dukWzrD4bJgsD4lDmEp0CRbc6E/vYJIfTHwPmwyaKtVSudICdPA==}
     engines: {node: ^6 || ^7 || ^8 || ^9 || ^10 || ^11 || ^12 || >=13.7}
     hasBin: true
-
-  bson-objectid@2.0.4:
-    resolution: {integrity: sha512-vgnKAUzcDoa+AeyYwXCoHyF2q6u/8H46dxu5JN+4/TZeq/Dlinn0K6GvxsCLb3LHUJl0m/TLiEK31kUwtgocMQ==}
 
   buffer-from@1.1.2:
     resolution: {integrity: sha512-E+XQCRwSbaaiChtv6k6Dwgc+bx+Bs6vuKJHHl5kox/BaKbhiXzqQOwK4cO22yElGp2OCmjwVhT3HmxgyPGnJfQ==}
@@ -10523,8 +10510,6 @@ snapshots:
   '@rollup/rollup-win32-x64-msvc@4.63.2':
     optional: true
 
-  '@sapphire/snowflake@4.0.1': {}
-
   '@scure/base@2.5.1': {}
 
   '@sec-ant/readable-stream@0.4.1': {}
@@ -11344,8 +11329,6 @@ snapshots:
       electron-to-chromium: 1.5.456
       node-releases: 2.0.58
       update-browserslist-db: 1.3.3(browserslist@4.29.3)
-
-  bson-objectid@2.0.4: {}
 
   buffer-from@1.1.2: {}
 

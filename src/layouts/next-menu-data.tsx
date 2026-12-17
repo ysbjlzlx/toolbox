@@ -128,17 +128,10 @@ export const menuData: MenuNode[] = [
     icon: <Icon name="ShieldCheck" />,
     children: [
       {
-        name: "ID 生成",
-        tips: "生成 Cuid2、ObjectId、NanoID、UUID、雪花 ID",
-        keywords: ["id", "uuid", "nanoid", "cuid", "雪花"],
-        path: "/generator/id",
-        icon: <Icon name="ShieldCheck" />,
-      },
-      {
-        name: "密码生成",
-        tips: "生成密码",
-        keywords: ["password", "口令", "短语密码", "pin"],
-        path: "/password",
+        name: "ID 与密码生成",
+        tips: "生成 Cuid2 / NanoID / UUID 与随机密码、短语密码",
+        keywords: ["id", "uuid", "nanoid", "cuid", "password", "口令", "短语密码", "密码"],
+        path: "/generator",
         icon: <Icon name="KeyRound" />,
       },
       {
