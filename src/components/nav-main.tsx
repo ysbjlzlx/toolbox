@@ -8,6 +8,7 @@ import {
   SidebarMenuSub,
   SidebarMenuSubButton,
   SidebarMenuSubItem,
+  useSidebar,
 } from "@workspace/ui/components/sidebar";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@workspace/ui/components/tooltip";
 import { ChevronRight } from "lucide-react";
@@ -38,6 +39,8 @@ const tipsProps = (name: string, tips?: string) => ({
 
 function NavLeaf({ item, pathname }: { item: MenuItem; pathname: string }) {
   const active = isActive(pathname, item);
+  // 移动端侧边栏是抽屉，点链接后要主动关掉；桌面端这个调用是空操作
+  const { setOpenMobile } = useSidebar();
 
   return (
     <SidebarMenuItem>
@@ -45,7 +48,14 @@ function NavLeaf({ item, pathname }: { item: MenuItem; pathname: string }) {
         isActive={active}
         aria-current={active ? "page" : undefined}
         tooltip={tipsProps(item.name, item.tips)}
-        render={<Link to={item.path} />}
+        render={
+          <Link
+            to={item.path}
+            onClick={() => {
+              setOpenMobile(false);
+            }}
+          />
+        }
       >
         {item.icon}
         <span>{item.name}</span>
@@ -56,6 +66,7 @@ function NavLeaf({ item, pathname }: { item: MenuItem; pathname: string }) {
 
 function NavGroupItem({ group, pathname }: { group: MenuGroup; pathname: string }) {
   const active = isActive(pathname, group);
+  const { setOpenMobile } = useSidebar();
   const [open, setOpen] = useState(active);
   const [prevActive, setPrevActive] = useState(active);
 
@@ -93,7 +104,14 @@ function NavGroupItem({ group, pathname }: { group: MenuGroup; pathname: string 
                         <SidebarMenuSubButton
                           isActive={childActive}
                           aria-current={childActive ? "page" : undefined}
-                          render={<Link to={child.path} />}
+                          render={
+                            <Link
+                              to={child.path}
+                              onClick={() => {
+                                setOpenMobile(false);
+                              }}
+                            />
+                          }
                         >
                           <span>{child.name}</span>
                         </SidebarMenuSubButton>

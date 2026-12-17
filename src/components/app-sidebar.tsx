@@ -7,6 +7,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarRail,
+  useSidebar,
 } from "@workspace/ui/components/sidebar";
 import { GitBranch, MessageCircle } from "lucide-react";
 import type * as React from "react";
@@ -23,12 +24,24 @@ const secondaryItems = [
 ];
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+  const { setOpenMobile } = useSidebar();
+
   return (
     <Sidebar {...props}>
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton size="lg" render={<Link to="/json" />}>
+            <SidebarMenuButton
+              size="lg"
+              render={
+                <Link
+                  to="/json"
+                  onClick={() => {
+                    setOpenMobile(false);
+                  }}
+                />
+              }
+            >
               <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
                 <img src="/logo.png" alt="logo" className="bg-white" />
               </div>
