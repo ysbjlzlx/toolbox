@@ -514,7 +514,7 @@ export const Component: FC = () => {
               <p className="text-sm font-medium">行程</p>
               <p className="text-xs text-muted-foreground">每趟出行存一条，切换后成员和支出整体换掉；改动会自动保存</p>
             </div>
-            <div className="flex items-center gap-1.5">
+            <div className="flex flex-wrap items-center gap-1.5">
               <Button variant="outline" size="sm" onClick={() => fileRef.current?.click()}>
                 <Icon name="Upload" />
                 导入
