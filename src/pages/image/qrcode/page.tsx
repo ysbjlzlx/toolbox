@@ -553,19 +553,20 @@ export const Component: FC = () => {
                     }}
                     onBlur={rememberText}
                     placeholder="输入任意文本，扫码即可看到内容"
-                    className="min-h-44 resize-none"
+                    className="field-sizing-fixed h-44 resize-none"
                   />
                   <p className="text-xs text-muted-foreground">换行、中文、表情都可以，内容会原样写进二维码</p>
                 </TabsContent>
 
                 <TabsContent value="url" className="mt-0 flex flex-none flex-col gap-2">
-                  <Input
+                  <Textarea
                     value={url}
                     onChange={(event) => {
                       setUrl(event.target.value);
                     }}
                     onBlur={rememberUrl}
                     placeholder="https://example.com"
+                    className="field-sizing-fixed h-44 resize-none"
                   />
                   <p className="text-xs text-muted-foreground">支持 http / https、mailto、tel 等任意 URI</p>
                 </TabsContent>
@@ -651,7 +652,10 @@ export const Component: FC = () => {
                     <QRCodeCanvas value={payload || DEFAULT_VALUE} size={152} level="M" />
                   </div>
                 </div>
-                <p className="line-clamp-2 w-full text-center text-xs break-all text-muted-foreground" title={payload}>
+                <p
+                  className="line-clamp-2 min-h-8 w-full text-center text-xs break-all text-muted-foreground"
+                  title={payload}
+                >
                   {payload || "内容为空，当前使用默认地址"}
                 </p>
               </div>
