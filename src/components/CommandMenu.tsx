@@ -24,13 +24,7 @@ export function CommandMenu({ open, onOpenChange }: CommandMenuProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
 
-  const entries = useMemo<FlatMenuItem[]>(
-    () => [
-      { name: "首页", tips: "工具箱首页，搜索或粘贴内容", path: "/", group: "导航", keywords: ["home", "首页"] },
-      ...flattenMenu(menuData),
-    ],
-    [],
-  );
+  const entries = useMemo<FlatMenuItem[]>(() => flattenMenu(menuData), []);
 
   const filtered = useMemo(() => {
     const keywords = query.trim().toLowerCase().split(/\s+/).filter(Boolean);

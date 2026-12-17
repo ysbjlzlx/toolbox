@@ -35,7 +35,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
               size="lg"
               render={
                 <Link
-                  to="/"
+                  to="/json"
                   onClick={() => {
                     setOpenMobile(false);
                   }}

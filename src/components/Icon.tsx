@@ -16,7 +16,6 @@ import {
   FilePen,
   Hash,
   Highlighter,
-  Home,
   History,
   Image,
   Italic,
@@ -91,8 +90,7 @@ const ICON_MAP = {
   EyeOff,
   History,
   Wifi,
-  // 导航与首页
-  Home,
+  // 导航
   Clock,
   Calculator,
   Hash,

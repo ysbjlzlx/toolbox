@@ -33,14 +33,14 @@ React 19 + Vite 8（rolldown） + Tailwind 4（`@tailwindcss/vite`） + shadcn�
 - `packages/rich-text-editor`（`@workspace/rich-text-editor`）：tiptap 富文本编辑器内核 + 控件库，`/editorcn` 使用，`exports` 直出 TS 源码与 `./style.css`；包内自带 `ui/`，不依赖 app 的 `@/components/ui`。
 - `packages/tiptap-editor`（`@workspace/tiptap-editor`）：自带工具栏与轻量 UI 的完整编辑器，`/tiptap` 使用。
 
-页面组件统一 `export const Component: FC = () => ...`（`src/pages/page.tsx` 首页是 default 导出，属例外）。
+页面组件统一 `export const Component: FC = () => ...`。
 
 ## 硬规则
 
 1. **`src/components/ui/**` 不手改。** 它是 `shadcn` 生成物，同时被 oxfmt、oxlint、knip 忽略。要调外观只能改调用处 props、`src/globals.css` 的 CSS 变量，或在外面包一层组件。需要新版组件时用 `shadcn` CLI 重新拉取。`packages/*` 里的源码是项目自有代码，正常参与 lint / 格式化。
 2. `ui/` 内部 `import { cn } from "cn"` 来自 npm 包 `cn`，不是 `@/lib/utils`。不要"顺手修正"这个导入。
 3. **工具页面最外层用 `ToolPage`**（`src/components/ToolPage.tsx`，内部包 `PageContainer`），并按内容选 `size`：`narrow`（max-w-3xl，短表单）/ `default`（max-w-5xl）/ `wide`（max-w-7xl，编辑器与表格）/ `full`。默认高度随内容、短页面由 `min-h-full` 撑满可视区，超出由 layout 的滚动容器承担；**需要锁定为视口高度的页面（编辑器类）必须传 `fill`**，否则内部 `flex-1` 与 `h-full` 会塌缩。简单转换类页面优先用 `ConversionLayout` + `ToolPanel` 双栏模板。
-4. 例外：`/` 首页（`src/pages/page.tsx`）在 `NextLayout` 内但不使用 `PageContainer`，自己控制启动台布局；`/playground` 不在 `NextLayout` 内。不要"统一"它们。
+4. 例外：`/playground` 不在 `NextLayout` 内。`/` 重定向到 `/json`，没有独立首页。
 5. 编辑器类页面统一用「`PageContainer` + `rounded-lg border` 面板」结构，不要自己加 `padding`/`height` 计算。
 
 ## 视觉与排版规范

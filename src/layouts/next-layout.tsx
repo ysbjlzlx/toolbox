@@ -13,18 +13,15 @@ import { Outlet, useLocation } from "react-router";
 
 import { AppSidebar } from "@/components/app-sidebar";
 import { CommandMenu, CommandMenuTrigger } from "@/components/CommandMenu";
-import { recordRecentTool } from "@/hooks/use-recent-tools";
 import { menuData } from "@/layouts/next-menu-data";
 import { findMenuPath, isMenuGroup } from "@/lib/utils";
 
 const NextLayout: FC = () => {
   const { pathname } = useLocation();
-  const isHome = pathname === "/";
   const path = findMenuPath(pathname, menuData);
   const lastNode = path.at(-1);
   const current = lastNode && !isMenuGroup(lastNode) ? lastNode : null;
   const currentName = current?.name;
-  const currentPath = current?.path;
   const scrollRef = useRef<HTMLDivElement>(null);
   const [commandOpen, setCommandOpen] = useState(false);
 
@@ -34,17 +31,10 @@ const NextLayout: FC = () => {
     // oxlint-disable-next-line react/exhaustive-effect-dependencies -- pathname 只作为「路由变化」的触发条件
   }, [pathname]);
 
-  // 记录最近使用过的工具
-  useEffect(() => {
-    if (currentPath) {
-      recordRecentTool(currentPath);
-    }
-  }, [currentPath]);
-
   // 浏览器标签、历史记录与 PWA 标题跟当前工具走
   useEffect(() => {
-    document.title = isHome ? "Toolbox" : currentName ? `${currentName} · Toolbox` : "Toolbox";
-  }, [currentName, isHome]);
+    document.title = currentName ? `${currentName} · Toolbox` : "Toolbox";
+  }, [currentName]);
 
   // ⌘K / Ctrl+K 打开命令面板
   useEffect(() => {
@@ -71,27 +61,19 @@ const NextLayout: FC = () => {
             <Separator orientation="vertical" className="mr-2 data-vertical:h-4 data-vertical:self-auto" />
             <Breadcrumb className="min-w-0">
               <BreadcrumbList className="text-sm/relaxed">
-                {isHome ? (
-                  <BreadcrumbItem>
-                    <BreadcrumbPage>首页</BreadcrumbPage>
+                {path.slice(0, -1).map((node) => (
+                  <Fragment key={node.name}>
+                    <BreadcrumbItem className="hidden md:inline-flex">
+                      <span className="truncate">{node.name}</span>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator className="hidden md:block" />
+                  </Fragment>
+                ))}
+                {current ? (
+                  <BreadcrumbItem className="min-w-0">
+                    <BreadcrumbPage className="truncate">{current.name}</BreadcrumbPage>
                   </BreadcrumbItem>
-                ) : (
-                  <>
-                    {path.slice(0, -1).map((node) => (
-                      <Fragment key={node.name}>
-                        <BreadcrumbItem className="hidden md:inline-flex">
-                          <span className="truncate">{node.name}</span>
-                        </BreadcrumbItem>
-                        <BreadcrumbSeparator className="hidden md:block" />
-                      </Fragment>
-                    ))}
-                    {current ? (
-                      <BreadcrumbItem className="min-w-0">
-                        <BreadcrumbPage className="truncate">{current.name}</BreadcrumbPage>
-                      </BreadcrumbItem>
-                    ) : null}
-                  </>
-                )}
+                ) : null}
               </BreadcrumbList>
             </Breadcrumb>
           </div>

@@ -1,3 +1,4 @@
+import { Navigate } from "react-router";
 import type { RouteObject } from "react-router";
 
 import { lazyPage } from "@/components/LazyPage";
@@ -5,7 +6,6 @@ import Loading from "@/components/Loading";
 import NotFound from "@/components/NotFound";
 import RouteError from "@/components/RouteError";
 import NextLayout from "@/layouts/next-layout";
-import IndexPage from "@/pages/page.tsx";
 
 export const routes: RouteObject[] = [
   {
@@ -27,7 +27,7 @@ export const routes: RouteObject[] = [
     children: [
       {
         index: true,
-        Component: IndexPage,
+        element: <Navigate to="/json" replace />,
       },
       {
         path: "base64",

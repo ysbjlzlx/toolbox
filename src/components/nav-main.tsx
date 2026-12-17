@@ -7,12 +7,9 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@workspace/ui/components/sidebar";
-import { useMemo } from "react";
 import { Link, useLocation } from "react-router";
 
-import { Icon } from "@/components/Icon";
-import { useRecentTools } from "@/hooks/use-recent-tools";
-import { flattenMenu, isActive, isMenuGroup } from "@/lib/utils";
+import { isActive, isMenuGroup } from "@/lib/utils";
 import type { MenuGroup, MenuItem, MenuNode } from "@/typing";
 
 /** 悬停提示内容：标题 + 可选说明 */
@@ -88,29 +85,12 @@ export function NavMain({ menuData }: { menuData: MenuNode[] }) {
   const { pathname } = useLocation();
   const { state, isMobile } = useSidebar();
   const collapsed = !isMobile && state === "collapsed";
-  const recentPaths = useRecentTools();
-
-  const entries = useMemo(() => flattenMenu(menuData), [menuData]);
-  const recentItems = useMemo(
-    () =>
-      recentPaths
-        .map((path) => entries.find((entry) => entry.path === path))
-        .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry)),
-    [entries, recentPaths],
-  );
-
-  const home: MenuItem = { name: "首页", path: "/", icon: <Icon name="Home" /> };
-
   if (collapsed) {
     return (
       <SidebarGroup>
         <SidebarGroupLabel>导航</SidebarGroupLabel>
         <SidebarGroupContent>
           <SidebarMenu>
-            <NavLeaf item={home} pathname={pathname} collapsed={collapsed} />
-            {recentItems.map((item) => (
-              <NavLeaf key={item.path} item={item} pathname={pathname} collapsed={collapsed} />
-            ))}
             {menuData.map((node) =>
               isMenuGroup(node) ? (
                 <CollapsedCategory key={node.name} group={node} pathname={pathname} />
@@ -126,28 +106,6 @@ export function NavMain({ menuData }: { menuData: MenuNode[] }) {
 
   return (
     <>
-      <SidebarGroup>
-        <SidebarGroupLabel>导航</SidebarGroupLabel>
-        <SidebarGroupContent>
-          <SidebarMenu>
-            <NavLeaf item={home} pathname={pathname} collapsed={false} />
-          </SidebarMenu>
-        </SidebarGroupContent>
-      </SidebarGroup>
-
-      {recentItems.length > 0 ? (
-        <SidebarGroup>
-          <SidebarGroupLabel>最近使用</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {recentItems.map((item) => (
-                <NavLeaf key={item.path} item={item} pathname={pathname} collapsed={false} />
-              ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
-      ) : null}
-
       {menuData.map((node) =>
         isMenuGroup(node) ? (
           <SidebarGroup key={node.name}>

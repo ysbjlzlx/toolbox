@@ -6,7 +6,7 @@ export const isMenuGroup = (node: MenuNode): node is MenuGroup => "children" in 
 
 export type FlatMenuItem = MenuItem & { group: string };
 
-/** 把两级菜单拍平，便于命令面板与首页统一搜索 */
+/** 把两级菜单拍平，便于命令面板搜索 */
 export const flattenMenu = (nodes: MenuNode[], topGroup = "工具"): FlatMenuItem[] => {
   const entries: FlatMenuItem[] = [];
 
