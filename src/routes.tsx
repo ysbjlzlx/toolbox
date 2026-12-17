@@ -30,8 +30,12 @@ export const routes: RouteObject[] = [
         element: <Navigate to="/json" replace />,
       },
       {
+        path: "codec",
+        Component: lazyPage(() => import("@/pages/codec/index.tsx")),
+      },
+      {
         path: "base64",
-        Component: lazyPage(() => import("@/pages/base64/page.tsx")),
+        element: <Navigate to="/codec?tab=base" replace />,
       },
       {
         path: "code",
@@ -86,7 +90,7 @@ export const routes: RouteObject[] = [
       },
       {
         path: "hash",
-        Component: lazyPage(() => import("@/pages/hash/page.tsx")),
+        element: <Navigate to="/codec?tab=hash" replace />,
       },
       {
         path: "json",
