@@ -26,6 +26,7 @@ import {
   Quote,
   RefreshCcw,
   Repeat,
+  Search,
   ShieldCheck,
   Shuffle,
   Strikethrough,
@@ -77,6 +78,7 @@ const ICON_MAP = {
   ArrowLeftRight,
   // 页面：TOTP
   Plus,
+  Search,
   Trash2,
   // 页面：QRCode
   Eye,

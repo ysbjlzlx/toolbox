@@ -1,5 +1,6 @@
 import { Card, CardContent } from "@workspace/ui/components/card";
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@workspace/ui/components/input-group";
+import { useLocalStorageState } from "ahooks";
 import {
   formatISO,
   formatISO9075,
@@ -11,7 +12,7 @@ import {
   parseISO,
 } from "date-fns";
 import type { ChangeEvent } from "react";
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 
 import { Icon } from "@/components/Icon";
 import InputCopyable from "@/components/InputCopyable.tsx";
@@ -27,7 +28,10 @@ interface TimestampVO {
 }
 
 export const Component = () => {
-  const [input, setInput] = useState<string>(() => formatISO9075(new Date()));
+  // 刷新后保留上次输入；首次进入用当前时间
+  const [input, setInput] = useLocalStorageState<string>("timestamp:input", {
+    defaultValue: () => formatISO9075(new Date()),
+  });
 
   const inputOnChange = (e: ChangeEvent<HTMLInputElement>) => {
     setInput(e.target.value);
@@ -54,6 +58,10 @@ export const Component = () => {
       instance = parse(input, "yyyy-MM-dd", REFERENCE_DATE);
     } else {
       instance = parseISO(input);
+    }
+
+    if (Number.isNaN(instance.valueOf())) {
+      return [];
     }
 
     return [
@@ -83,11 +91,17 @@ export const Component = () => {
             </InputGroupAddon>
           </InputGroup>
 
-          <div className="-mx-3 divide-y divide-border">
-            {timeList.map((timestampVO) => (
-              <InputCopyable key={timestampVO.tag} {...timestampVO} />
-            ))}
-          </div>
+          {timeList.length === 0 && input ? (
+            <p className="px-3 py-6 text-center text-sm text-muted-foreground">
+              无法识别这个时间格式，支持 10 / 13 位时间戳或 YYYY-MM-DD HH:mm:ss
+            </p>
+          ) : (
+            <div className="-mx-3 divide-y divide-border">
+              {timeList.map((timestampVO) => (
+                <InputCopyable key={timestampVO.tag} {...timestampVO} />
+              ))}
+            </div>
+          )}
         </CardContent>
       </Card>
     </PageContainer>

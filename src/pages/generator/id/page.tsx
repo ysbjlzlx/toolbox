@@ -3,6 +3,7 @@ import { TwitterSnowflake } from "@sapphire/snowflake";
 import { Button } from "@workspace/ui/components/button";
 import { Card, CardContent } from "@workspace/ui/components/card";
 import { Tabs, TabsList, TabsTrigger } from "@workspace/ui/components/tabs";
+import { useLocalStorageState } from "ahooks";
 import ObjectID from "bson-objectid";
 import { nanoid } from "nanoid";
 import type { FC } from "react";
@@ -40,8 +41,10 @@ const generate = (type: IdType): string => {
 };
 
 export const Component: FC = () => {
-  const [type, setType] = useState<IdType>("cuid");
-  const [result, setResult] = useState<string>(() => generate("cuid"));
+  const [storedType, setType] = useLocalStorageState<string>("id:type", { defaultValue: "cuid" });
+  // 本地数据可能被改坏，兜底到 Cuid2
+  const type: IdType = options.some((item) => item.value === storedType) ? (storedType as IdType) : "cuid";
+  const [result, setResult] = useState<string>(() => generate(type));
 
   return (
     <PageContainer size="narrow">

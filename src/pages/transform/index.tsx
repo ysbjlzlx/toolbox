@@ -9,8 +9,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@workspace/ui/components/select";
+import { useLocalStorageState } from "ahooks";
 import type { FC } from "react";
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 
 import PageContainer from "@/components/PageContainer";
 
@@ -66,11 +67,22 @@ const formatPressure = (value: number) => {
 };
 
 export const Component: FC = () => {
-  const [bitRateValue, setBitRateValue] = useState<string>("3000");
-  const [bitRateUnit, setBitRateUnit] = useState<string>("Mbps");
-  const [byteRateUnit, setByteRateUnit] = useState<string>("MiB/s");
-  const [pressureValue, setPressureValue] = useState<string>("1.01");
-  const [pressureUnit, setPressureUnit] = useState<string>("bar");
+  // 记住上次的数值与单位，刷新不用重填
+  const [bitRateValue, setBitRateValue] = useLocalStorageState<string>("transform:bitRateValue", {
+    defaultValue: "3000",
+  });
+  const [bitRateUnit, setBitRateUnit] = useLocalStorageState<string>("transform:bitRateUnit", {
+    defaultValue: "Mbps",
+  });
+  const [byteRateUnit, setByteRateUnit] = useLocalStorageState<string>("transform:byteRateUnit", {
+    defaultValue: "MiB/s",
+  });
+  const [pressureValue, setPressureValue] = useLocalStorageState<string>("transform:pressureValue", {
+    defaultValue: "1.01",
+  });
+  const [pressureUnit, setPressureUnit] = useLocalStorageState<string>("transform:pressureUnit", {
+    defaultValue: "bar",
+  });
 
   const byteRateValue = useMemo(() => {
     const bit = (Number.parseFloat(bitRateValue) || 0) * (bitRateFactors[bitRateUnit] ?? 1);

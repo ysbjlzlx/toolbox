@@ -17,11 +17,7 @@ export const Component: FC = () => {
       defaultValue: "Hello, Milkdown!",
     });
 
-    crepeRef.current.create().then((editor) => {
-      editor.onStatusChange((status) => {
-        console.log(status);
-      });
-    });
+    void crepeRef.current.create();
 
     return () => {
       // To destroy the editor

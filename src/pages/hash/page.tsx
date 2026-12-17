@@ -3,8 +3,9 @@ import { sha256 as SHA256, sha512 as SHA512 } from "@noble/hashes/sha2.js";
 import { bytesToHex } from "@noble/hashes/utils.js";
 import { Card, CardContent } from "@workspace/ui/components/card";
 import { Textarea } from "@workspace/ui/components/textarea";
+import { useLocalStorageState } from "ahooks";
 import type { FC } from "react";
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 
 import InputCopyable from "@/components/InputCopyable.tsx";
 import PageContainer from "@/components/PageContainer";
@@ -19,7 +20,8 @@ interface HashResult {
 const emptyResult: HashResult = { md5: "", sha1: "", sha256: "", sha512: "" };
 
 export const Component: FC = () => {
-  const [plainText, setPlainText] = useState<string>("");
+  // 刷新后保留上次输入，方便对照同一条内容
+  const [plainText, setPlainText] = useLocalStorageState<string>("hash:input", { defaultValue: "" });
 
   const hashResult = useMemo<HashResult>(() => {
     if (!plainText) {

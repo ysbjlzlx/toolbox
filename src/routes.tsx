@@ -3,6 +3,7 @@ import type { RouteObject } from "react-router";
 import { lazyPage } from "@/components/LazyPage";
 import Loading from "@/components/Loading";
 import NotFound from "@/components/NotFound";
+import RouteError from "@/components/RouteError";
 import NextLayout from "@/layouts/next-layout";
 import IndexPage from "@/pages/page.tsx";
 
@@ -10,6 +11,7 @@ export const routes: RouteObject[] = [
   {
     path: "/",
     HydrateFallback: Loading,
+    errorElement: <RouteError />,
     children: [
       {
         index: true,
@@ -25,6 +27,7 @@ export const routes: RouteObject[] = [
     path: "/",
     element: <NextLayout />,
     HydrateFallback: Loading,
+    errorElement: <RouteError />,
     children: [
       {
         path: "base64",
