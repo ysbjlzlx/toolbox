@@ -7,14 +7,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@workspace/ui/components/select";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@workspace/ui/components/tabs";
 import FileSaver from "file-saver";
 import JSON5 from "json5";
 import { type ChangeEvent, useCallback, useMemo, useRef, useState } from "react";
 import * as XLSX from "xlsx";
 
 import { CodeEditor } from "@/components/monaco-editor/CodeEditor.tsx";
-import { ToolPage, ToolPanel } from "@/components/ToolPage";
+import { ToolPanel } from "@/components/ToolPage";
 
 import DataPreviewTable from "./DataPreviewTable.tsx";
 
@@ -148,9 +147,7 @@ const ErrorBox = ({ title, description }: { title: string; description: string }
   </div>
 );
 
-export const Component = () => {
-  const [activeKey, setActiveKey] = useState<string>("to-excel");
-
+export const ExcelConverter = ({ mode }: { mode: "to-excel" | "to-json" }) => {
   // JSON → Excel
   const [jsonText, setJsonText] = useState<string>(SAMPLE_JSON);
   const parsed = useMemo(() => parseJson(jsonText), [jsonText]);
@@ -249,138 +246,127 @@ export const Component = () => {
   const jsonResult = useMemo(() => (excelRows.length > 0 ? JSON.stringify(excelRows, null, 2) : ""), [excelRows]);
 
   return (
-    <ToolPage size="wide" title="JSON ⇄ Excel" description="JSON 与 Excel 表格双向转换，本地解析与导出">
-      <ToolPanel>
-        <Tabs value={activeKey} onValueChange={setActiveKey}>
-          <TabsList className="w-full">
-            <TabsTrigger value="to-excel" className="flex-1">
-              JSON → Excel
-            </TabsTrigger>
-            <TabsTrigger value="to-json" className="flex-1">
-              Excel → JSON
-            </TabsTrigger>
-          </TabsList>
+    <ToolPanel className="min-h-0 flex-1 overflow-auto">
+      {mode === "to-excel" ? (
+        <div className="flex flex-col gap-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <input ref={jsonFileRef} type="file" accept=".json,.txt" className="hidden" onChange={handleJsonFile} />
+            <Button variant="outline" onClick={() => jsonFileRef.current?.click()}>
+              上传 JSON 文件
+            </Button>
+            <Button
+              disabled={parsed.rows.length === 0}
+              onClick={() => {
+                downloadExcel(parsed.rows, parsed.columns);
+              }}
+            >
+              下载 Excel
+            </Button>
+            <span className="text-sm text-muted-foreground">
+              {parsed.rows.length} 行 · {parsed.columns.length} 列
+            </span>
+          </div>
 
-          <TabsContent value="to-excel" className="flex flex-col gap-3 pt-3">
-            <div className="flex flex-wrap items-center gap-2">
-              <input ref={jsonFileRef} type="file" accept=".json,.txt" className="hidden" onChange={handleJsonFile} />
-              <Button variant="outline" onClick={() => jsonFileRef.current?.click()}>
-                上传 JSON 文件
-              </Button>
-              <Button
-                disabled={parsed.rows.length === 0}
-                onClick={() => {
-                  downloadExcel(parsed.rows, parsed.columns);
-                }}
+          {parsed.error !== null ? <ErrorBox title="JSON 解析失败" description={parsed.error} /> : null}
+
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            <div className="min-w-0">
+              <div className="mb-1 text-xs text-muted-foreground">JSON 输入（支持 JSON5：可留尾逗号、省略引号）</div>
+              <div className="overflow-hidden rounded-lg border">
+                <CodeEditor
+                  height={320}
+                  language="json"
+                  value={jsonText}
+                  onChange={setJsonText}
+                  onMount={(_editor, monaco) => {
+                    // 输入区按 JSON5 宽松校验：允许注释与尾逗号
+                    monaco.json.jsonDefaults.setDiagnosticsOptions({
+                      allowComments: true,
+                      trailingCommas: "ignore",
+                    });
+                  }}
+                />
+              </div>
+            </div>
+
+            <div className="min-w-0">
+              <div className="mb-1 text-xs text-muted-foreground">
+                表格预览
+                {parsed.rows.length > PREVIEW_LIMIT ? `（仅显示前 ${PREVIEW_LIMIT} 行，下载含全部）` : ""}
+              </div>
+              <DataPreviewTable columns={parsed.columns} rows={previewRows} maxHeight={320} />
+            </div>
+          </div>
+        </div>
+      ) : (
+        <div className="flex flex-col gap-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <input
+              ref={excelFileRef}
+              type="file"
+              accept=".xlsx,.xls,.csv"
+              className="hidden"
+              onChange={handleExcelFile}
+            />
+            <Button variant="outline" onClick={() => excelFileRef.current?.click()}>
+              上传 Excel / CSV
+            </Button>
+
+            {workbook && workbook.SheetNames.length > 1 ? (
+              <Select
+                items={workbook.SheetNames.map((name) => ({ label: name, value: name }))}
+                value={sheetName}
+                onValueChange={(value) => setSheetName(value ?? "")}
               >
-                下载 Excel
-              </Button>
-              <span className="text-sm text-muted-foreground">
-                {parsed.rows.length} 行 · {parsed.columns.length} 列
-              </span>
+                <SelectTrigger className="w-40" aria-label="选择工作表">
+                  <SelectValue placeholder="工作表" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectGroup>
+                    {workbook.SheetNames.map((name) => (
+                      <SelectItem key={name} value={name}>
+                        {name}
+                      </SelectItem>
+                    ))}
+                  </SelectGroup>
+                </SelectContent>
+              </Select>
+            ) : null}
+
+            <Button
+              disabled={excelRows.length === 0}
+              onClick={() => {
+                downloadJson(excelRows);
+              }}
+            >
+              下载 JSON
+            </Button>
+
+            <span className="text-sm text-muted-foreground">
+              {workbook ? `${sheetName} · ${excelRows.length} 行` : "尚未选择文件"}
+            </span>
+          </div>
+
+          {fileError !== null ? <ErrorBox title="文件解析失败" description={fileError} /> : null}
+
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            <div className="min-w-0">
+              <div className="mb-1 text-xs text-muted-foreground">
+                表格预览
+                {excelRows.length > PREVIEW_LIMIT ? `（仅显示前 ${PREVIEW_LIMIT} 行）` : ""}
+              </div>
+              <DataPreviewTable columns={excelColumns} rows={excelRows.slice(0, PREVIEW_LIMIT)} maxHeight={320} />
             </div>
 
-            {parsed.error !== null ? <ErrorBox title="JSON 解析失败" description={parsed.error} /> : null}
-
-            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-              <div className="min-w-0">
-                <div className="mb-1 text-xs text-muted-foreground">JSON 输入（支持 JSON5：可留尾逗号、省略引号）</div>
-                <div className="overflow-hidden rounded-lg border">
-                  <CodeEditor
-                    height={320}
-                    language="json"
-                    value={jsonText}
-                    onChange={setJsonText}
-                    onMount={(_editor, monaco) => {
-                      // 输入区按 JSON5 宽松校验：允许注释与尾逗号
-                      monaco.json.jsonDefaults.setDiagnosticsOptions({
-                        allowComments: true,
-                        trailingCommas: "ignore",
-                      });
-                    }}
-                  />
-                </div>
-              </div>
-
-              <div className="min-w-0">
-                <div className="mb-1 text-xs text-muted-foreground">
-                  表格预览
-                  {parsed.rows.length > PREVIEW_LIMIT ? `（仅显示前 ${PREVIEW_LIMIT} 行，下载含全部）` : ""}
-                </div>
-                <DataPreviewTable columns={parsed.columns} rows={previewRows} maxHeight={320} />
+            <div className="min-w-0">
+              <div className="mb-1 text-xs text-muted-foreground">JSON 结果</div>
+              <div className="overflow-hidden rounded-lg border">
+                <CodeEditor height={320} language="json" readOnly value={jsonResult} />
               </div>
             </div>
-          </TabsContent>
-
-          <TabsContent value="to-json" className="flex flex-col gap-3 pt-3">
-            <div className="flex flex-wrap items-center gap-2">
-              <input
-                ref={excelFileRef}
-                type="file"
-                accept=".xlsx,.xls,.csv"
-                className="hidden"
-                onChange={handleExcelFile}
-              />
-              <Button variant="outline" onClick={() => excelFileRef.current?.click()}>
-                上传 Excel / CSV
-              </Button>
-
-              {workbook && workbook.SheetNames.length > 1 ? (
-                <Select
-                  items={workbook.SheetNames.map((name) => ({ label: name, value: name }))}
-                  value={sheetName}
-                  onValueChange={(value) => setSheetName(value ?? "")}
-                >
-                  <SelectTrigger className="w-40" aria-label="选择工作表">
-                    <SelectValue placeholder="工作表" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectGroup>
-                      {workbook.SheetNames.map((name) => (
-                        <SelectItem key={name} value={name}>
-                          {name}
-                        </SelectItem>
-                      ))}
-                    </SelectGroup>
-                  </SelectContent>
-                </Select>
-              ) : null}
-
-              <Button
-                disabled={excelRows.length === 0}
-                onClick={() => {
-                  downloadJson(excelRows);
-                }}
-              >
-                下载 JSON
-              </Button>
-
-              <span className="text-sm text-muted-foreground">
-                {workbook ? `${sheetName} · ${excelRows.length} 行` : "尚未选择文件"}
-              </span>
-            </div>
-
-            {fileError !== null ? <ErrorBox title="文件解析失败" description={fileError} /> : null}
-
-            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-              <div className="min-w-0">
-                <div className="mb-1 text-xs text-muted-foreground">
-                  表格预览
-                  {excelRows.length > PREVIEW_LIMIT ? `（仅显示前 ${PREVIEW_LIMIT} 行）` : ""}
-                </div>
-                <DataPreviewTable columns={excelColumns} rows={excelRows.slice(0, PREVIEW_LIMIT)} maxHeight={320} />
-              </div>
-
-              <div className="min-w-0">
-                <div className="mb-1 text-xs text-muted-foreground">JSON 结果</div>
-                <div className="overflow-hidden rounded-lg border">
-                  <CodeEditor height={320} language="json" readOnly value={jsonResult} />
-                </div>
-              </div>
-            </div>
-          </TabsContent>
-        </Tabs>
-      </ToolPanel>
-    </ToolPage>
+          </div>
+        </div>
+      )}
+    </ToolPanel>
   );
 };

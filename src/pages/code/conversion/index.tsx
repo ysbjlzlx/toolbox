@@ -1,136 +1,46 @@
-import { Button } from "@workspace/ui/components/button";
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@workspace/ui/components/select";
-import XMLBuilder from "fast-xml-builder";
-import { XMLParser } from "fast-xml-parser";
-import * as LosslessJSON from "lossless-json";
-import { useState } from "react";
-import YAML from "yaml";
+import { Tabs, TabsList, TabsTrigger } from "@workspace/ui/components/tabs";
+import { useSearchParams } from "react-router";
 
-import { Icon } from "@/components/Icon";
-import { CodeEditor } from "@/components/monaco-editor/CodeEditor.tsx";
-import { ToolPage, ToolPanel } from "@/components/ToolPage";
-import { format } from "@/utils/formatter.ts";
+import { ToolPage } from "@/components/ToolPage";
 
-const typeOptions = [
-  { label: "JSON", value: "json" },
-  { label: "YAML", value: "yaml" },
-  { label: "XML", value: "xml" },
+import { ExcelConverter } from "./excel";
+import { FormatsConverter } from "./formats";
+
+const tabs = [
+  { value: "formats", label: "JSON / YAML / XML" },
+  { value: "to-excel", label: "JSON → Excel" },
+  { value: "to-json", label: "Excel → JSON" },
 ];
 
 export const Component = () => {
-  const [sourceType, setSourceType] = useState<string>("json");
-  const [targetType, setTargetType] = useState<string>("yaml");
-  const [sourceValue, setSourceValue] = useState<string>("");
-  const [targetValue, setTargetValue] = useState<string>("");
+  const [searchParams, setSearchParams] = useSearchParams();
 
-  const onClickSyncAltBtn = () => {
-    const targetTypeTmp = targetType;
-    setTargetType(sourceType);
-    setSourceType(targetTypeTmp);
-  };
+  const tabParam = searchParams?.get("tab") ?? "";
+  const activeTab = tabs.some((tab) => tab.value === tabParam) ? tabParam : "formats";
 
-  const onClickConversionBtn = () => {
-    if (sourceValue === undefined || sourceValue === "") {
-      return;
-    }
-
-    let sourceObj = null;
-
-    // 解析 source
-    try {
-      if (sourceType === "json") {
-        sourceObj = LosslessJSON.parse(sourceValue, null, LosslessJSON.parseNumberAndBigInt);
-      } else if (sourceType === "yaml") {
-        sourceObj = YAML.parse(sourceValue, { intAsBigInt: true });
-      } else if (sourceType === "xml") {
-        const xmlParser = new XMLParser();
-        sourceObj = xmlParser.parse(sourceValue);
-      }
-    } catch (e) {
-      alert(e);
-    }
-
-    // 设置 target
-    try {
-      if (targetType === "yaml") {
-        format(YAML.stringify(sourceObj), "yaml").then((val) => {
-          setTargetValue(val);
-        });
-      } else if (targetType === "json") {
-        format(LosslessJSON.stringify(sourceObj) || "", "json").then((val) => {
-          setTargetValue(val);
-        });
-      } else if (targetType === "xml") {
-        const xmlBuilder = new XMLBuilder({
-          ignoreAttributes: false,
-          format: true,
-          oneListGroup: true,
-          suppressEmptyNode: true,
-        });
-        setTargetValue(xmlBuilder.build(sourceObj));
-      }
-    } catch (e) {
-      alert(e);
-    }
+  const onTabChange = (key: string) => {
+    const params = new URLSearchParams(searchParams);
+    params.set("tab", key);
+    setSearchParams(params, { replace: true });
   };
 
   return (
-    <ToolPage size="wide" fill title="格式转换" description="JSON / YAML / XML 互转，支持双向转换">
-      <ToolPanel className="shrink-0">
-        <div className="flex flex-wrap items-center gap-3">
-          <Select items={typeOptions} value={sourceType} onValueChange={(value) => setSourceType(value ?? "json")}>
-            <SelectTrigger className="w-[150px]">
-              <SelectValue placeholder="源格式" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectGroup>
-                {typeOptions.map((item) => (
-                  <SelectItem key={item.value} value={item.value}>
-                    {item.label}
-                  </SelectItem>
-                ))}
-              </SelectGroup>
-            </SelectContent>
-          </Select>
+    <ToolPage size="wide" fill title="JSON 格式转换" description="JSON、YAML、XML 与 Excel 双向转换">
+      <Tabs value={activeTab} onValueChange={onTabChange} className="flex min-h-0 flex-1 flex-col gap-3">
+        <TabsList className="w-full shrink-0">
+          {tabs.map((tab) => (
+            <TabsTrigger key={tab.value} value={tab.value} className="flex-1">
+              {tab.label}
+            </TabsTrigger>
+          ))}
+        </TabsList>
 
-          <Button variant="outline" size="icon" aria-label="交换源与目标格式" onClick={onClickSyncAltBtn}>
-            <Icon name="ArrowLeftRight" />
-          </Button>
-
-          <Select items={typeOptions} value={targetType} onValueChange={(value) => setTargetType(value ?? "yaml")}>
-            <SelectTrigger className="w-[150px]">
-              <SelectValue placeholder="目标格式" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectGroup>
-                {typeOptions.map((item) => (
-                  <SelectItem key={item.value} value={item.value}>
-                    {item.label}
-                  </SelectItem>
-                ))}
-              </SelectGroup>
-            </SelectContent>
-          </Select>
-
-          <Button onClick={onClickConversionBtn}>转换</Button>
-        </div>
-      </ToolPanel>
-
-      <div className="grid min-h-0 flex-1 grid-cols-1 gap-4 md:grid-cols-2">
-        <div className="min-h-0 overflow-hidden rounded-lg border">
-          <CodeEditor value={sourceValue} onChange={setSourceValue} language={sourceType} />
-        </div>
-        <div className="min-h-0 overflow-hidden rounded-lg border">
-          <CodeEditor value={targetValue} onChange={setTargetValue} language={targetType} />
-        </div>
-      </div>
+        {activeTab === "formats" ? (
+          <FormatsConverter />
+        ) : (
+          <ExcelConverter mode={activeTab === "to-json" ? "to-json" : "to-excel"} />
+        )}
+      </Tabs>
     </ToolPage>
   );
 };

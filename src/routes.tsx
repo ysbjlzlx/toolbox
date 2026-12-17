@@ -97,7 +97,7 @@ export const routes: RouteObject[] = [
           },
           {
             path: "excel",
-            Component: lazyPage(() => import("@/pages/json/excel/page.tsx")),
+            element: <Navigate to="/code/conversion?tab=to-excel" replace />,
           },
         ],
       },
