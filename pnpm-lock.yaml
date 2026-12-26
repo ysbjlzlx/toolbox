@@ -208,8 +208,8 @@ importers:
         specifier: 7.23.1
         version: 7.23.1(prosemirror-model@1.25.13)(prosemirror-state@1.4.4)(prosemirror-view@1.42.6)(supports-color@10.2.2)(typescript@7.1.2)
       '@milkdown/kit':
-        specifier: 7.23.1
-        version: 7.23.1(@codemirror/language@6.12.4)(@codemirror/state@6.7.6)(@codemirror/view@6.44.2)(supports-color@10.2.2)(typescript@7.1.2)
+        specifier: 7.27.0
+        version: 7.27.0(@codemirror/language@6.12.4)(@codemirror/state@6.7.6)(@codemirror/view@6.44.2)(@types/mdast@4.0.4)(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@10.2.2))(supports-color@10.2.2)(typescript@7.1.2)
       '@monaco-editor/react':
         specifier: 4.7.0
         version: 4.7.0(monaco-editor@0.58.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -2170,8 +2170,18 @@ packages:
       '@codemirror/state': ^6
       '@codemirror/view': ^6
 
+  '@milkdown/components@7.27.0':
+    resolution: {integrity: sha512-hVq/weGSFBhC/FsolX/XLxxywvuU9Swk4pRgdWkLQkkbZP9zmm7clVmcsh4EM8Bp54USY3uvyzDMOTWKuRMOLg==}
+    peerDependencies:
+      '@codemirror/language': ^6
+      '@codemirror/state': ^6
+      '@codemirror/view': ^6
+
   '@milkdown/core@7.23.1':
     resolution: {integrity: sha512-YkeR3edSef1kXozWrvxaP+JoZnTZxzP5mJsWpM7zTd2PeqBc4CyYQnwQO4BKkLMoLeq+aT10CcXg1rdA6k9pkQ==}
+
+  '@milkdown/core@7.27.0':
+    resolution: {integrity: sha512-Y25bRaqujX5lPGyg/UaGixM+HEW7bXnUX8CeXtf1eNv/KjuC8rByw9oJTpwIV33vHfZh69PJ2039KOdbXfTt2g==}
 
   '@milkdown/crepe@7.23.1':
     resolution: {integrity: sha512-6Dq5fpbbzYKMAs7x8JNvWTFVH7mDtIIju2vd+JJvXbgrrEo29LX8ElD16xLQuclt5Q6fbUSvWeAEkBUL1b4neA==}
@@ -2179,62 +2189,128 @@ packages:
   '@milkdown/ctx@7.23.1':
     resolution: {integrity: sha512-Z8c9Me7/yzMZ4IRitg3APwDHVBtvyPQol0Iax+ibslgTykXoyYqRRlRdmP1uTXgXCIJvI0ScR2vul6wk+8EGHg==}
 
+  '@milkdown/ctx@7.27.0':
+    resolution: {integrity: sha512-tZebJtQueAbU8YqcgUZjPqZjuup0VvL4Gspdnxnd8tmOQxOuV/jVP7nCAN7QdVVVGzkrIdjYnAXT6klBDZ3Avg==}
+
   '@milkdown/exception@7.23.1':
     resolution: {integrity: sha512-oGgjaJCPPADD7RhsJ1w1pJuSmZ3VCMglWR2/sTqK090KIp9ZWI/KVNJ14ars0Zxrszi0oWtUVSWFw5zOvE+T+w==}
+
+  '@milkdown/exception@7.27.0':
+    resolution: {integrity: sha512-NGCGVcG6hD2GyYi0eUCRAtrBk+9Kq3LtTgLGfa89gurqMCJn5a5+MWwFcbEzbQo20i48xeYaLgxxXRHZVLdSdg==}
 
   '@milkdown/kit@7.23.1':
     resolution: {integrity: sha512-zBROVN9TR/WfaV46Truypzez1/ZhH2eVNsG54BuRyNfxDCbwWO3bmquigK/lakQbPCfsraaP0+fQtVe+p9bvDQ==}
 
+  '@milkdown/kit@7.27.0':
+    resolution: {integrity: sha512-zVOVm4ZHlw0psNC1Hdj6cEnNCUShcb6rs27cjECOI/nuV+ehWYkz2HQyW7xLwZcT9XimoWhNba1UFkRvcxcTBA==}
+
   '@milkdown/plugin-block@7.23.1':
     resolution: {integrity: sha512-swGC5ylRy7h48IQQAJypP7PUEfj649EBJHez/UdiUBukn8HHKUlTpjFY9badU+RdaWKfHMCbnDE3JXVYq/jL9w==}
+
+  '@milkdown/plugin-block@7.27.0':
+    resolution: {integrity: sha512-tKokfaAg3oLsPmyiezFAdvhciED2RWrnV9BJ2hEc8s2Br488zx7eOjhkAYVQCr6j9RGN2li/XeK+DSHiXnvRjw==}
 
   '@milkdown/plugin-clipboard@7.23.1':
     resolution: {integrity: sha512-bSVWg4RxGCT5/YBS7bsU+2ZHmJbiZBmBz0jIWPsOCcA23xUwWBO0EW00afDHUqPjHeqmn75jMNQzp30xzRNUTg==}
 
+  '@milkdown/plugin-clipboard@7.27.0':
+    resolution: {integrity: sha512-0V+uOhqtb02hbgB09MRdUNPdy1OoMV6WcaG29kn1sBuISlLDdITGt0P0eEnH03Ms6F06KdCgj/MU08LnTZAEmw==}
+
   '@milkdown/plugin-cursor@7.23.1':
     resolution: {integrity: sha512-UmLajW56WkFvI1lSkhvdx/cmceruBj8mdrlgUvJi3W9SnGw7AxbJ8MGO/juz5tnDi93I7OM5rvc25xw7YuJAoA==}
+
+  '@milkdown/plugin-cursor@7.27.0':
+    resolution: {integrity: sha512-+AXtCtI7aQpEuDi0TLK+8j1zbT3vy9zAqGLBXgYaDIF/+Ib/CO0eNd6fDSOQKh0Cib2v+/8GNBzGOcj5ZPsfFA==}
 
   '@milkdown/plugin-diff@7.23.1':
     resolution: {integrity: sha512-GnQz7JRL9Nf8qCY0C/3Y2Zok/tB46/Aa0zUh+d6rB/voiAXrVlzTr3Qezu9MRMQo5V7kMwbxMM61xEPGfm8b2g==}
 
+  '@milkdown/plugin-diff@7.27.0':
+    resolution: {integrity: sha512-kO7lIzcRkjsOAfYLrkcLnKDtpXeOxwT9Y7ZE3BOJCOEuwsWBh5qp+qKz/aiqNhELuvLyVHi072e/9AYdFpZB6g==}
+
+  '@milkdown/plugin-frontmatter@7.27.0':
+    resolution: {integrity: sha512-1LC37+17qL/edh2AzjrJVpLWU8vQ0GRC4Pp4Tf7kC1luuIFD2pVmREEaB73H5ToAdn/A9LullmRJO7Mjy5HmCw==}
+
   '@milkdown/plugin-history@7.23.1':
     resolution: {integrity: sha512-/j298OkZeOytcRRou9kjWvOc2oDd4kkC9uW6dKPZi32eb7AA/09XLVi2WkLpc0ax/Z5jQSEnVZRNW13NNqpGhA==}
+
+  '@milkdown/plugin-history@7.27.0':
+    resolution: {integrity: sha512-e10seZ1Uwx/9jrqwSOJfXJBaJ5lHnUlKYILBi5OVDQz3aiOdqsESCbKBSZfC/BwLvPK9pxAX5RLL1PA7MTilrA==}
 
   '@milkdown/plugin-indent@7.23.1':
     resolution: {integrity: sha512-urqZiAIiSKQ2C/QdmkC6BsT8sC5gJFV83z+VWVHC0esGLXBqvg3cnpUErxBGX1NdljJzaJaJ1t1dZVoSjvAS7w==}
 
+  '@milkdown/plugin-indent@7.27.0':
+    resolution: {integrity: sha512-ymROJjwX0s+9QliLhxYsD4yO1AJfSuQ9w035k3P1X7HNavK55d0fTHHq4NkDGJXiGkZskbedgX2P9/ugF+6vGw==}
+
   '@milkdown/plugin-listener@7.23.1':
     resolution: {integrity: sha512-RaumxasDzAUgRAcNFFwav5xLuuYjVaAsROcTBKXL4IYC/RZMC4gPMKPCVspwmZSE/r3wTnp6u0cksqODLyAkfQ==}
+
+  '@milkdown/plugin-listener@7.27.0':
+    resolution: {integrity: sha512-ntnR/3TshJ+aZBrxxFHEvv3aFJeHC8MNyPNIa9SetQvtft7CvkDdBzw00YfHW2+pm7mIKCPAO5yjieu3yMvw9Q==}
+
+  '@milkdown/plugin-mdx@7.27.0':
+    resolution: {integrity: sha512-lW1GpaMlssDd4gFUIqom2y7zvXCAixxvPaIXhOxoWwLI+1pAdWZnbXA/usxEt+F5LDdoyNT+cecRFUlZw/Vafw==}
 
   '@milkdown/plugin-slash@7.23.1':
     resolution: {integrity: sha512-hthH+ET2R+Koes9dQLljSDB7G0t1t/6Mwh/k8fwLAlVQ+6CcGGAZ5r0UupxXApqNow5YYIhfqZ7bl5MTHpPGXQ==}
 
+  '@milkdown/plugin-slash@7.27.0':
+    resolution: {integrity: sha512-9D3mZh7MvpnyOHe3fFFm8KcueuHpGxOTzUGvamDRe4EteJ00sItuWN/2G7YPt38V3H/Pdzj/e3rMmywNWv8QZA==}
+
   '@milkdown/plugin-streaming@7.23.1':
     resolution: {integrity: sha512-icucyB/mR9pX5pJY9q9Gu1aa7UGzSLXlJWPG5kBUUcNjE9qzzUSlEF2wSHxusCrIRTtBDx49A1bTxnLXhgGwyg==}
+
+  '@milkdown/plugin-streaming@7.27.0':
+    resolution: {integrity: sha512-TM0sHhhqJbN5fzTxGbRe1/KayLrG66nsETKn2UYMzsWSEEyN7Kc4Tq1C9+oLtAmn3HZzFOUshRbcUL/xVKU1SA==}
 
   '@milkdown/plugin-tooltip@7.23.1':
     resolution: {integrity: sha512-iAl5Nkie3c0GH0SJft0lbwcNSnj09AeuGpvko/rWRTxF9WMM9Esd3PC7VtWtXIeSueWCcBPTB2xqwl4knYcJRQ==}
 
+  '@milkdown/plugin-tooltip@7.27.0':
+    resolution: {integrity: sha512-sFt0vpjtq310NCf9tI3Lgluh9lR7gorAN7G4ZN6nIFVFuXZxS7ORJ7ZO6V7x34y30bbT/zHLdBEZY3GuOzQrzA==}
+
   '@milkdown/plugin-trailing@7.23.1':
     resolution: {integrity: sha512-+v8BV0aROGo9A6S1RW+PwAu7T0noUvEFBiNE3flYKVftqH3g1SJQ7Vwf2vvxn/XeFvStSCpwURTJLaHhtnXI+g==}
+
+  '@milkdown/plugin-trailing@7.27.0':
+    resolution: {integrity: sha512-nK2HH74qYJP/7j6NQ/KpHGcfdWwRe0LQ+i/p6oaR2aPDjwUO2ASHNMVVt7PAq959pZwbAdY4jOMU9fiBPJoXgA==}
 
   '@milkdown/plugin-upload@7.23.1':
     resolution: {integrity: sha512-PPHP1A8X3z7KHxaupgEshoFHjlrma8DLerKdHKhNg27yO4vCR8UKfao/20wEjYuDGd1TjNjyhN7pQRFETCP7Hw==}
 
+  '@milkdown/plugin-upload@7.27.0':
+    resolution: {integrity: sha512-VE+TZXG3iv0ZPFU4Z7gDG68JuCsdFVJi8e3MlcGOMRTIKYgKS1chr+465+MpMsrFYBqr99JvMMRQ4VR/IwHjqQ==}
+
   '@milkdown/preset-commonmark@7.23.1':
     resolution: {integrity: sha512-UW87tv8kqIV74Trm+zb6C6OwhceKaqHgxgmPsv/Jug3f/JiYr1hYyD+gpMg4S/FZp3xw/1uOFro0H0NlJ4FmGA==}
+
+  '@milkdown/preset-commonmark@7.27.0':
+    resolution: {integrity: sha512-uHQokJVvLqf2WD5mfusADvroFaJL9H4YGWngha6qJ5SSVmsJCJVz4VRItsmu2EVktMZwQ+oB8AhnTLDkS/1WNw==}
 
   '@milkdown/preset-gfm@7.23.1':
     resolution: {integrity: sha512-Zn9+wFErRzPnNUdVu7nf4uQeycNyUDzQDjTlTjeshqi7nbY5aGSn+bmfyTsDyBgDjj9sEuuluT7vPGmSxDE0PQ==}
 
+  '@milkdown/preset-gfm@7.27.0':
+    resolution: {integrity: sha512-1xFGeD75d5RE5DGlxH8ZjVUswNSZtskO7ogp98hQLdil/pbGX7OeP49YB/zps9ZMGx/gFaQ/yT8Ps+RY8Vs0dg==}
+
   '@milkdown/prose@7.23.1':
     resolution: {integrity: sha512-JTxOF7ntyxMyM/xPvCXcV+VRpIEGBB+P911gC/0gB1kRTqIUbP4oMw2H4Iihb2E6c7WVBaqA10zxxEFKAHHeiw==}
+
+  '@milkdown/prose@7.27.0':
+    resolution: {integrity: sha512-rZYuU1i026VYwOpKDhi5w4TeQ4HB243yxHzc3aFI/RkkmPMfVg/uCv3PEQs1clAOI05v8pltRWnmEMdGWs0sCw==}
 
   '@milkdown/transformer@7.23.1':
     resolution: {integrity: sha512-/+B3X8dd8hDeN0lza/utw68RWWSk6KmWz7C5YB1JNdFwn1Ve1BydCALIT2OmnDk/k8bJyUmWLEwpExN2oO+Q8g==}
 
+  '@milkdown/transformer@7.27.0':
+    resolution: {integrity: sha512-nMBeIurDrK74VUYACmWM1YnmyA96vjOlc20To/kmDccwbXRsbnpbtq+QUUFJjVEStMPq5PndeX35H/ddaBkwwg==}
+
   '@milkdown/utils@7.23.1':
     resolution: {integrity: sha512-X4qj+ncLyc+2VZashK4wmrJgS+pZ9L8Ki/fhxwy0E9cjR1g2BWA319kbaCYuVcRcw8Qz0BzpupVXzkQIzbuI8g==}
+
+  '@milkdown/utils@7.27.0':
+    resolution: {integrity: sha512-5dpFkUGkSP18wArFLO3tcJiYwc3LKZez8OTpKsRVvCz1p7a3YYjitc4S0EDpiTEWwiWTUM4nvVxRxJRAvYgaaA==}
 
   '@modelcontextprotocol/core@2.4.0':
     resolution: {integrity: sha512-z8QBKqdfXLPzkLQuG4xp8hrVEMm1PZ1IgxMN2sMbJiFiAKOWXnAzogXn2W4aqIBlP1ea6U5yiqVquvUNM1Cj6Q==}
@@ -4935,6 +5011,10 @@ packages:
     resolution: {integrity: sha512-QRbvDIbx6YklUe6RxeTeleMR0yv3cYH6PsPZHcnVn7xv7zO1BHN8r0XETu8n6Ye3Q+ahtSarc3WgtNWmehIBfA==}
     engines: {node: '>=18'}
 
+  get-east-asian-width@1.7.0:
+    resolution: {integrity: sha512-XjH1AECxf0giL2V1aU8vKyRR2ppRUb5c0EvT7zuJTokQ74bNo52zOtghqdWIqrhUD79fo3x0WfKZdOqxF6LG1Q==}
+    engines: {node: '>=18'}
+
   get-intrinsic@1.3.0:
     resolution: {integrity: sha512-9fSjSaos/fRIVIp+xSJlE6lfwhES7LNtKaCBIamHsjr2na1BiABJPo0mOjjz8GJDURarmCPGqaiVg5mfjb98CQ==}
     engines: {node: '>= 0.4'}
@@ -5706,6 +5786,16 @@ packages:
   mdast-util-phrasing@4.1.0:
     resolution: {integrity: sha512-TqICwyvJJpBwvGAMZjj4J2n0X8QWp21b9l0o7eXyVJ25YNWYbJDVIyD1bZXE6WtV6RmKJVYmQAKWa0zWOABz2w==}
 
+  mdast-util-to-markdown-cjk-friendly@1.0.4:
+    resolution: {integrity: sha512-k/nhXeb9cZev+rmm4F4QYY9/99AC7BMTB0Zc0vWM9Ch5lY1sXcX0gsv2l5ys+KUGswHyUf+AkUjVCQgcrCUlug==}
+    engines: {node: '>=18'}
+    peerDependencies:
+      '@types/mdast': '*'
+      mdast-util-to-markdown: ^2.1.3
+    peerDependenciesMeta:
+      '@types/mdast':
+        optional: true
+
   mdast-util-to-markdown@2.1.3:
     resolution: {integrity: sha512-wgyJtgUkUcdU7zci7uuwc/tzoAhm0TswWhaXuvnWolqug+8jY7bgNkBBL0dYBnHgc/tHL7lCzRdPsdUxUKKBqw==}
 
@@ -5727,6 +5817,25 @@ packages:
 
   micromark-core-commonmark@2.0.3:
     resolution: {integrity: sha512-RDBrHEMSxVFLg6xvnXmb1Ayr2WzLAWjeSATAoxwKYJV94TeNavgoIdA0a9ytzDSVzBy2YKFK+emCPOEibLeCrg==}
+
+  micromark-extension-cjk-friendly-util@3.0.2:
+    resolution: {integrity: sha512-GF0JkMC+C4xptOjA9Gat+Aoik7tfPU6uUnqWEnXzyrEJh8jg9meo+hcerMe7Q10zIU29YHzopIs4Q0MgpeUgPg==}
+    engines: {node: '>=18'}
+    peerDependencies:
+      micromark-util-types: '*'
+    peerDependenciesMeta:
+      micromark-util-types:
+        optional: true
+
+  micromark-extension-cjk-friendly@2.0.4:
+    resolution: {integrity: sha512-yPqIkFZeD4Pz2Gf18jatZIjSn1nzZGjBCKe76GUcV6CqUdGyE3odDpLGxMQJimXapGepffE4lbEhQaC4UPZ6EQ==}
+    engines: {node: '>=18'}
+    peerDependencies:
+      micromark: ^4.0.0
+      micromark-util-types: ^2.0.0
+    peerDependenciesMeta:
+      micromark-util-types:
+        optional: true
 
   micromark-extension-directive@3.0.2:
     resolution: {integrity: sha512-wjcXHgk+PPdmvR58Le9d7zQYWy+vKEU9Se44p2CrCDPiLr2FMyiT4Fyb5UFKFC66wGB3kPlgD7q3TnoqPS7SZA==}
@@ -6537,6 +6646,9 @@ packages:
     resolution: {integrity: sha512-NgRBy2Nx/bE+9F27nVHnqcN5HjyLmecqsqx2PJHu3/IEtADD4WuxuXIVExD5PoSDFVrl78dOonfcOe5O+5nbzQ==}
     hasBin: true
 
+  remark-frontmatter@5.0.0:
+    resolution: {integrity: sha512-XTFYvNASMe5iPN0719nPrdItC9aU0ssC4v14mH1BCi1u0n1gAocqcujWUrByftZTbLhRtiKRyjYTSIOcr69UVQ==}
+
   remark-gfm@4.0.1:
     resolution: {integrity: sha512-1quofZ2RQ9EWdeN34S79+KExV1764+wCUGop5CPL1WGdD0ocPpu91lzPGbwWMECpEpd42kJGQwzRfyov9j4yNg==}
 
@@ -6545,6 +6657,9 @@ packages:
 
   remark-math@6.0.0:
     resolution: {integrity: sha512-MMqgnP74Igy+S3WwnhQ7kqGlEerTETXMvJhrUzDikVZ2/uogJCb+WHUg97hK9/jcfc0dkD73s3LN8zU49cTEtA==}
+
+  remark-mdx@3.1.1:
+    resolution: {integrity: sha512-Pjj2IYlUY3+D8x00UJsIOg5BEvfMyeI+2uLPn9VO9Wg4MEtN/VTIq2NEJQfde9PnX15KgtHyl9S0BcTnWrIuWg==}
 
   remark-parse@11.0.0:
     resolution: {integrity: sha512-FCxlKLNGknS5ba/1lmpYijMUzX2esxW5xQqjWxw2eHFfS2MSdaHVINFmhjo+qN1WhZhNimq0dZATN9pH0IDrpA==}
@@ -9420,12 +9535,54 @@ snapshots:
       - supports-color
       - typescript
 
+  '@milkdown/components@7.27.0(@codemirror/language@6.12.4)(@codemirror/state@6.7.6)(@codemirror/view@6.44.2)(@types/mdast@4.0.4)(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@10.2.2))(supports-color@10.2.2)(typescript@7.1.2)':
+    dependencies:
+      '@codemirror/language': 6.12.4
+      '@codemirror/state': 6.7.6
+      '@codemirror/view': 6.44.2
+      '@floating-ui/dom': 1.8.0
+      '@milkdown/core': 7.27.0(supports-color@10.2.2)
+      '@milkdown/ctx': 7.27.0
+      '@milkdown/exception': 7.27.0
+      '@milkdown/plugin-diff': 7.27.0(supports-color@10.2.2)
+      '@milkdown/plugin-tooltip': 7.27.0(supports-color@10.2.2)
+      '@milkdown/preset-commonmark': 7.27.0(@types/mdast@4.0.4)(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@10.2.2))(supports-color@10.2.2)
+      '@milkdown/preset-gfm': 7.27.0(@types/mdast@4.0.4)(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@10.2.2))(supports-color@10.2.2)
+      '@milkdown/prose': 7.27.0
+      '@milkdown/transformer': 7.27.0(supports-color@10.2.2)
+      '@milkdown/utils': 7.27.0(supports-color@10.2.2)
+      '@types/lodash-es': 4.17.12
+      clsx: 2.1.1
+      dompurify: 3.4.17
+      lodash-es: 4.18.1
+      nanoid: 6.0.2
+      unist-util-visit: 5.1.0
+      vue: 3.5.42(typescript@7.1.2)
+    transitivePeerDependencies:
+      - '@types/mdast'
+      - micromark
+      - micromark-util-types
+      - supports-color
+      - typescript
+
   '@milkdown/core@7.23.1(supports-color@10.2.2)':
     dependencies:
       '@milkdown/ctx': 7.23.1
       '@milkdown/exception': 7.23.1
       '@milkdown/prose': 7.23.1
       '@milkdown/transformer': 7.23.1(supports-color@10.2.2)
+      remark-parse: 11.0.0(supports-color@10.2.2)
+      remark-stringify: 11.0.0
+      unified: 11.0.5
+    transitivePeerDependencies:
+      - supports-color
+
+  '@milkdown/core@7.27.0(supports-color@10.2.2)':
+    dependencies:
+      '@milkdown/ctx': 7.27.0
+      '@milkdown/exception': 7.27.0
+      '@milkdown/prose': 7.27.0
+      '@milkdown/transformer': 7.27.0(supports-color@10.2.2)
       remark-parse: 11.0.0(supports-color@10.2.2)
       remark-stringify: 11.0.0
       unified: 11.0.5
@@ -9460,7 +9617,13 @@ snapshots:
     dependencies:
       '@milkdown/exception': 7.23.1
 
+  '@milkdown/ctx@7.27.0':
+    dependencies:
+      '@milkdown/exception': 7.27.0
+
   '@milkdown/exception@7.23.1': {}
+
+  '@milkdown/exception@7.27.0': {}
 
   '@milkdown/kit@7.23.1(@codemirror/language@6.12.4)(@codemirror/state@6.7.6)(@codemirror/view@6.44.2)(supports-color@10.2.2)(typescript@7.1.2)':
     dependencies:
@@ -9492,6 +9655,41 @@ snapshots:
       - supports-color
       - typescript
 
+  '@milkdown/kit@7.27.0(@codemirror/language@6.12.4)(@codemirror/state@6.7.6)(@codemirror/view@6.44.2)(@types/mdast@4.0.4)(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@10.2.2))(supports-color@10.2.2)(typescript@7.1.2)':
+    dependencies:
+      '@milkdown/components': 7.27.0(@codemirror/language@6.12.4)(@codemirror/state@6.7.6)(@codemirror/view@6.44.2)(@types/mdast@4.0.4)(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@10.2.2))(supports-color@10.2.2)(typescript@7.1.2)
+      '@milkdown/core': 7.27.0(supports-color@10.2.2)
+      '@milkdown/ctx': 7.27.0
+      '@milkdown/exception': 7.27.0
+      '@milkdown/plugin-block': 7.27.0(supports-color@10.2.2)
+      '@milkdown/plugin-clipboard': 7.27.0(supports-color@10.2.2)
+      '@milkdown/plugin-cursor': 7.27.0(supports-color@10.2.2)
+      '@milkdown/plugin-diff': 7.27.0(supports-color@10.2.2)
+      '@milkdown/plugin-frontmatter': 7.27.0(@types/mdast@4.0.4)(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@10.2.2))(supports-color@10.2.2)
+      '@milkdown/plugin-history': 7.27.0(supports-color@10.2.2)
+      '@milkdown/plugin-indent': 7.27.0(supports-color@10.2.2)
+      '@milkdown/plugin-listener': 7.27.0(supports-color@10.2.2)
+      '@milkdown/plugin-mdx': 7.27.0(@types/mdast@4.0.4)(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@10.2.2))(supports-color@10.2.2)
+      '@milkdown/plugin-slash': 7.27.0(supports-color@10.2.2)
+      '@milkdown/plugin-streaming': 7.27.0(supports-color@10.2.2)
+      '@milkdown/plugin-tooltip': 7.27.0(supports-color@10.2.2)
+      '@milkdown/plugin-trailing': 7.27.0(supports-color@10.2.2)
+      '@milkdown/plugin-upload': 7.27.0(supports-color@10.2.2)
+      '@milkdown/preset-commonmark': 7.27.0(@types/mdast@4.0.4)(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@10.2.2))(supports-color@10.2.2)
+      '@milkdown/preset-gfm': 7.27.0(@types/mdast@4.0.4)(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@10.2.2))(supports-color@10.2.2)
+      '@milkdown/prose': 7.27.0
+      '@milkdown/transformer': 7.27.0(supports-color@10.2.2)
+      '@milkdown/utils': 7.27.0(supports-color@10.2.2)
+    transitivePeerDependencies:
+      - '@codemirror/language'
+      - '@codemirror/state'
+      - '@codemirror/view'
+      - '@types/mdast'
+      - micromark
+      - micromark-util-types
+      - supports-color
+      - typescript
+
   '@milkdown/plugin-block@7.23.1(supports-color@10.2.2)':
     dependencies:
       '@floating-ui/dom': 1.8.0
@@ -9504,6 +9702,16 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
+  '@milkdown/plugin-block@7.27.0(supports-color@10.2.2)':
+    dependencies:
+      '@floating-ui/dom': 1.8.0
+      '@milkdown/core': 7.27.0(supports-color@10.2.2)
+      '@milkdown/ctx': 7.27.0
+      '@milkdown/prose': 7.27.0
+      '@milkdown/utils': 7.27.0(supports-color@10.2.2)
+    transitivePeerDependencies:
+      - supports-color
+
   '@milkdown/plugin-clipboard@7.23.1(supports-color@10.2.2)':
     dependencies:
       '@milkdown/core': 7.23.1(supports-color@10.2.2)
@@ -9513,11 +9721,29 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
+  '@milkdown/plugin-clipboard@7.27.0(supports-color@10.2.2)':
+    dependencies:
+      '@milkdown/core': 7.27.0(supports-color@10.2.2)
+      '@milkdown/ctx': 7.27.0
+      '@milkdown/prose': 7.27.0
+      '@milkdown/utils': 7.27.0(supports-color@10.2.2)
+    transitivePeerDependencies:
+      - supports-color
+
   '@milkdown/plugin-cursor@7.23.1(supports-color@10.2.2)':
     dependencies:
       '@milkdown/ctx': 7.23.1
       '@milkdown/prose': 7.23.1
       '@milkdown/utils': 7.23.1(supports-color@10.2.2)
+      prosemirror-drop-indicator: 0.1.4
+    transitivePeerDependencies:
+      - supports-color
+
+  '@milkdown/plugin-cursor@7.27.0(supports-color@10.2.2)':
+    dependencies:
+      '@milkdown/ctx': 7.27.0
+      '@milkdown/prose': 7.27.0
+      '@milkdown/utils': 7.27.0(supports-color@10.2.2)
       prosemirror-drop-indicator: 0.1.4
     transitivePeerDependencies:
       - supports-color
@@ -9532,6 +9758,32 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
+  '@milkdown/plugin-diff@7.27.0(supports-color@10.2.2)':
+    dependencies:
+      '@milkdown/core': 7.27.0(supports-color@10.2.2)
+      '@milkdown/ctx': 7.27.0
+      '@milkdown/prose': 7.27.0
+      '@milkdown/transformer': 7.27.0(supports-color@10.2.2)
+      '@milkdown/utils': 7.27.0(supports-color@10.2.2)
+    transitivePeerDependencies:
+      - supports-color
+
+  '@milkdown/plugin-frontmatter@7.27.0(@types/mdast@4.0.4)(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@10.2.2))(supports-color@10.2.2)':
+    dependencies:
+      '@milkdown/core': 7.27.0(supports-color@10.2.2)
+      '@milkdown/ctx': 7.27.0
+      '@milkdown/preset-commonmark': 7.27.0(@types/mdast@4.0.4)(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@10.2.2))(supports-color@10.2.2)
+      '@milkdown/prose': 7.27.0
+      '@milkdown/transformer': 7.27.0(supports-color@10.2.2)
+      '@milkdown/utils': 7.27.0(supports-color@10.2.2)
+      micromark-extension-frontmatter: 2.0.0
+      remark-frontmatter: 5.0.0(supports-color@10.2.2)
+    transitivePeerDependencies:
+      - '@types/mdast'
+      - micromark
+      - micromark-util-types
+      - supports-color
+
   '@milkdown/plugin-history@7.23.1(supports-color@10.2.2)':
     dependencies:
       '@milkdown/core': 7.23.1(supports-color@10.2.2)
@@ -9541,11 +9793,28 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
+  '@milkdown/plugin-history@7.27.0(supports-color@10.2.2)':
+    dependencies:
+      '@milkdown/core': 7.27.0(supports-color@10.2.2)
+      '@milkdown/ctx': 7.27.0
+      '@milkdown/prose': 7.27.0
+      '@milkdown/utils': 7.27.0(supports-color@10.2.2)
+    transitivePeerDependencies:
+      - supports-color
+
   '@milkdown/plugin-indent@7.23.1(supports-color@10.2.2)':
     dependencies:
       '@milkdown/ctx': 7.23.1
       '@milkdown/prose': 7.23.1
       '@milkdown/utils': 7.23.1(supports-color@10.2.2)
+    transitivePeerDependencies:
+      - supports-color
+
+  '@milkdown/plugin-indent@7.27.0(supports-color@10.2.2)':
+    dependencies:
+      '@milkdown/ctx': 7.27.0
+      '@milkdown/prose': 7.27.0
+      '@milkdown/utils': 7.27.0(supports-color@10.2.2)
     transitivePeerDependencies:
       - supports-color
 
@@ -9559,12 +9828,49 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
+  '@milkdown/plugin-listener@7.27.0(supports-color@10.2.2)':
+    dependencies:
+      '@milkdown/core': 7.27.0(supports-color@10.2.2)
+      '@milkdown/ctx': 7.27.0
+      '@milkdown/prose': 7.27.0
+      '@types/lodash-es': 4.17.12
+      lodash-es: 4.18.1
+    transitivePeerDependencies:
+      - supports-color
+
+  '@milkdown/plugin-mdx@7.27.0(@types/mdast@4.0.4)(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@10.2.2))(supports-color@10.2.2)':
+    dependencies:
+      '@milkdown/core': 7.27.0(supports-color@10.2.2)
+      '@milkdown/ctx': 7.27.0
+      '@milkdown/preset-commonmark': 7.27.0(@types/mdast@4.0.4)(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@10.2.2))(supports-color@10.2.2)
+      '@milkdown/prose': 7.27.0
+      '@milkdown/transformer': 7.27.0(supports-color@10.2.2)
+      '@milkdown/utils': 7.27.0(supports-color@10.2.2)
+      remark-mdx: 3.1.1(supports-color@10.2.2)
+      unist-util-visit-parents: 6.0.2
+    transitivePeerDependencies:
+      - '@types/mdast'
+      - micromark
+      - micromark-util-types
+      - supports-color
+
   '@milkdown/plugin-slash@7.23.1(supports-color@10.2.2)':
     dependencies:
       '@floating-ui/dom': 1.8.0
       '@milkdown/ctx': 7.23.1
       '@milkdown/prose': 7.23.1
       '@milkdown/utils': 7.23.1(supports-color@10.2.2)
+      '@types/lodash-es': 4.17.12
+      lodash-es: 4.18.1
+    transitivePeerDependencies:
+      - supports-color
+
+  '@milkdown/plugin-slash@7.27.0(supports-color@10.2.2)':
+    dependencies:
+      '@floating-ui/dom': 1.8.0
+      '@milkdown/ctx': 7.27.0
+      '@milkdown/prose': 7.27.0
+      '@milkdown/utils': 7.27.0(supports-color@10.2.2)
       '@types/lodash-es': 4.17.12
       lodash-es: 4.18.1
     transitivePeerDependencies:
@@ -9580,12 +9886,33 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
+  '@milkdown/plugin-streaming@7.27.0(supports-color@10.2.2)':
+    dependencies:
+      '@milkdown/core': 7.27.0(supports-color@10.2.2)
+      '@milkdown/ctx': 7.27.0
+      '@milkdown/plugin-diff': 7.27.0(supports-color@10.2.2)
+      '@milkdown/prose': 7.27.0
+      '@milkdown/utils': 7.27.0(supports-color@10.2.2)
+    transitivePeerDependencies:
+      - supports-color
+
   '@milkdown/plugin-tooltip@7.23.1(supports-color@10.2.2)':
     dependencies:
       '@floating-ui/dom': 1.8.0
       '@milkdown/ctx': 7.23.1
       '@milkdown/prose': 7.23.1
       '@milkdown/utils': 7.23.1(supports-color@10.2.2)
+      '@types/lodash-es': 4.17.12
+      lodash-es: 4.18.1
+    transitivePeerDependencies:
+      - supports-color
+
+  '@milkdown/plugin-tooltip@7.27.0(supports-color@10.2.2)':
+    dependencies:
+      '@floating-ui/dom': 1.8.0
+      '@milkdown/ctx': 7.27.0
+      '@milkdown/prose': 7.27.0
+      '@milkdown/utils': 7.27.0(supports-color@10.2.2)
       '@types/lodash-es': 4.17.12
       lodash-es: 4.18.1
     transitivePeerDependencies:
@@ -9599,6 +9926,14 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
+  '@milkdown/plugin-trailing@7.27.0(supports-color@10.2.2)':
+    dependencies:
+      '@milkdown/ctx': 7.27.0
+      '@milkdown/prose': 7.27.0
+      '@milkdown/utils': 7.27.0(supports-color@10.2.2)
+    transitivePeerDependencies:
+      - supports-color
+
   '@milkdown/plugin-upload@7.23.1(supports-color@10.2.2)':
     dependencies:
       '@milkdown/core': 7.23.1(supports-color@10.2.2)
@@ -9606,6 +9941,16 @@ snapshots:
       '@milkdown/exception': 7.23.1
       '@milkdown/prose': 7.23.1
       '@milkdown/utils': 7.23.1(supports-color@10.2.2)
+    transitivePeerDependencies:
+      - supports-color
+
+  '@milkdown/plugin-upload@7.27.0(supports-color@10.2.2)':
+    dependencies:
+      '@milkdown/core': 7.27.0(supports-color@10.2.2)
+      '@milkdown/ctx': 7.27.0
+      '@milkdown/exception': 7.27.0
+      '@milkdown/prose': 7.27.0
+      '@milkdown/utils': 7.27.0(supports-color@10.2.2)
     transitivePeerDependencies:
       - supports-color
 
@@ -9623,6 +9968,27 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
+  '@milkdown/preset-commonmark@7.27.0(@types/mdast@4.0.4)(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@10.2.2))(supports-color@10.2.2)':
+    dependencies:
+      '@milkdown/core': 7.27.0(supports-color@10.2.2)
+      '@milkdown/ctx': 7.27.0
+      '@milkdown/exception': 7.27.0
+      '@milkdown/prose': 7.27.0
+      '@milkdown/transformer': 7.27.0(supports-color@10.2.2)
+      '@milkdown/utils': 7.27.0(supports-color@10.2.2)
+      mdast-util-from-markdown: 2.0.3(supports-color@10.2.2)
+      mdast-util-to-markdown: 2.2.5
+      mdast-util-to-markdown-cjk-friendly: 1.0.4(@types/mdast@4.0.4)(mdast-util-to-markdown@2.2.5)(micromark-util-types@2.0.2)
+      micromark-extension-cjk-friendly: 2.0.4(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@10.2.2))
+      remark-inline-links: 7.0.0
+      unist-util-visit: 5.1.0
+      unist-util-visit-parents: 6.0.2
+    transitivePeerDependencies:
+      - '@types/mdast'
+      - micromark
+      - micromark-util-types
+      - supports-color
+
   '@milkdown/preset-gfm@7.23.1(supports-color@10.2.2)':
     dependencies:
       '@milkdown/core': 7.23.1(supports-color@10.2.2)
@@ -9637,9 +10003,43 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
+  '@milkdown/preset-gfm@7.27.0(@types/mdast@4.0.4)(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@10.2.2))(supports-color@10.2.2)':
+    dependencies:
+      '@milkdown/core': 7.27.0(supports-color@10.2.2)
+      '@milkdown/ctx': 7.27.0
+      '@milkdown/exception': 7.27.0
+      '@milkdown/preset-commonmark': 7.27.0(@types/mdast@4.0.4)(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@10.2.2))(supports-color@10.2.2)
+      '@milkdown/prose': 7.27.0
+      '@milkdown/transformer': 7.27.0(supports-color@10.2.2)
+      '@milkdown/utils': 7.27.0(supports-color@10.2.2)
+      prosemirror-safari-ime-span: 1.0.2
+      remark-gfm: 4.0.1(supports-color@10.2.2)
+    transitivePeerDependencies:
+      - '@types/mdast'
+      - micromark
+      - micromark-util-types
+      - supports-color
+
   '@milkdown/prose@7.23.1':
     dependencies:
       '@milkdown/exception': 7.23.1
+      prosemirror-changeset: 2.4.4
+      prosemirror-commands: 1.7.2
+      prosemirror-dropcursor: 1.8.4
+      prosemirror-gapcursor: 1.4.1
+      prosemirror-history: 1.5.1
+      prosemirror-inputrules: 1.5.1
+      prosemirror-keymap: 1.2.3
+      prosemirror-model: 1.25.13
+      prosemirror-schema-list: 1.5.1
+      prosemirror-state: 1.4.4
+      prosemirror-tables: 1.8.5
+      prosemirror-transform: 1.12.2
+      prosemirror-view: 1.42.6
+
+  '@milkdown/prose@7.27.0':
+    dependencies:
+      '@milkdown/exception': 7.27.0
       prosemirror-changeset: 2.4.4
       prosemirror-commands: 1.7.2
       prosemirror-dropcursor: 1.8.4
@@ -9663,6 +10063,17 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
+  '@milkdown/transformer@7.27.0(supports-color@10.2.2)':
+    dependencies:
+      '@milkdown/exception': 7.27.0
+      '@milkdown/prose': 7.27.0
+      mdast-util-phrasing: 4.1.0
+      mdast-util-to-markdown: 2.2.5
+      remark: 15.0.1(supports-color@10.2.2)
+      unified: 11.0.5
+    transitivePeerDependencies:
+      - supports-color
+
   '@milkdown/utils@7.23.1(supports-color@10.2.2)':
     dependencies:
       '@milkdown/core': 7.23.1(supports-color@10.2.2)
@@ -9670,6 +10081,17 @@ snapshots:
       '@milkdown/exception': 7.23.1
       '@milkdown/prose': 7.23.1
       '@milkdown/transformer': 7.23.1(supports-color@10.2.2)
+      nanoid: 6.0.2
+    transitivePeerDependencies:
+      - supports-color
+
+  '@milkdown/utils@7.27.0(supports-color@10.2.2)':
+    dependencies:
+      '@milkdown/core': 7.27.0(supports-color@10.2.2)
+      '@milkdown/ctx': 7.27.0
+      '@milkdown/exception': 7.27.0
+      '@milkdown/prose': 7.27.0
+      '@milkdown/transformer': 7.27.0(supports-color@10.2.2)
       nanoid: 6.0.2
     transitivePeerDependencies:
       - supports-color
@@ -12027,6 +12449,8 @@ snapshots:
 
   get-east-asian-width@1.6.0: {}
 
+  get-east-asian-width@1.7.0: {}
+
   get-intrinsic@1.3.0:
     dependencies:
       call-bind-apply-helpers: 1.0.2
@@ -12723,7 +13147,7 @@ snapshots:
       '@types/mdast': 4.0.4
       devlop: 1.1.0
       mdast-util-from-markdown: 2.0.3(supports-color@10.2.2)
-      mdast-util-to-markdown: 2.1.3
+      mdast-util-to-markdown: 2.2.5
       micromark-util-normalize-identifier: 2.0.1
     transitivePeerDependencies:
       - supports-color
@@ -12763,7 +13187,7 @@ snapshots:
       mdast-util-gfm-strikethrough: 2.0.1(supports-color@10.2.2)
       mdast-util-gfm-table: 2.0.0(supports-color@10.2.2)
       mdast-util-gfm-task-list-item: 2.0.0(supports-color@10.2.2)
-      mdast-util-to-markdown: 2.1.3
+      mdast-util-to-markdown: 2.2.5
     transitivePeerDependencies:
       - supports-color
 
@@ -12837,6 +13261,18 @@ snapshots:
       '@types/mdast': 4.0.4
       unist-util-is: 6.0.1
 
+  mdast-util-to-markdown-cjk-friendly@1.0.4(@types/mdast@4.0.4)(mdast-util-to-markdown@2.2.5)(micromark-util-types@2.0.2):
+    dependencies:
+      mdast-util-to-markdown: 2.2.5
+      micromark-extension-cjk-friendly-util: 3.0.2(micromark-util-types@2.0.2)
+      micromark-util-character: 2.1.1
+      micromark-util-classify-character: 2.0.1
+      micromark-util-html-tag-name: 2.0.1
+    optionalDependencies:
+      '@types/mdast': 4.0.4
+    transitivePeerDependencies:
+      - micromark-util-types
+
   mdast-util-to-markdown@2.1.3:
     dependencies:
       '@types/mdast': 4.0.4
@@ -12892,6 +13328,25 @@ snapshots:
       micromark-util-resolve-all: 2.0.1
       micromark-util-subtokenize: 2.1.0
       micromark-util-symbol: 2.0.1
+      micromark-util-types: 2.0.2
+
+  micromark-extension-cjk-friendly-util@3.0.2(micromark-util-types@2.0.2):
+    dependencies:
+      get-east-asian-width: 1.7.0
+      micromark-util-character: 2.1.1
+      micromark-util-symbol: 2.0.1
+    optionalDependencies:
+      micromark-util-types: 2.0.2
+
+  micromark-extension-cjk-friendly@2.0.4(micromark-util-types@2.0.2)(micromark@4.0.2(supports-color@10.2.2)):
+    dependencies:
+      devlop: 1.1.0
+      micromark: 4.0.2(supports-color@10.2.2)
+      micromark-extension-cjk-friendly-util: 3.0.2(micromark-util-types@2.0.2)
+      micromark-util-chunked: 2.0.1
+      micromark-util-resolve-all: 2.0.1
+      micromark-util-symbol: 2.0.1
+    optionalDependencies:
       micromark-util-types: 2.0.2
 
   micromark-extension-directive@3.0.2:
@@ -13785,6 +14240,15 @@ snapshots:
     dependencies:
       jsesc: 3.1.0
 
+  remark-frontmatter@5.0.0(supports-color@10.2.2):
+    dependencies:
+      '@types/mdast': 4.0.4
+      mdast-util-frontmatter: 2.0.1(supports-color@10.2.2)
+      micromark-extension-frontmatter: 2.0.0
+      unified: 11.0.5
+    transitivePeerDependencies:
+      - supports-color
+
   remark-gfm@4.0.1(supports-color@10.2.2):
     dependencies:
       '@types/mdast': 4.0.4
@@ -13811,6 +14275,13 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
+  remark-mdx@3.1.1(supports-color@10.2.2):
+    dependencies:
+      mdast-util-mdx: 3.0.0(supports-color@10.2.2)
+      micromark-extension-mdxjs: 3.0.0
+    transitivePeerDependencies:
+      - supports-color
+
   remark-parse@11.0.0(supports-color@10.2.2):
     dependencies:
       '@types/mdast': 4.0.4
@@ -13823,7 +14294,7 @@ snapshots:
   remark-stringify@11.0.0:
     dependencies:
       '@types/mdast': 4.0.4
-      mdast-util-to-markdown: 2.1.3
+      mdast-util-to-markdown: 2.2.5
       unified: 11.0.5
 
   remark@15.0.1(supports-color@10.2.2):
