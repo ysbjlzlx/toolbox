@@ -99,7 +99,7 @@
     "vitest-browser-react": "^2.3.0",
     "workbox-build": "7.4.1",
     "workbox-window": "7.4.1",
-    "wrangler": "4.173.1"
+    "wrangler": "4.177.0"
   },
   "devEngines": {
     "runtime": {
