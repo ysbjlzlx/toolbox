@@ -202,7 +202,7 @@ export const Component: FC = () => {
           <Tabs value={activeKey} onValueChange={(value) => setActiveKey(String(value))} className="gap-4">
             <TabsList className="w-full sm:w-fit">
               {sources.map((source) => (
-                <TabsTrigger key={source.key} value={source.key} className="text-xs">
+                <TabsTrigger key={source.key} value={source.key} className="flex-1 px-3 text-xs sm:flex-none sm:px-4">
                   <span className="truncate">{source.shortLabel}</span>
                 </TabsTrigger>
               ))}

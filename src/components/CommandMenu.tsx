@@ -96,14 +96,14 @@ export function CommandMenu({ open, onOpenChange }: CommandMenuProps) {
             }}
             onKeyDown={handleKeyDown}
             placeholder="搜索工具，例如 JSON、二维码、时间戳"
-            className="h-11 w-full flex-1 rounded-none border-0! bg-transparent! px-0 text-sm! outline-none focus-visible:ring-0!"
+            className="h-12 w-full flex-1 rounded-none border-0! bg-transparent! px-0 text-sm! outline-none focus-visible:ring-0!"
           />
         </div>
 
         {filtered.length === 0 ? (
-          <p className="px-4 py-10 text-center text-sm text-muted-foreground">没有找到「{query.trim()}」相关的工具</p>
+          <p className="px-4 py-8 text-center text-sm text-muted-foreground">没有找到「{query.trim()}」相关的工具</p>
         ) : (
-          <ul ref={listRef} className="max-h-[60vh] overflow-y-auto p-1.5">
+          <ul ref={listRef} className="max-h-[60vh] overflow-y-auto p-2">
             {filtered.map((entry, index) => (
               <li key={entry.path}>
                 <button
@@ -177,9 +177,7 @@ export function CommandMenuTrigger({
       >
         <Icon name="Search" />
         <span className="truncate">搜索工具或粘贴内容…</span>
-        <kbd className="ml-auto rounded border border-border px-1.5 py-0.5 font-mono text-[10px] tracking-tight">
-          ⌘K
-        </kbd>
+        <kbd className="ml-auto rounded-md border border-border px-2 py-1 font-mono text-xs tracking-tight">⌘K</kbd>
       </Button>
     );
   }
@@ -189,12 +187,12 @@ export function CommandMenuTrigger({
       variant="outline"
       size="sm"
       aria-label="搜索工具"
-      className="rounded-full px-3 text-muted-foreground sm:px-3"
+      className="rounded-full px-3 text-muted-foreground"
       onClick={onClick}
     >
       <Icon name="Search" />
       <span className="hidden sm:inline">搜索工具</span>
-      <kbd className="ml-1 hidden rounded border border-border px-1.5 py-0.5 font-mono text-[10px] tracking-tight md:inline">
+      <kbd className="ml-1 hidden rounded-md border border-border px-2 py-1 font-mono text-xs tracking-tight md:inline">
         ⌘K
       </kbd>
     </Button>

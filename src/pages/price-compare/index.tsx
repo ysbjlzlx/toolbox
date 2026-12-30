@@ -200,7 +200,7 @@ const DimensionResult: FC<{ dimension: PriceDimension; rows: NormalizedPrice[] }
                   </span>
                   <span className="truncate">{row.name || `未命名商品 ${index + 1}`}</span>
                   {isBest ? (
-                    <span className="shrink-0 rounded-full bg-primary px-2 py-0.5 text-xs text-primary-foreground">
+                    <span className="shrink-0 rounded-full bg-primary px-2 py-1 text-xs text-primary-foreground">
                       {bestLabel}
                     </span>
                   ) : (
@@ -415,7 +415,7 @@ export const Component: FC = () => {
                     <span className="flex min-w-0 items-baseline gap-2">
                       <span className="truncate text-xs text-foreground">{entry.title}</span>
                       {entry.id === editingId && (
-                        <span className="shrink-0 rounded-full border border-border px-2 py-0.5 text-xs text-muted-foreground">
+                        <span className="shrink-0 rounded-full border border-border px-2 py-1 text-xs text-muted-foreground">
                           编辑中
                         </span>
                       )}

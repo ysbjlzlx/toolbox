@@ -9,19 +9,19 @@ import {
   SidebarRail,
   useSidebar,
 } from "@workspace/ui/components/sidebar";
-import { GitBranch, MessageCircle, Tag } from "lucide-react";
 import type * as React from "react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 
+import { Icon } from "@/components/Icon";
 import { menuData } from "@/layouts/next-menu-data";
 
 import { NavMain } from "./nav-main";
 
 /** 底部次级入口：项目仓库与反馈 */
 const secondaryItems = [
-  { name: "GitHub", href: "https://github.com/ysbjlzlx/toolbox", icon: <GitBranch /> },
-  { name: "反馈", href: "https://github.com/ysbjlzlx/toolbox/issues", icon: <MessageCircle /> },
+  { name: "GitHub", href: "https://github.com/ysbjlzlx/toolbox", icon: <Icon name="GitBranch" /> },
+  { name: "反馈", href: "https://github.com/ysbjlzlx/toolbox/issues", icon: <Icon name="MessageCircle" /> },
 ];
 
 type BuildInfo = { branch: string; tag: string; commit: string };
@@ -92,7 +92,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
           className="flex items-center gap-2 px-2 text-xs text-sidebar-foreground/60 group-data-[collapsible=icon]:hidden"
           title={versionTitle}
         >
-          <Tag className="mt-1 size-3 shrink-0" />
+          <Icon name="Tag" className="mt-1 size-3 shrink-0" />
           <div className="min-w-0 flex-1 leading-tight">
             <div className="truncate font-mono">
               {buildInfo.branch}

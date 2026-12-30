@@ -124,7 +124,7 @@ const ExpenseRow: FC<{
       ref={setNodeRef}
       data-expense-id={expense.id}
       style={{ transform: CSS.Transform.toString(transform), transition }}
-      className={`relative flex items-center gap-2 rounded-lg px-1 py-0.5 md:gap-2 ${isDragging ? "opacity-40" : ""}`}
+      className={`relative flex items-center gap-2 rounded-lg px-1 py-1 md:gap-2 ${isDragging ? "opacity-40" : ""}`}
     >
       <div
         ref={setActivatorNodeRef}
@@ -148,7 +148,7 @@ const ExpenseRow: FC<{
           className="min-w-0 flex-1"
         />
         <div className="flex items-center gap-2 md:gap-2">
-          <InputGroup className="h-7 min-w-0 flex-1 md:w-24 md:flex-none">
+          <InputGroup className="h-9 min-w-0 flex-1 md:w-24 md:flex-none">
             <InputGroupInput
               aria-label="支出金额"
               type="number"
@@ -159,7 +159,7 @@ const ExpenseRow: FC<{
               onChange={(event) => onUpdate(expense.id, { amount: event.target.value })}
               className="[appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
             />
-            <InputGroupAddon align="inline-end" className="pr-1.5">
+            <InputGroupAddon align="inline-end" className="pr-2">
               元
             </InputGroupAddon>
           </InputGroup>
@@ -684,10 +684,7 @@ export const Component: FC = () => {
           <div className="flex flex-wrap gap-2">
             {members.map((member) => {
               return (
-                <div
-                  key={member.id}
-                  className="flex items-center gap-1 rounded-lg border border-border py-0.5 pr-0.5 pl-2"
-                >
+                <div key={member.id} className="flex h-8 items-center gap-1 rounded-lg border border-border pr-1 pl-3">
                   <input
                     aria-label={`成员姓名 ${member.name}`}
                     value={member.name}
@@ -741,7 +738,7 @@ export const Component: FC = () => {
                     <div className="flex items-center justify-between">
                       <p className="text-xs font-medium">
                         Day {key}
-                        <span className="ml-1.5 font-normal text-muted-foreground">
+                        <span className="ml-2 font-normal text-muted-foreground">
                           · {formatDayDate(tripDate, Number(key))}
                         </span>
                       </p>

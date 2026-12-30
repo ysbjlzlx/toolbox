@@ -42,7 +42,7 @@ export const Component = () => {
           <TabsList className="h-9 flex-wrap justify-start">
             {jsonTabs.map((key) => (
               <div key={key} className="relative flex items-center">
-                <TabsTrigger value={key} className="pr-7 pl-3">
+                <TabsTrigger value={key} className="pr-8 pl-3">
                   {`Tab ${key}`}
                 </TabsTrigger>
                 <Button

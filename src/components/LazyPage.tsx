@@ -8,8 +8,8 @@ type PageModule = { Component?: FC; default?: FC };
  * 用 CSS 延迟 150ms 淡入，快速加载时不会闪一下。
  */
 const PageSkeleton: FC = () => (
-  <div className="flex min-h-full w-full flex-col p-4 md:p-5">
-    <div className="flex animate-in flex-col gap-3 delay-150 fade-in-0 fill-mode-both md:gap-4">
+  <div className="flex min-h-full w-full flex-col p-4 md:p-6">
+    <div className="flex animate-in flex-col gap-4 delay-150 fade-in-0 fill-mode-both md:gap-6">
       <Skeleton className="h-8 w-40 shrink-0" />
       <Skeleton className="h-[min(60vh,32rem)] w-full" />
     </div>
