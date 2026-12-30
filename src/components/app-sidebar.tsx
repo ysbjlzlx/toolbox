@@ -79,10 +79,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
               <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
                 <img src="/logo.png" alt="logo" className="bg-white" />
               </div>
-              <div className="grid flex-1 text-left text-sm leading-tight">
-                <span className="truncate font-medium">Toolbox</span>
-                <span className="truncate text-xs">本地工具集</span>
-              </div>
+              <span className="truncate text-sm font-semibold tracking-tight">Toolbox</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
@@ -90,12 +87,12 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       <SidebarContent>
         <NavMain menuData={menuData} />
       </SidebarContent>
-      <SidebarFooter>
+      <SidebarFooter className="gap-2 border-t border-sidebar-border">
         <div
-          className="flex items-center gap-1.5 px-2 text-xs text-sidebar-foreground/60 group-data-[collapsible=icon]:hidden"
+          className="flex items-center gap-2 px-2 text-xs text-sidebar-foreground/60 group-data-[collapsible=icon]:hidden"
           title={versionTitle}
         >
-          <Tag className="mt-0.5 size-3 shrink-0" />
+          <Tag className="mt-1 size-3 shrink-0" />
           <div className="min-w-0 flex-1 leading-tight">
             <div className="truncate font-mono">
               {buildInfo.branch}

@@ -28,13 +28,13 @@ export const Component: FC = () => {
   }, [input]);
 
   return (
-    <ToolPage title="URL 编解码" description="URL 编码与解码，处理中文和特殊字符，输入后实时计算">
+    <ToolPage title="URL 编解码" description="URL 编码与解码，处理中文和特殊字符">
       <ConversionLayout>
         <ToolPanel title="输入">
           <Textarea
             value={input}
             placeholder="输入 URL 或需要编码 / 解码的文本"
-            className="min-h-56 font-mono text-sm"
+            className="min-h-56 font-mono"
             onChange={(event) => {
               setInput(event.target.value);
             }}
@@ -43,20 +43,16 @@ export const Component: FC = () => {
         </ToolPanel>
 
         <ToolPanel title="结果">
-          <div className="-mx-2 divide-y divide-border">
-            <InputCopyable
-              tag="编码"
-              value={result.encoded}
-              emptyText="输入内容后实时编码"
-              className="hover:bg-transparent"
-            />
-            <InputCopyable
-              tag="解码"
-              value={result.decodeError ? "" : result.decoded}
-              emptyText={result.decodeError ? "输入不是合法的 URL 编码字符串" : "输入内容后实时解码"}
-              error={result.decodeError}
-              className="hover:bg-transparent"
-            />
+          <div className="flex flex-col">
+            <InputCopyable tag="编码" value={result.encoded} emptyText="输入内容后实时编码" />
+            <div className="border-t border-border">
+              <InputCopyable
+                tag="解码"
+                value={result.decodeError ? "" : result.decoded}
+                emptyText={result.decodeError ? "输入不是合法的 URL 编码字符串" : "输入内容后实时解码"}
+                error={result.decodeError}
+              />
+            </div>
           </div>
         </ToolPanel>
       </ConversionLayout>

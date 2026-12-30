@@ -135,8 +135,7 @@ export const Component: FC = () => {
     <ToolPage
       size="wide"
       fill
-      className="gap-3"
-      title="Formatter"
+      title="代码格式化"
       description="格式化 JSON / YAML / XML / CSS / HTML / Markdown，可自动识别"
     >
       <div className="flex shrink-0 flex-wrap items-center gap-3">

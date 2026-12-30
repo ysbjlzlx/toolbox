@@ -64,9 +64,9 @@ const ItemRow: FC<{
   const hasContent = Boolean(item.name || item.price || item.quantity);
 
   return (
-    <div className="flex flex-col gap-2 rounded-lg border border-border bg-card p-2.5 md:flex-row md:items-center md:gap-3">
+    <div className="flex flex-col gap-2 rounded-lg border border-border bg-card p-3 md:flex-row md:items-center md:gap-3">
       {/* 左侧：规格，商品名 + 到手总量 + 单位 */}
-      <div className="flex min-w-0 flex-1 items-center gap-1.5 md:gap-2">
+      <div className="flex min-w-0 flex-1 items-center gap-2 md:gap-2">
         <Input
           aria-label="商品名称"
           placeholder="商品名，如 A / 750g 装"
@@ -112,8 +112,8 @@ const ItemRow: FC<{
       </div>
 
       {/* 右侧：价格，实付总价 + 折算单价 + 行操作 */}
-      <div className="flex flex-wrap items-center gap-1.5 md:flex-nowrap md:gap-2">
-        <InputGroup className="h-7 w-20 shrink-0 md:w-24">
+      <div className="flex flex-wrap items-center gap-2 md:flex-nowrap md:gap-2">
+        <InputGroup className="h-9 w-24 shrink-0">
           <InputGroupInput
             aria-label="实付总价"
             type="number"
@@ -124,7 +124,7 @@ const ItemRow: FC<{
             onChange={(event) => onUpdate(item.id, { price: event.target.value })}
             className="[appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
           />
-          <InputGroupAddon align="inline-end" className="pr-1.5">
+          <InputGroupAddon align="inline-end" className="pr-2">
             元
           </InputGroupAddon>
         </InputGroup>
@@ -178,7 +178,7 @@ const DimensionResult: FC<{ dimension: PriceDimension; rows: NormalizedPrice[] }
     <div className="flex flex-col gap-2">
       <div className="flex items-baseline justify-between">
         <p className="font-mono text-[0.6875rem] tracking-[0.08em] text-muted-foreground">{meta.label}</p>
-        <p className="text-[0.625rem] text-muted-foreground/70">元 / {meta.unitLabel}</p>
+        <p className="text-xs text-muted-foreground/70">元 / {meta.unitLabel}</p>
       </div>
       <div className="divide-y divide-border border-t border-border">
         {rows.map((row, index) => {
@@ -193,23 +193,21 @@ const DimensionResult: FC<{ dimension: PriceDimension; rows: NormalizedPrice[] }
                 isBest ? "text-foreground" : "text-muted-foreground"
               }`}
             >
-              <span className="flex min-w-0 flex-col gap-0.5">
+              <span className="flex min-w-0 flex-col gap-1">
                 <span className="flex min-w-0 items-center gap-2">
-                  <span className="font-mono text-[0.625rem] text-muted-foreground/70 tabular-nums">
+                  <span className="font-mono text-xs text-muted-foreground/70 tabular-nums">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <span className="truncate">{row.name || `未命名商品 ${index + 1}`}</span>
                   {isBest ? (
-                    <span className="shrink-0 rounded-full bg-primary px-2 py-0.5 text-[0.625rem] text-primary-foreground">
+                    <span className="shrink-0 rounded-full bg-primary px-2 py-0.5 text-xs text-primary-foreground">
                       {bestLabel}
                     </span>
                   ) : (
-                    !isTie && (
-                      <span className="shrink-0 text-[0.625rem] text-muted-foreground">贵 {Math.round(diff)}%</span>
-                    )
+                    !isTie && <span className="shrink-0 text-xs text-muted-foreground">贵 {Math.round(diff)}%</span>
                   )}
                 </span>
-                <span className="pl-6 text-[0.625rem] text-muted-foreground tabular-nums">
+                <span className="pl-6 text-xs text-muted-foreground tabular-nums">
                   {row.spec} · {formatTotalPrice(row.totalPrice)} 元
                 </span>
               </span>
@@ -296,18 +294,18 @@ export const Component: FC = () => {
     <ToolPage title="比价" description="同品不同规格按单位价排名，支持重量、体积、件数三类">
       <ToolPanel className="gap-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-col gap-0.5">
+          <div className="flex flex-col gap-1">
             <h2 className="text-sm font-medium">商品规格</h2>
             <p className="text-xs text-muted-foreground">填实付总价与到手总量，第二件半价、买一送一都折算进这两个数</p>
           </div>
           <div className="flex items-center gap-2">
-            <Button variant="outline" className="rounded-full" onClick={reset}>
+            <Button variant="outline" onClick={reset}>
               清空
             </Button>
-            <Button variant="outline" className="rounded-full" onClick={handleOpenSave}>
+            <Button variant="outline" onClick={handleOpenSave}>
               {editingId ? "保存修改" : "保存这组"}
             </Button>
-            <Button className="rounded-full bg-primary text-primary-foreground hover:bg-primary/90" onClick={addItem}>
+            <Button onClick={addItem}>
               <Icon name="Plus" />
               添加商品
             </Button>
@@ -362,7 +360,7 @@ export const Component: FC = () => {
         </Dialog>
 
         {/* 输入区是页面唯一「重」的视觉：下沉灰底面板，里面才是白色行 */}
-        <div className="flex flex-col gap-2 rounded-2xl bg-muted/40 p-2.5 md:p-3">
+        <div className="flex flex-col gap-2 rounded-lg bg-muted/40 p-3">
           {items.map((item) => (
             <ItemRow
               key={item.id}
@@ -384,7 +382,7 @@ export const Component: FC = () => {
           <>
             <div className="flex items-center justify-between">
               <h2 className="text-sm font-medium">排名结果</h2>
-              <Button variant="outline" size="sm" className="rounded-full" onClick={handleCopy}>
+              <Button variant="outline" size="sm" onClick={handleCopy}>
                 <Icon name="Copy" />
                 {copied ? "已复制" : "复制结果"}
               </Button>
@@ -392,7 +390,7 @@ export const Component: FC = () => {
             {groups.map((group) => (
               <DimensionResult key={group.dimension} dimension={group.dimension} rows={group.rows} />
             ))}
-            <p className="text-[0.6875rem] text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               重量、体积、件数三类单位不可混比，因此分组排名；单价的百分比是相对本组最划算的一项
             </p>
           </>
@@ -403,7 +401,7 @@ export const Component: FC = () => {
         <ToolPanel className="gap-3">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-medium">比价历史</h2>
-            <Button variant="ghost" size="sm" className="rounded-full" onClick={clearHistory}>
+            <Button variant="ghost" size="sm" onClick={clearHistory}>
               <Icon name="Trash2" />
               清空历史
             </Button>
@@ -412,20 +410,20 @@ export const Component: FC = () => {
           <div className="divide-y divide-border border-t border-border">
             {historyRows.map(({ entry, summary }) => {
               return (
-                <div key={entry.id} className="flex items-center justify-between gap-3 py-2.5">
-                  <div className="flex min-w-0 flex-col gap-0.5">
+                <div key={entry.id} className="flex items-center justify-between gap-3 py-2">
+                  <div className="flex min-w-0 flex-col gap-1">
                     <span className="flex min-w-0 items-baseline gap-2">
                       <span className="truncate text-xs text-foreground">{entry.title}</span>
                       {entry.id === editingId && (
-                        <span className="shrink-0 rounded-full border border-border px-2 py-0.5 text-[0.625rem] text-muted-foreground">
+                        <span className="shrink-0 rounded-full border border-border px-2 py-0.5 text-xs text-muted-foreground">
                           编辑中
                         </span>
                       )}
-                      <span className="shrink-0 font-mono text-[0.625rem] text-muted-foreground/70 tabular-nums">
+                      <span className="shrink-0 font-mono text-xs text-muted-foreground/70 tabular-nums">
                         {formatTime(entry.createdAt)} · {entry.items.length} 个规格
                       </span>
                     </span>
-                    <span className="truncate text-[0.625rem] text-muted-foreground">{summary}</span>
+                    <span className="truncate text-xs text-muted-foreground">{summary}</span>
                   </div>
                   <div className="flex shrink-0 items-center gap-1">
                     <Button variant="outline" size="sm" className="rounded-full" onClick={() => load(entry.id)}>

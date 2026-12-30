@@ -27,9 +27,9 @@ export const Component = () => {
   return (
     <ToolPage size="wide" fill title="JSON 格式转换" description="JSON、YAML、XML 与 Excel 双向转换">
       <Tabs value={activeTab} onValueChange={onTabChange} className="flex min-h-0 flex-1 flex-col gap-3">
-        <TabsList className="w-full shrink-0">
+        <TabsList className="w-full shrink-0 sm:w-fit">
           {tabs.map((tab) => (
-            <TabsTrigger key={tab.value} value={tab.value} className="flex-1">
+            <TabsTrigger key={tab.value} value={tab.value} className="flex-1 sm:flex-none sm:px-4">
               {tab.label}
             </TabsTrigger>
           ))}

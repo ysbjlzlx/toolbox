@@ -29,9 +29,9 @@ export const Component = () => {
       description="Base16 / 32 / 36 / 58 / 64 编解码，以及 MD5 / SHA1 / SHA256 / SHA512 摘要计算"
     >
       <Tabs value={activeTab} onValueChange={onTabChange}>
-        <TabsList className="w-full">
+        <TabsList className="w-full sm:w-fit">
           {tabs.map((tab) => (
-            <TabsTrigger key={tab.value} value={tab.value} className="flex-1">
+            <TabsTrigger key={tab.value} value={tab.value} className="flex-1 sm:flex-none sm:px-4">
               {tab.label}
             </TabsTrigger>
           ))}

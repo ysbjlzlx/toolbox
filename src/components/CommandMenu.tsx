@@ -118,7 +118,7 @@ export function CommandMenu({ open, onOpenChange }: CommandMenuProps) {
                     go(entry.path);
                   }}
                   className={cn(
-                    "flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-left transition-colors",
+                    "flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left transition-colors",
                     index === activeIndex ? "bg-muted" : "",
                   )}
                 >
@@ -128,14 +128,14 @@ export function CommandMenu({ open, onOpenChange }: CommandMenuProps) {
                       <span className="block truncate text-xs text-muted-foreground">{entry.tips}</span>
                     ) : null}
                   </span>
-                  <span className="shrink-0 text-[11px] text-muted-foreground">{entry.group}</span>
+                  <span className="shrink-0 text-xs text-muted-foreground">{entry.group}</span>
                 </button>
               </li>
             ))}
           </ul>
         )}
 
-        <div className="flex items-center justify-between border-t px-3 py-2 text-[11px] text-muted-foreground">
+        <div className="flex items-center justify-between border-t px-3 py-2 text-xs text-muted-foreground">
           <span>↑↓ 选择 · Enter 打开</span>
           <span>Esc 关闭</span>
         </div>
@@ -189,7 +189,7 @@ export function CommandMenuTrigger({
       variant="outline"
       size="sm"
       aria-label="搜索工具"
-      className="rounded-full px-2.5 text-muted-foreground sm:px-3"
+      className="rounded-full px-3 text-muted-foreground sm:px-3"
       onClick={onClick}
     >
       <Icon name="Search" />

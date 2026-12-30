@@ -39,7 +39,7 @@ export const AccountList = ({ accounts, selectedId, step, onCreate, onSelect, on
         </Button>
       </div>
 
-      <div className="flex max-h-[calc(100vh-260px)] flex-1 flex-col gap-1.5 overflow-y-auto p-2">
+      <div className="flex max-h-[calc(100vh-260px)] flex-1 flex-col gap-2 overflow-y-auto p-2">
         {accounts.length === 0 ? (
           <p className="px-2 py-8 text-center text-xs leading-relaxed text-muted-foreground">
             还没有账号

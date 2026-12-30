@@ -36,11 +36,11 @@ export const Component = () => {
   };
 
   return (
-    <ToolPage title="ID 与密码生成" description="生成 Cuid2、NanoID、UUID，或随机密码、短语密码">
+    <ToolPage title="ID 与密码" description="生成 Cuid2、NanoID、UUID，或随机密码、短语密码">
       <Tabs value={activeTab} onValueChange={onTabChange} className="gap-4">
-        <TabsList className="w-full">
+        <TabsList className="w-full sm:w-fit">
           {tabs.map((tab) => (
-            <TabsTrigger key={tab.value} value={tab.value} className="flex-1">
+            <TabsTrigger key={tab.value} value={tab.value} className="flex-1 sm:flex-none sm:px-4">
               {tab.label}
             </TabsTrigger>
           ))}

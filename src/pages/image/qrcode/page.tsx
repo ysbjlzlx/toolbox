@@ -351,11 +351,13 @@ const HistoryPanel: FC<{
   onClear: () => void;
 }> = ({ entries, onPick, onRemove, onClear }) => (
   <section className="overflow-hidden rounded-xl border bg-card">
-    <header className="flex items-center justify-between gap-3 border-b px-4 py-2">
+    <header className="flex items-center justify-between gap-3 border-b px-4 py-3">
       <div className="flex items-center gap-2">
         <Icon name="History" className="h-4 w-4 text-muted-foreground" />
-        <h2 className="text-sm font-medium">历史记录</h2>
-        <span className="text-xs text-muted-foreground">{entries.length > 0 ? entries.length : "空"}</span>
+        <h2 className="text-sm font-semibold tracking-tight">历史记录</h2>
+        {entries.length > 0 ? (
+          <span className="text-xs text-muted-foreground tabular-nums">{entries.length}</span>
+        ) : null}
       </div>
       {entries.length > 0 ? (
         <Button variant="ghost" size="sm" onClick={onClear}>
@@ -366,9 +368,7 @@ const HistoryPanel: FC<{
     </header>
 
     {entries.length === 0 ? (
-      <p className="px-4 py-10 text-center text-xs text-muted-foreground">
-        还没有记录，输入内容后离开输入框会自动存一条
-      </p>
+      <p className="px-4 py-8 text-center text-xs text-muted-foreground">暂无记录，离开输入框后自动保存</p>
     ) : (
       <ul className="grid gap-1 p-2 sm:grid-cols-2">
         {entries.map((entry) => (
@@ -382,18 +382,16 @@ const HistoryPanel: FC<{
               onClick={() => {
                 onPick(entry);
               }}
-              className="flex min-w-0 flex-1 items-center gap-2.5 px-2 py-1.5 text-left"
+              className="flex min-w-0 flex-1 items-center gap-3 px-2 py-2 text-left"
             >
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border bg-background text-muted-foreground">
+              <span className="flex size-8 shrink-0 items-center justify-center rounded-md border bg-background text-muted-foreground">
                 <Icon name={KIND_ICON[entry.kind]} className="h-3.5 w-3.5" />
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-sm">{historyTitle(entry)}</span>
                 <span className="block truncate text-xs text-muted-foreground">{historyMeta(entry)}</span>
               </span>
-              <span className="shrink-0 text-[11px] text-muted-foreground tabular-nums">
-                {formatHistoryTime(entry.at)}
-              </span>
+              <span className="shrink-0 text-xs text-muted-foreground tabular-nums">{formatHistoryTime(entry.at)}</span>
             </button>
             <button
               type="button"
@@ -521,7 +519,7 @@ export const Component: FC = () => {
   );
 
   return (
-    <ToolPage title="二维码" description="为文本、网址或 Wi-Fi 生成二维码，扫码即可使用">
+    <ToolPage title="二维码" description="为文本、网址或 Wi-Fi 生成二维码">
       <ToolPanel>
         <Tabs
           value={activeKey}
@@ -529,14 +527,14 @@ export const Component: FC = () => {
             setStoredTabKey(isQrcodeTab(value) ? value : "text");
           }}
         >
-          <TabsList className="w-full">
-            <TabsTrigger value="text" className="flex-1">
+          <TabsList className="w-full sm:w-fit">
+            <TabsTrigger value="text" className="flex-1 sm:flex-none sm:px-4">
               文本
             </TabsTrigger>
-            <TabsTrigger value="url" className="flex-1">
+            <TabsTrigger value="url" className="flex-1 sm:flex-none sm:px-4">
               网址
             </TabsTrigger>
-            <TabsTrigger value="wifi" className="flex-1">
+            <TabsTrigger value="wifi" className="flex-1 sm:flex-none sm:px-4">
               Wi-Fi
             </TabsTrigger>
           </TabsList>
@@ -645,17 +643,28 @@ export const Component: FC = () => {
             </div>
 
             <div className="flex flex-col items-center gap-2 self-start">
-              <div className="w-full rounded-xl border bg-muted/40 p-2">
-                <div className="flex justify-center rounded-lg bg-white p-3">
-                  <QRCodeCanvas value={payload || DEFAULT_VALUE} size={168} level="M" />
+              <div className="w-full rounded-lg border p-3">
+                <div className="flex min-h-42 items-center justify-center rounded-md bg-white p-2">
+                  {payload ? (
+                    <QRCodeCanvas value={payload} size={168} level="M" />
+                  ) : (
+                    <div className="flex flex-col items-center gap-2 text-muted-foreground">
+                      <Icon name="QrCode" className="size-8" />
+                      <span className="text-xs">等待输入</span>
+                    </div>
+                  )}
                 </div>
               </div>
-              <p
-                className="line-clamp-2 min-h-8 w-full text-center text-xs break-all text-muted-foreground"
-                title={payload}
-              >
-                {payload || "内容为空，当前使用默认地址"}
-              </p>
+              {payload ? (
+                <p
+                  className="line-clamp-2 min-h-8 w-full text-center text-xs break-all text-muted-foreground"
+                  title={payload}
+                >
+                  {payload}
+                </p>
+              ) : (
+                <p className="min-h-8 w-full text-center text-xs text-muted-foreground">输入后实时生成</p>
+              )}
             </div>
           </div>
         </Tabs>
@@ -680,9 +689,9 @@ export const Component: FC = () => {
                 <p className="mt-1 text-lg leading-tight font-semibold break-all">{ssid.trim() || "未命名网络"}</p>
 
                 <p className="mt-4 text-xs text-slate-400">密码</p>
-                <p className="mt-0.5 font-mono text-xl font-bold tracking-tight break-all">{passwordText}</p>
+                <p className="mt-1 font-mono text-xl font-bold tracking-tight break-all">{passwordText}</p>
 
-                <p className="mt-3 text-[11px] leading-snug text-slate-500">{cardHint}</p>
+                <p className="mt-3 text-xs leading-snug text-slate-500">{cardHint}</p>
               </div>
 
               <div ref={cardRef} className="shrink-0">

@@ -76,7 +76,7 @@ export const Component = () => {
   const invalid = input.trim().length > 0 && timeList.length === 0;
 
   return (
-    <ToolPage title="时间戳转换" description="Unix 时间戳与日期时间互转，自动识别秒和毫秒">
+    <ToolPage title="时间戳" description="Unix 时间戳与日期时间互转，自动识别秒和毫秒">
       <ConversionLayout>
         <ToolPanel title="输入">
           <InputGroup className="h-10">
@@ -96,7 +96,7 @@ export const Component = () => {
               </InputGroupButton>
             </InputGroupAddon>
           </InputGroup>
-          <div className="flex flex-col gap-1.5">
+          <div className="flex flex-col gap-2">
             <p className="text-xs leading-relaxed text-muted-foreground">
               支持 10 位秒时间戳、13 位毫秒时间戳，以及 YYYY-MM-DD HH:mm:ss、YYYY-MM-DD 或 ISO 字符串。
             </p>

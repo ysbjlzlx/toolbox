@@ -52,7 +52,7 @@ export const CodecBase = () => {
             setType(value);
           }}
         >
-          <TabsList className="w-full">
+          <TabsList className="w-full sm:w-fit">
             {typeOptions.map((item) => (
               <TabsTrigger key={item.value} value={item.value} className="flex-1">
                 {item.label}

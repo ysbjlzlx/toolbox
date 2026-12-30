@@ -15,7 +15,7 @@ import type { MenuGroup, MenuItem, MenuNode } from "@/typing";
 /** 悬停提示内容：标题 + 可选说明 */
 function TipsBody({ name, tips }: { name: string; tips?: string }) {
   return (
-    <span className="flex flex-col gap-0.5 text-left">
+    <span className="flex flex-col gap-1 text-left">
       <span className="font-medium">{name}</span>
       {tips ? <span className="opacity-75">{tips}</span> : null}
     </span>

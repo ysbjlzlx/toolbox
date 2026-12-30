@@ -112,7 +112,7 @@ export const Component: FC = () => {
         <ToolPanel title="参数" description="修改后右侧即时更新">
           <Field>
             <FieldLabel>常用尺寸</FieldLabel>
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex flex-wrap gap-2">
               {sizePresets.map((preset) => {
                 const active = width === String(preset.width) && height === String(preset.height);
                 return (
@@ -200,7 +200,7 @@ export const Component: FC = () => {
           description={`${activeSource.label} · ${config.width} × ${config.height} · ${config.suffix.slice(1).toUpperCase()}`}
         >
           <Tabs value={activeKey} onValueChange={(value) => setActiveKey(String(value))} className="gap-4">
-            <TabsList className="w-full">
+            <TabsList className="w-full sm:w-fit">
               {sources.map((source) => (
                 <TabsTrigger key={source.key} value={source.key} className="text-xs">
                   <span className="truncate">{source.shortLabel}</span>

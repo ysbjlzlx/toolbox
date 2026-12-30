@@ -35,9 +35,9 @@ export const Component = () => {
       description="Tiptap、editorcn、MDX Editor 与 Milkdown 四种编辑器，按需切换"
     >
       <Tabs value={activeTab} onValueChange={onTabChange} className="flex min-h-0 flex-1 flex-col gap-3">
-        <TabsList className="w-full shrink-0">
+        <TabsList className="w-full shrink-0 sm:w-fit">
           {demos.map((demo) => (
-            <TabsTrigger key={demo.value} value={demo.value} className="flex-1">
+            <TabsTrigger key={demo.value} value={demo.value} className="flex-1 sm:flex-none sm:px-4">
               {demo.label}
             </TabsTrigger>
           ))}

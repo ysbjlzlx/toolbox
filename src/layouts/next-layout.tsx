@@ -1,14 +1,6 @@
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@workspace/ui/components/breadcrumb";
-import { Separator } from "@workspace/ui/components/separator";
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "@workspace/ui/components/sidebar";
 import type { FC } from "react";
-import { Fragment, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Outlet, useLocation } from "react-router";
 
 import { AppSidebar } from "@/components/app-sidebar";
@@ -53,32 +45,14 @@ const NextLayout: FC = () => {
 
   return (
     <SidebarProvider defaultOpen className="h-dvh min-h-0">
-      <AppSidebar variant="inset" collapsible="icon" />
-      <SidebarInset className="h-dvh overflow-hidden md:h-[calc(100dvh-1rem)]">
-        <header className="flex h-14 shrink-0 items-center gap-2 px-4">
-          <div className="flex min-w-0 flex-1 items-center gap-2">
+      <AppSidebar collapsible="icon" />
+      <SidebarInset className="flex h-dvh min-w-0 flex-col overflow-hidden bg-background">
+        <header className="flex h-14 shrink-0 items-center gap-2 border-b border-border/60 px-3 md:px-4">
+          <div className="flex w-8 shrink-0 items-center">
             <SidebarTrigger className="-ml-1" />
-            <Separator orientation="vertical" className="mr-2 data-vertical:h-4 data-vertical:self-auto" />
-            <Breadcrumb className="min-w-0">
-              <BreadcrumbList className="text-sm/relaxed">
-                {path.slice(0, -1).map((node) => (
-                  <Fragment key={node.name}>
-                    <BreadcrumbItem className="hidden md:inline-flex">
-                      <span className="truncate">{node.name}</span>
-                    </BreadcrumbItem>
-                    <BreadcrumbSeparator className="hidden md:block" />
-                  </Fragment>
-                ))}
-                {current ? (
-                  <BreadcrumbItem className="min-w-0">
-                    <BreadcrumbPage className="truncate">{current.name}</BreadcrumbPage>
-                  </BreadcrumbItem>
-                ) : null}
-              </BreadcrumbList>
-            </Breadcrumb>
           </div>
-
-          <div className="hidden shrink-0 md:flex">
+          <div className="flex-1 md:hidden" />
+          <div className="hidden min-w-0 flex-1 justify-center md:flex">
             <CommandMenuTrigger
               variant="bar"
               onClick={() => {
@@ -86,17 +60,15 @@ const NextLayout: FC = () => {
               }}
             />
           </div>
-
-          <div className="flex flex-1 justify-end">
-            <div className="md:hidden">
-              <CommandMenuTrigger
-                variant="icon"
-                onClick={() => {
-                  setCommandOpen(true);
-                }}
-              />
-            </div>
+          <div className="flex w-8 shrink-0 justify-end md:hidden">
+            <CommandMenuTrigger
+              variant="icon"
+              onClick={() => {
+                setCommandOpen(true);
+              }}
+            />
           </div>
+          <div className="hidden w-8 shrink-0 md:block" />
         </header>
         <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto">
           <Outlet />

@@ -3,7 +3,7 @@ import type { MenuNode } from "@/typing";
 
 export const menuData: MenuNode[] = [
   {
-    name: "开发与编码",
+    name: "编码与文本",
     icon: <Icon name="Code" />,
     children: [
       {
@@ -21,14 +21,14 @@ export const menuData: MenuNode[] = [
         icon: <Icon name="Repeat" />,
       },
       {
-        name: "Formatter",
+        name: "代码格式化",
         tips: "格式化 JSON / YAML / XML / CSS / HTML / Markdown，可自动识别",
         keywords: ["formatter", "格式化", "json", "yaml", "xml", "css", "html", "markdown"],
         path: "/code/formatter",
         icon: <Icon name="CodeXml" />,
       },
       {
-        name: "Diff",
+        name: "代码对比",
         tips: "左右对比两段代码，可自动识别语言",
         keywords: ["diff", "对比", "比较", "代码对比"],
         path: "/diff",
@@ -48,35 +48,22 @@ export const menuData: MenuNode[] = [
         path: "/codec",
         icon: <Icon name="Hash" />,
       },
-    ],
-  },
-  {
-    name: "时间与换算",
-    icon: <Icon name="Timer" />,
-    children: [
       {
-        name: "时间戳",
-        tips: "Unix 时间戳与日期时间互转，自动识别秒和毫秒",
-        keywords: ["timestamp", "时间", "日期", "date"],
-        path: "/timestamp",
-        icon: <Icon name="Timer" />,
-      },
-      {
-        name: "单位换算",
-        tips: "网络速率与气压单位换算，支持 bps、B/s、bar、psi、kPa、MPa",
-        keywords: ["transform", "单位", "气压", "网速", "带宽", "convert"],
-        path: "/transform",
-        icon: <Icon name="Repeat" />,
+        name: "编辑器",
+        tips: "Tiptap、editorcn、MDX Editor、Milkdown",
+        keywords: ["editor", "编辑器", "富文本", "markdown", "mdx", "milkdown", "tiptap", "editorcn"],
+        path: "/editor",
+        icon: <Icon name="FilePen" />,
       },
     ],
   },
   {
-    name: "图像与二维码",
-    icon: <Icon name="Image" />,
+    name: "图像与安全",
+    icon: <Icon name="ShieldCheck" />,
     children: [
       {
-        name: "QRCode",
-        tips: "为字符串生成对应的 QRCode 图片",
+        name: "二维码",
+        tips: "为文本、网址或 Wi-Fi 生成二维码",
         keywords: ["二维码", "qrcode", "wifi", "图片"],
         path: "/image/qrcode",
         icon: <Icon name="QrCode" />,
@@ -88,18 +75,19 @@ export const menuData: MenuNode[] = [
         path: "/image/placeholder",
         icon: <Icon name="Image" />,
       },
-    ],
-  },
-  {
-    name: "文本编辑",
-    icon: <Icon name="FilePen" />,
-    children: [
       {
-        name: "编辑器",
-        tips: "Tiptap、editorcn、MDX Editor、Milkdown",
-        keywords: ["editor", "编辑器", "富文本", "markdown", "mdx", "milkdown", "tiptap", "editorcn"],
-        path: "/editor",
-        icon: <Icon name="FilePen" />,
+        name: "ID 与密码",
+        tips: "生成 Cuid2 / NanoID / UUID 与随机密码、短语密码",
+        keywords: ["id", "uuid", "nanoid", "cuid", "password", "口令", "短语密码", "密码"],
+        path: "/generator",
+        icon: <Icon name="KeyRound" />,
+      },
+      {
+        name: "TOTP 验证码",
+        tips: "本地生成 6 位动态验证码，兼容常见身份验证器",
+        keywords: ["totp", "验证码", "2fa", "动态口令"],
+        path: "/totp",
+        icon: <Icon name="ShieldCheck" />,
       },
     ],
   },
@@ -121,25 +109,19 @@ export const menuData: MenuNode[] = [
         path: "/aa-split",
         icon: <Icon name="Shuffle" />,
       },
-    ],
-  },
-  {
-    name: "安全与生成",
-    icon: <Icon name="ShieldCheck" />,
-    children: [
       {
-        name: "ID 与密码生成",
-        tips: "生成 Cuid2 / NanoID / UUID 与随机密码、短语密码",
-        keywords: ["id", "uuid", "nanoid", "cuid", "password", "口令", "短语密码", "密码"],
-        path: "/generator",
-        icon: <Icon name="KeyRound" />,
+        name: "时间戳",
+        tips: "Unix 时间戳与日期时间互转，自动识别秒和毫秒",
+        keywords: ["timestamp", "时间", "日期", "date"],
+        path: "/timestamp",
+        icon: <Icon name="Clock" />,
       },
       {
-        name: "TOTP 验证码",
-        tips: "本地生成 6 位动态验证码，兼容常见身份验证器",
-        keywords: ["totp", "验证码", "2fa", "动态口令"],
-        path: "/totp",
-        icon: <Icon name="Timer" />,
+        name: "单位换算",
+        tips: "网络速率与气压单位换算，支持 bps、B/s、bar、psi、kPa、MPa",
+        keywords: ["transform", "单位", "气压", "网速", "带宽", "convert"],
+        path: "/transform",
+        icon: <Icon name="Repeat" />,
       },
     ],
   },

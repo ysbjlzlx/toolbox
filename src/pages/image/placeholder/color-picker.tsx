@@ -62,7 +62,7 @@ const ColorPicker: FC<Props> = ({ label, value, onChange }) => {
       </InputGroup>
 
       {presetsOpen ? (
-        <div className="flex flex-col gap-1.5 rounded-lg border p-2">
+        <div className="flex flex-col gap-2 rounded-lg border p-2">
           {palettes.map((palette) => (
             <div key={palette.label} className="flex items-center gap-2">
               <span className="w-8 shrink-0 text-[10px] text-muted-foreground">{palette.label}</span>

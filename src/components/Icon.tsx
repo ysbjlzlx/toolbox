@@ -107,7 +107,7 @@ export type IconProps = {
   onClick?: () => void;
 };
 
-const Icon = ({ name, className, strokeWidth = 2, onClick }: IconProps) => {
+const Icon = ({ name, className, strokeWidth = 1.75, onClick }: IconProps) => {
   const IconComponent = ICON_MAP[name];
 
   return <IconComponent className={cn("h-4 w-4", className)} strokeWidth={strokeWidth} onClick={onClick} />;

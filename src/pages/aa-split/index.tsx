@@ -29,6 +29,7 @@ import {
 } from "@workspace/ui/components/dialog";
 import { Input } from "@workspace/ui/components/input";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@workspace/ui/components/input-group";
+import { Popover, PopoverContent, PopoverTrigger } from "@workspace/ui/components/popover";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@workspace/ui/components/select";
 import copy from "copy-to-clipboard";
 import type { ChangeEvent, FC, ReactNode } from "react";
@@ -70,7 +71,7 @@ const DayZone: FC<{ dayKey: string; day: number; isEmpty: boolean; children: Rea
     <div ref={setNodeRef} className={`flex flex-col gap-2 rounded-lg transition-colors ${isOver ? "bg-muted/50" : ""}`}>
       {children}
       {isEmpty ? (
-        <p className="rounded-lg border border-dashed border-border px-3 py-2 text-[0.625rem] text-muted-foreground">
+        <p className="rounded-lg border border-dashed border-border px-3 py-2 text-xs text-muted-foreground">
           还没有支出，可以点上方「添加」，也可以把别的天拖到这里
         </p>
       ) : null}
@@ -123,7 +124,7 @@ const ExpenseRow: FC<{
       ref={setNodeRef}
       data-expense-id={expense.id}
       style={{ transform: CSS.Transform.toString(transform), transition }}
-      className={`relative flex items-center gap-1.5 rounded-lg px-1 py-0.5 md:gap-2 ${isDragging ? "opacity-40" : ""}`}
+      className={`relative flex items-center gap-2 rounded-lg px-1 py-0.5 md:gap-2 ${isDragging ? "opacity-40" : ""}`}
     >
       <div
         ref={setActivatorNodeRef}
@@ -138,7 +139,7 @@ const ExpenseRow: FC<{
           })}
         </span>
       </div>
-      <div className="flex min-w-0 flex-1 flex-col gap-1.5 md:flex-row md:items-center md:gap-2">
+      <div className="flex min-w-0 flex-1 flex-col gap-2 md:flex-row md:items-center md:gap-2">
         <Input
           aria-label="支出项目"
           placeholder="项目，如 油费 / 午饭"
@@ -146,7 +147,7 @@ const ExpenseRow: FC<{
           onChange={(event) => onUpdate(expense.id, { title: event.target.value })}
           className="min-w-0 flex-1"
         />
-        <div className="flex items-center gap-1.5 md:gap-2">
+        <div className="flex items-center gap-2 md:gap-2">
           <InputGroup className="h-7 min-w-0 flex-1 md:w-24 md:flex-none">
             <InputGroupInput
               aria-label="支出金额"
@@ -186,7 +187,7 @@ const ExpenseRow: FC<{
             variant="outline"
             size="sm"
             aria-label="选择分摊人"
-            className="shrink-0 justify-center px-2 text-[0.625rem]"
+            className="shrink-0 justify-center px-2 text-xs"
             onClick={() => onEditParticipants(expense.id)}
           >
             {isEveryone ? "全员" : `${sharedCount} 人`}
@@ -238,6 +239,7 @@ export const Component: FC = () => {
   const [participantsForId, setParticipantsForId] = useState<string | null>(null);
   const [activeId, setActiveId] = useState<string | null>(null);
   const [tripDialog, setTripDialog] = useState<"save" | "rename" | "delete" | null>(null);
+  const [moreOpen, setMoreOpen] = useState(false);
   const [tripName, setTripName] = useState("");
   const [tripHint, setTripHint] = useState("");
   const [dayToRemove, setDayToRemove] = useState<number | null>(null);
@@ -506,25 +508,86 @@ export const Component: FC = () => {
 
   return (
     <ToolPage title="AA 分摊" description="一行人的花费按人头均摊，算出谁该收谁该付">
-      <ToolPanel className="gap-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-col gap-0.5">
-            <p className="text-sm font-medium">行程</p>
-            <p className="text-xs text-muted-foreground">每趟出行存一条，切换后成员和支出整体换掉；改动会自动保存</p>
-          </div>
-          <div className="flex flex-wrap items-center gap-1.5">
-            <Button variant="outline" size="sm" onClick={() => fileRef.current?.click()}>
-              <Icon name="Upload" />
-              导入
-            </Button>
-            <Button variant="outline" size="sm" onClick={handleExportTrips}>
-              <Icon name="Download" />
-              导出
-            </Button>
-            <Button variant="outline" size="sm" disabled={!hasSettlement} onClick={handleExport}>
-              <Icon name="Download" />
-              {exported ? "已导出图片" : "导出图片"}
-            </Button>
+      <ToolPanel>
+        <div className="flex items-center justify-between gap-4">
+          <p className="text-sm font-semibold tracking-tight">行程</p>
+          <div className="flex items-center gap-2">
+            <Popover open={moreOpen} onOpenChange={setMoreOpen}>
+              <PopoverTrigger
+                render={
+                  <Button variant="outline" size="sm">
+                    <Icon name="ChevronDown" />
+                    更多
+                  </Button>
+                }
+              />
+              <PopoverContent align="end" className="w-44 gap-1 rounded-xl p-1">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="w-full justify-start"
+                  onClick={() => {
+                    setMoreOpen(false);
+                    fileRef.current?.click();
+                  }}
+                >
+                  <Icon name="Upload" />
+                  导入行程
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="w-full justify-start"
+                  onClick={() => {
+                    setMoreOpen(false);
+                    handleExportTrips();
+                  }}
+                >
+                  <Icon name="Download" />
+                  导出 JSON
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="w-full justify-start"
+                  disabled={!hasSettlement}
+                  onClick={() => {
+                    setMoreOpen(false);
+                    handleExport();
+                  }}
+                >
+                  <Icon name="Download" />
+                  {exported ? "已导出图片" : "导出图片"}
+                </Button>
+                <div className="my-1 border-t border-border" />
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="w-full justify-start"
+                  disabled={!currentTrip}
+                  onClick={() => {
+                    setMoreOpen(false);
+                    openTripDialog("rename");
+                  }}
+                >
+                  <Icon name="FilePen" />
+                  重命名行程
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="w-full justify-start text-destructive hover:text-destructive"
+                  disabled={!currentTrip}
+                  onClick={() => {
+                    setMoreOpen(false);
+                    openTripDialog("delete");
+                  }}
+                >
+                  <Icon name="Trash2" />
+                  删除行程
+                </Button>
+              </PopoverContent>
+            </Popover>
             <Button size="sm" onClick={newTrip}>
               <Icon name="Plus" />
               新建行程
@@ -532,7 +595,7 @@ export const Component: FC = () => {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-2">
           <div className="w-full min-w-0 md:w-auto md:flex-1">
             <Select
               items={trips.map((trip) => {
@@ -545,7 +608,7 @@ export const Component: FC = () => {
                 }
               }}
             >
-              <SelectTrigger className="h-7 w-full min-w-0" aria-label="选择行程">
+              <SelectTrigger className="h-8 w-full min-w-0" aria-label="选择行程">
                 <SelectValue placeholder="未保存的草稿" />
               </SelectTrigger>
               <SelectContent className="min-w-40">
@@ -564,30 +627,10 @@ export const Component: FC = () => {
             aria-label="行程日期"
             value={tripDate}
             onChange={(event) => setDate(event.target.value)}
-            className="h-7 w-34 shrink-0 px-1.5 text-xs"
+            className="h-8 w-36 shrink-0 text-xs"
           />
           <Button variant="outline" size="sm" className="shrink-0" onClick={() => openTripDialog("save")}>
             另存为
-          </Button>
-          <Button
-            variant="outline"
-            size="sm"
-            className="shrink-0"
-            disabled={!currentTrip}
-            onClick={() => openTripDialog("rename")}
-          >
-            <Icon name="FilePen" />
-            重命名
-          </Button>
-          <Button
-            variant="outline"
-            size="sm"
-            className="shrink-0"
-            disabled={!currentTrip}
-            onClick={() => openTripDialog("delete")}
-          >
-            <Icon name="Trash2" />
-            删除
           </Button>
         </div>
 
@@ -599,21 +642,18 @@ export const Component: FC = () => {
           onChange={handleImportFile}
         />
 
-        <p className="text-[0.625rem] text-muted-foreground">
+        <p className="text-xs text-muted-foreground">
           {currentTrip
-            ? `当前：${currentTrip.name} · ${currentTrip.date} · 已保存 ${trips.length} 条行程`
-            : `当前是未保存的草稿（${tripDate}），点「另存为」存成一条行程`}
+            ? `当前：${currentTrip.name} · ${currentTrip.date} · 共 ${trips.length} 条`
+            : `草稿（${tripDate}），点「另存为」保存`}
           {tripHint ? ` · ${tripHint}` : ""}
         </p>
       </ToolPanel>
 
-      <ToolPanel className="gap-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-col gap-0.5">
-            <p className="text-sm font-medium">同行成员</p>
-            <p className="text-xs text-muted-foreground">所有费用按人头均摊，垫了多少最后统一结算</p>
-          </div>
-          <Button variant="outline" onClick={reset}>
+      <ToolPanel>
+        <div className="flex items-center justify-between gap-4">
+          <p className="text-sm font-semibold tracking-tight">同行成员</p>
+          <Button variant="ghost" size="sm" className="text-muted-foreground" onClick={reset}>
             清空重来
           </Button>
         </div>
@@ -641,7 +681,7 @@ export const Component: FC = () => {
         {members.length === 0 ? (
           <p className="text-xs text-muted-foreground">还没有成员，先加一个人才能算账</p>
         ) : (
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex flex-wrap gap-2">
             {members.map((member) => {
               return (
                 <div
@@ -670,15 +710,13 @@ export const Component: FC = () => {
         )}
       </ToolPanel>
 
-      <ToolPanel className="gap-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-col gap-0.5">
-            <p className="text-sm font-medium">支出明细</p>
-            <p className="text-xs text-muted-foreground">
-              按天分开记，谁掏的钱就挂在谁名下；按住行首小圆点可以排序，拖到别的天就是换个天
-            </p>
+      <ToolPanel>
+        <div className="flex items-start justify-between gap-4">
+          <div className="flex flex-col gap-1">
+            <p className="text-sm font-semibold tracking-tight">支出明细</p>
+            <p className="text-xs text-muted-foreground">按住行首拖动排序，拖到别的天即可改日期</p>
           </div>
-          <Button variant="outline" onClick={addDay}>
+          <Button variant="outline" size="sm" onClick={addDay}>
             <Icon name="Plus" />
             添加一天
           </Button>
@@ -788,7 +826,7 @@ export const Component: FC = () => {
               return (
                 <label
                   key={member.id}
-                  className="flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-xs hover:bg-muted/60"
+                  className="flex cursor-pointer items-center gap-2 rounded-md px-2 py-2 text-xs hover:bg-muted/60"
                 >
                   <Checkbox checked={checked} onCheckedChange={() => toggleParticipant(member.id)} />
                   <span className="min-w-0 flex-1 truncate">{member.name || "未命名"}</span>
@@ -903,33 +941,33 @@ export const Component: FC = () => {
 
       <ToolPanel>
         {!hasSettlement ? (
-          <p className="py-6 text-center text-xs text-muted-foreground">
-            填好成员和支出金额后，这里会给出每人的应收应付和转账方案
-          </p>
+          <p className="py-6 text-center text-xs text-muted-foreground">填好成员与支出后，这里会给出结算方案</p>
         ) : (
           <>
             <div className="flex items-center justify-between">
-              <p className="text-sm font-medium">结算</p>
-              <div className="flex items-center gap-1.5">
-                <Button variant="outline" size="sm" onClick={handleCopy}>
-                  <Icon name="Copy" />
-                  {copied ? "已复制" : "复制结果"}
-                </Button>
-              </div>
+              <p className="text-sm font-semibold tracking-tight">结算</p>
+              <Button variant="outline" size="sm" onClick={handleCopy}>
+                <Icon name="Copy" />
+                {copied ? "已复制" : "复制结果"}
+              </Button>
             </div>
 
-            <div className="grid grid-cols-3 gap-2 rounded-lg bg-muted/50 px-3 py-2">
-              <div className="flex flex-col gap-0.5">
-                <span className="text-[0.625rem] text-muted-foreground">总花费</span>
-                <span className="text-xs font-medium tabular-nums">{formatMoney(result.total)} 元</span>
+            <div className="grid grid-cols-3 gap-4 rounded-lg border border-border/70 bg-muted/30 p-4">
+              <div className="flex flex-col gap-1">
+                <span className="text-xs text-muted-foreground">总花费</span>
+                <span className="text-lg font-semibold tracking-tight tabular-nums">
+                  {formatMoney(result.total)} 元
+                </span>
               </div>
-              <div className="flex flex-col gap-0.5">
-                <span className="text-[0.625rem] text-muted-foreground">人数</span>
-                <span className="text-xs font-medium tabular-nums">{members.length} 人</span>
+              <div className="flex flex-col gap-1">
+                <span className="text-xs text-muted-foreground">人数</span>
+                <span className="text-lg font-semibold tracking-tight tabular-nums">{members.length} 人</span>
               </div>
-              <div className="flex flex-col gap-0.5">
-                <span className="text-[0.625rem] text-muted-foreground">人均</span>
-                <span className="text-xs font-medium tabular-nums">{formatMoney(result.perPerson)} 元</span>
+              <div className="flex flex-col gap-1">
+                <span className="text-xs text-muted-foreground">人均</span>
+                <span className="text-lg font-semibold tracking-tight tabular-nums">
+                  {formatMoney(result.perPerson)} 元
+                </span>
               </div>
             </div>
 
@@ -940,12 +978,12 @@ export const Component: FC = () => {
                 return (
                   <div
                     key={item.id}
-                    className={`flex items-center justify-between gap-3 rounded-md px-2.5 py-1.5 text-xs ${
+                    className={`flex items-center justify-between gap-3 rounded-md px-3 py-2 text-sm ${
                       isCreditor ? "bg-primary/8 text-foreground" : "text-muted-foreground"
                     }`}
                   >
                     <span className="min-w-0 flex-1 truncate font-medium">{item.name || "未命名"}</span>
-                    <span className="shrink-0 text-[0.625rem] text-muted-foreground tabular-nums">
+                    <span className="shrink-0 text-xs text-muted-foreground tabular-nums">
                       垫付 {formatMoney(item.paid)} · 应摊 {formatMoney(item.share)}
                     </span>
                     <span
@@ -962,12 +1000,12 @@ export const Component: FC = () => {
               })}
             </div>
 
-            <div className="flex flex-col gap-1.5">
+            <div className="flex flex-col gap-2">
               <p className="text-xs font-medium">消费构成</p>
-              <div className="flex flex-col gap-1.5">
+              <div className="flex flex-col gap-2">
                 {categories.map((item) => {
                   return (
-                    <div key={item.key} className="flex items-center gap-2 text-[0.625rem]">
+                    <div key={item.key} className="flex items-center gap-2 text-xs">
                       <span className="w-8 shrink-0 text-muted-foreground">{item.key}</span>
                       <div className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-muted">
                         <div
@@ -985,17 +1023,17 @@ export const Component: FC = () => {
               </div>
             </div>
 
-            <div className="flex flex-col gap-1.5">
+            <div className="flex flex-col gap-2">
               <p className="text-xs font-medium">转账方案</p>
               {result.transfers.length === 0 ? (
-                <p className="text-[0.625rem] text-muted-foreground">所有人刚好付清，不用转账</p>
+                <p className="text-xs text-muted-foreground">所有人刚好付清，不用转账</p>
               ) : (
-                <div className="flex flex-wrap gap-1.5">
+                <div className="flex flex-wrap gap-2">
                   {result.transfers.map((item) => {
                     return (
                       <span
                         key={`${item.fromId}-${item.toId}`}
-                        className="rounded-md border border-border px-2 py-1 text-[0.625rem] tabular-nums"
+                        className="rounded-md border border-border px-2 py-1 text-xs tabular-nums"
                       >
                         {item.fromName || "未命名"} → {item.toName || "未命名"}{" "}
                         <span className="font-medium text-foreground">{formatMoney(item.amount)} 元</span>
