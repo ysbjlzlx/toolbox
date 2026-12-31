@@ -20,7 +20,7 @@
     "clsx": "^2.1.1",
     "highlight.js": "11.13.0",
     "lowlight": "3.3.0",
-    "lucide-react": "1.96.0",
+    "lucide-react": "1.97.0",
     "tailwind-merge": "^3.7.1",
     "usehooks-ts": "3.1.1"
   },
