@@ -204,6 +204,21 @@ importers:
       '@fontsource-variable/inter':
         specifier: 6.0.2
         version: 6.0.2
+      '@lexical/code':
+        specifier: 0.54.0
+        version: 0.54.0(typescript@7.1.2)
+      '@lexical/link':
+        specifier: 0.54.0
+        version: 0.54.0(typescript@7.1.2)
+      '@lexical/list':
+        specifier: 0.54.0
+        version: 0.54.0(typescript@7.1.2)
+      '@lexical/react':
+        specifier: 0.54.0
+        version: 0.54.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@7.1.2)
+      '@lexical/rich-text':
+        specifier: 0.54.0
+        version: 0.54.0(typescript@7.1.2)
       '@mdxeditor/editor':
         specifier: 5.1.0
         version: 5.1.0(@codemirror/language@6.12.4)(@lezer/highlight@1.2.5)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@10.2.2)(typescript@7.1.2)
@@ -291,6 +306,9 @@ importers:
       json5:
         specifier: 2.2.3
         version: 2.2.3
+      lexical:
+        specifier: 0.54.0
+        version: 0.54.0(typescript@7.1.2)
       lossless-json:
         specifier: 4.3.4
         version: 4.3.4
@@ -1927,6 +1945,14 @@ packages:
 
   '@lexical/code-core@0.54.0':
     resolution: {integrity: sha512-qJDJ/NkNY3VaENyTSH5Q6kjSfXYpwKRFk0xYC9zwjudRU5x73hYTeN+jJR+06OdX9bD81LmkZuMIMNTTEzMpNA==}
+    peerDependencies:
+      typescript: '>=5.2'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
+  '@lexical/code@0.54.0':
+    resolution: {integrity: sha512-+fob1Rlj6Zc77saEDsT9rOuf+FfUs5DIPaKnrCQA79IO7zhcdtivawRc3dziqvnYFlsgpOhUMUwFZZeUOHGxeQ==}
     peerDependencies:
       typescript: '>=5.2'
     peerDependenciesMeta:
@@ -9324,6 +9350,14 @@ snapshots:
       '@lexical/html': 0.54.0(typescript@7.1.2)
       '@lexical/internal': 0.54.0(typescript@7.1.2)
       '@lexical/utils': 0.54.0(typescript@7.1.2)
+      lexical: 0.54.0(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
+
+  '@lexical/code@0.54.0(typescript@7.1.2)':
+    dependencies:
+      '@lexical/code-core': 0.54.0(typescript@7.1.2)
+      '@lexical/extension': 0.54.0(typescript@7.1.2)
       lexical: 0.54.0(typescript@7.1.2)
     optionalDependencies:
       typescript: 7.1.2
