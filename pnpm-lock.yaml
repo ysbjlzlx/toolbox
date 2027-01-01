@@ -364,8 +364,8 @@ importers:
         specifier: file:vendor/xlsx-0.20.3.tgz
         version: file:vendor/xlsx-0.20.3.tgz
       xml-formatter:
-        specifier: 3.8.2
-        version: 3.8.2
+        specifier: 3.9.0
+        version: 3.9.0
       yaml:
         specifier: 2.9.1
         version: 2.9.1
@@ -7742,8 +7742,8 @@ packages:
     engines: {node: '>=0.8'}
     hasBin: true
 
-  xml-formatter@3.8.2:
-    resolution: {integrity: sha512-q0pquJySCaRdz5QDarPX/DQlR4Z7HBeLrmhSQARjFDSKcFvfpmtsAkZjiRbLnuXr4NWusZy5hs/xoOfh23VdCA==}
+  xml-formatter@3.9.0:
+    resolution: {integrity: sha512-LQJpvKNFbqW97CjVDwaHu7D4dUcW4jGVrveM1rs9XnDbM/hFWuCrs/5k6YbjKGesv72h/A8WojSEYgc8AUcO+A==}
     engines: {node: '>= 20'}
 
   xml-name-validator@5.0.0:
@@ -7758,8 +7758,8 @@ packages:
     resolution: {integrity: sha512-EJ9yNAfjrIz2z7chbVlj4CD3HkPxXNPD6U6LzhKEfIFlRmEHtl7CN6C0qdPGL4hplTuj2wePPgIZN8aklE/2Og==}
     engines: {node: '>=16.0.0'}
 
-  xml-parser-xo@4.1.8:
-    resolution: {integrity: sha512-hNMTgv5LcTWg9gVhvbQbLNN2lP6wVnKreKylaSU9T9Ga23WuNuJoSUaFKqrPMgorioaVUfChNwUSxLtwUb//4w==}
+  xml-parser-xo@4.2.0:
+    resolution: {integrity: sha512-Kk8vNB9krCdluFmS8w9ljoL5yw4A0tqlw1/u8EjHxhRrDCM24WQwuwXFTv858LWvNFy/WrsjGSF1gRnKGn50IA==}
     engines: {node: '>= 20'}
 
   xmlchars@2.2.0:
@@ -15527,9 +15527,9 @@ snapshots:
 
   xlsx@file:vendor/xlsx-0.20.3.tgz: {}
 
-  xml-formatter@3.8.2:
+  xml-formatter@3.9.0:
     dependencies:
-      xml-parser-xo: 4.1.8
+      xml-parser-xo: 4.2.0
 
   xml-name-validator@5.0.0: {}
 
@@ -15537,7 +15537,7 @@ snapshots:
 
   xml-naming@0.3.1: {}
 
-  xml-parser-xo@4.1.8: {}
+  xml-parser-xo@4.2.0: {}
 
   xmlchars@2.2.0: {}
 
