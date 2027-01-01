@@ -220,8 +220,8 @@ importers:
         specifier: 0.54.0
         version: 0.54.0(typescript@7.1.2)
       '@mdxeditor/editor':
-        specifier: 5.1.0
-        version: 5.1.0(@codemirror/language@6.12.4)(@lezer/highlight@1.2.5)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@10.2.2)(typescript@7.1.2)
+        specifier: 5.1.1
+        version: 5.1.1(@codemirror/language@6.12.4)(@lezer/highlight@1.2.5)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@10.2.2)(typescript@7.1.2)
       '@milkdown/crepe':
         specifier: 7.28.1
         version: 7.28.1(a9417cff7e10c68c85884f5872668676)
@@ -2186,8 +2186,8 @@ packages:
   '@marijn/find-cluster-break@1.0.4':
     resolution: {integrity: sha512-Wy0V7+SGUjnF9/TkiM1hKVDPj7jKXduPNboMVtHTA8dySMURWqfg/JZ9E2Sq8JgSJmkl7k7Qe9FLeMSrSraWmQ==}
 
-  '@mdxeditor/editor@5.1.0':
-    resolution: {integrity: sha512-j7pPuJU1EN4CojhwLN5aHlS+A2bHBo7dr428GJfo9vUqu4WLdRwwXdUjc9tN6K7S1QmioPNZbjhJ4TnEBNJtqQ==}
+  '@mdxeditor/editor@5.1.1':
+    resolution: {integrity: sha512-LBg/Ye0MOnyrV0kWpu+qnTHP7z7GQ/pf1Uq96U4thXE0Lr+HK8R6NXJQ87qlXOHig/BQgLlqRgzQm7HJCNI3dQ==}
     engines: {node: '>=16'}
     peerDependencies:
       react: '>= 18 || >= 19'
@@ -9663,7 +9663,7 @@ snapshots:
 
   '@marijn/find-cluster-break@1.0.4': {}
 
-  '@mdxeditor/editor@5.1.0(@codemirror/language@6.12.4)(@lezer/highlight@1.2.5)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@10.2.2)(typescript@7.1.2)':
+  '@mdxeditor/editor@5.1.1(@codemirror/language@6.12.4)(@lezer/highlight@1.2.5)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@10.2.2)(typescript@7.1.2)':
     dependencies:
       '@codemirror/commands': 6.11.0
       '@codemirror/lang-markdown': 6.5.2
