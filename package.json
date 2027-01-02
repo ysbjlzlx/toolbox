@@ -27,7 +27,7 @@
     "@lexical/list": "0.54.0",
     "@lexical/react": "0.54.0",
     "@lexical/rich-text": "0.54.0",
-    "@mdxeditor/editor": "5.1.1",
+    "@mdxeditor/editor": "5.1.3",
     "@milkdown/crepe": "7.28.1",
     "@milkdown/kit": "7.28.1",
     "@monaco-editor/react": "4.7.0",
